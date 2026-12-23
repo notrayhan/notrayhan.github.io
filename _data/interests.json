@@ -1,0 +1,21 @@
+[
+  {
+    "id": "homelab",
+    "title": "tailscale mesh & linux homelab",
+    "date": "dec 2026",
+    "description": "built a 4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.",
+    "tags": ["linux", "tailscale", "bash", "pi-hole"],
+    "visual": "homelab"
+  },
+  {
+    "id": "whatnow",
+    "title": "what now",
+    "date": "music",
+    "link": "https://linktr.ee/whatnowaudio",
+    "linkLabel": "listen",
+    "image": "/img/whatnow.jpeg",
+    "alt": "what now band photo",
+    "description": "based in seattle, we make music in a bedroom for you to enjoy in your bedroom.",
+    "tags": ["seattle", "bedroom music"]
+  }
+]

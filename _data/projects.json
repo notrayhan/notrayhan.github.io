@@ -1,9 +1,12 @@
 [
   {
-    "link": "https://linktr.ee/whatnowaudio",
-    "image": "/img/whatnow.jpeg",
-    "alt": "what now band photo",
-    "title": "what now",
-    "description": "based in seattle, we make music in a bedroom for you to enjoy in your bedroom"
+    "id": "reverie",
+    "title": "reverie",
+    "date": "sept 2026",
+    "link": "https://github.com/notrayhan/reverie",
+    "linkLabel": "github",
+    "description": "built a full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that samples listening time every second while ignoring seeks.",
+    "tags": ["next.js", "typescript", "sqlite", "spotify sdk"],
+    "visual": "reverie"
   }
 ]

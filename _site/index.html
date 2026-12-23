@@ -1,124 +1,464 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
+    <meta name="theme-color" content="#0b0406">
+    <link rel="stylesheet" href="/style.css">
     <title>rayhan irfan</title>
 </head>
 <body>
-    <!-- Page 1: about -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow ambient-glow-a" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-b" aria-hidden="true"></div>
+
     <header id="main-header">
-        <nav>
-          <ul>
-            
-              <li><a href="#page-1">about</a></li>
-            
-              <li><a href="#page-2">experience</a></li>
-            
-              <li><a href="#page-3">projects</a></li>
-            
-          </ul>
+        <nav aria-label="Primary">
+            <ul class="nav-list">
+                
+                    <li><a href="#page-1" class="nav-link is-active" data-section="page-1">about</a></li>
+                
+                    <li><a href="#page-2" class="nav-link " data-section="page-2">experience</a></li>
+                
+                    <li><a href="#page-3" class="nav-link " data-section="page-3">projects</a></li>
+                
+                    <li><a href="#page-4" class="nav-link " data-section="page-4">interests</a></li>
+                
+            </ul>
         </nav>
+        <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <section id="page-1" class="full-page is-visible">
-        <main>
-  <div class="content-wrapper">
-    <div class="name">
-      <h1 class="delay-1">rayhan irfan</h1>
-    </div>
-    <div class="bio">
-      <p class="delay-2">computer science and software engineering student @ university of washington, bothell
-      </p>
-      <img src="/img/indonesia.svg" alt="Indonesian Flag" class="flag delay-3">
-    </div>
-    <div class="social-links">
-        <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer" aria-label="GitHub">
-            <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 496 512">
-                <path d="M165.9 397.4c0 2-2.3 3.6-5.2 3.6-3.3.3-5.6-1.3-5.6-3.6 0-2 2.3-3.6 5.2-3.6 3.3-.3 5.6 1.3 5.6 3.6zm-31.1-4.5c-.7 2 1.3 4.3 4.3 4.9 2.6 1 5.6 0 6.2-2s-1.3-4.3-4.3-5.2c-2.6-.7-5.5.3-6.2 2.3zm44.2-1.7c-2.9.7-4.9 2.6-4.6 4.9.3 2 2.9 3.3 5.9 2.6 2.9-.7 4.9-2.6 4.6-4.6-.3-1.9-3-3.2-5.9-2.9zM244.8 8C106.1 8 0 113.3 0 252c0 110.9 69.8 205.8 169.5 239.2 12.8 2.3 17.3-5.6 17.3-12.1 0-6.2-.3-40.4-.3-61.4 0 0-70 15-84.7-29.8 0 0-11.4-29.1-27.8-36.6 0 0-22.9-15.7 1.6-15.4 0 0 24.9 2 38.6 25.8 21.9 38.6 58.6 27.5 72.9 20.9 2.3-16 8.8-27.1 16-33.7-55.9-6.2-112.3-14.3-112.3-110.5 0-27.5 7.6-51.2 22.4-69.3-2-6.2-10.3-32.4 2.6-67.9 20.9-6.5 69 27 69 27 20-5.6 41.5-8.5 62.8-8.5s42.8 2.9 62.8 8.5c0 0 48.1-33.6 69-27 12.9 35.5 4.6 61.7 2.6 67.9 14.8 18.1 22.4 41.8 22.4 69.3 0 96.2-56.4 104.2-112.6 110.3 9.2 7.9 17 22.9 17 46.4 0 33.7-.3 75.4-.3 83.6 0 6.5 4.6 14.4 17.3 12.1C428.2 457.8 496 362.9 496 252 496 113.3 383.5 8 244.8 8zM97.2 352.9c-1.3 1-1 3.3.7 5.2 1.6 1.6 3.9 2.3 5.2 1.3 1.3-1 1-3.3-.7-5.2-1.6-1.6-3.9-2.3-5.2-1.3zm-10.8-9.1c-.7 1.3.3 2.9 2.3 3.9 1.6 1 3.6.7 4.3-.7.7-1.3-.3-2.9-2.3-3.9-2-.6-3.6-.3-4.3.7zm32.4 35.6c-1.6 1.3-1 4.3 1.3 6.2 2.3 2.3 5.2 2.6 6.5 1 1.3-1.3.7-4.3-1.3-6.2-2.2-2.3-5.2-2.6-6.5-1zm-11.4-14.7c-1.6 1-1.6 3.6 0 5.9 1.6 2.3 4.3 3.3 5.6 2.3 1.6-1.3 1.6-3.9 0-6.2-1.4-2.3-4-3.3-5.6-2z"/>
-            </svg>
-        </a>
-        <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn">
-            <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 448 512">
-                <path d="M100.28 448H7.4V148.9h92.88zM53.79 108.1C24.09 108.1 0 83.5 0 53.8a53.79 53.79 0 0 1 107.58 0c0 29.7-24.1 54.3-53.79 54.3zM447.9 448h-92.68V302.4c0-34.7-.7-79.2-48.29-79.2-48.29 0-55.69 37.7-55.69 76.7V448h-92.78V148.9h89.08v40.8h1.3c12.4-23.5 42.69-48.3 87.88-48.3 94 0 111.28 61.9 111.28 142.3V448z"/>
-            </svg>
-        </a>
-        <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram">
-            <svg xmlns="http://www.w3.org/2000/svg" role="img" viewBox="0 0 448 512">
-                <path d="M224.1 141c-63.6 0-114.9 51.3-114.9 114.9s51.3 114.9 114.9 114.9S339 319.5 339 255.9 287.7 141 224.1 141zm0 189.6c-41.1 0-74.7-33.5-74.7-74.7s33.5-74.7 74.7-74.7 74.7 33.5 74.7 74.7-33.6 74.7-74.7 74.7zm146.4-194.3c0 14.9-12 26.8-26.8 26.8-14.9 0-26.8-12-26.8-26.8s12-26.8 26.8-26.8 26.8 12 26.8 26.8zm76.1 27.2c-1.7-35.9-9.9-67.7-36.2-93.9-26.2-26.2-58-34.4-93.9-36.2-37-2.1-147.9-2.1-184.9 0-35.8 1.7-67.6 9.9-93.9 36.1s-34.4 58-36.2 93.9c-2.1 37-2.1 147.9 0 184.9 1.7 35.9 9.9 67.7 36.2 93.9s58 34.4 93.9 36.2c37 2.1 147.9 2.1 184.9 0 35.9-1.7 67.7-9.9 93.9-36.2 26.2-26.2 34.4-58 36.2-93.9 2.1-37 2.1-147.8 0-184.8zM398.8 388c-7.8 19.6-22.9 34.7-42.6 42.6-29.5 11.7-99.5 9-132.1 9s-102.7 2.6-132.1-9c-19.6-7.8-34.7-22.9-42.6-42.6-11.7-29.5-9-99.5-9-132.1s-2.6-102.7 9-132.1c7.8-19.6 22.9-34.7 42.6-42.6 29.5-11.7 99.5-9 132.1-9s102.7-2.6 132.1 9c19.6 7.8 34.7 22.9 42.6 42.6 11.7 29.5 9 99.5 9 132.1s2.7 102.7-9 132.1z"/>
-            </svg>
-        </a>
-    </div>
+    <main>
+        <!-- Page 1: about -->
+        <section id="page-1" class="full-page hero-section is-visible">
+            <div class="content-wrapper">
+                <div class="hero-content">
+  <h1 class="hero-name">rayhan irfan</h1>
+  <p class="hero-bio">
+    computer science and software engineering student @ university of washington, bothell<br>
+    <img src="/img/indonesia.svg" alt="Indonesian flag" class="flag">
+  </p>
+  <p class="hero-meta">seattle, wa · expected march 2027</p>
+  <div class="social-links">
+    <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="github">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
+      </svg>
+    </a>
+    <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="linkedin">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
+      </svg>
+    </a>
+    <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="instagram">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.81.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.81-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.81-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.81.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0-2.16C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/>
+      </svg>
+    </a>
+    <a href="mailto:rayhan.irfan@gmail.com" aria-label="Email" title="rayhan.irfan@gmail.com">
+      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
+        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/>
+      </svg>
+    </a>
   </div>
-</main>
+  <div class="hero-actions">
+    <a href="#page-2" class="btn-primary">see experience</a>
+    <a href="#page-3" class="btn-ghost">browse projects</a>
+  </div>
+</div>
 
-    </section>
-
-    <!-- Page 2: experience -->
-    <section id="page-2" class="full-page">
-        <div class="content-wrapper">
-            <h1 class="section-title">experience</h1>
-            <div class="jobs-container">
-                <div class="job-tabs">
-                    
-                        <button class="job-tab active" data-target="job-1">uw bothell</button>
-                    
-                        <button class="job-tab " data-target="job-2">coding with kids</button>
-                    
-                    <div class="tab-indicator"></div>
-                </div>
-                <div class="job-panels">
-                    
-                        <div id="job-1" class="job-panel active">
-                            <h3>lead tutor + peer facilitator <a href="https://www.uwb.edu/" target="_blank" rel="noopener noreferrer"><img src="/img/uw.svg" alt="uw bothell Logo" class="job-company-logo uw-logo"></a></h3>
-                            <p class="job-period">sept 2024 - current</p>
-                            <ul>
-                                
-                                    <li>work with professors to assist peers in the classroom</li>
-                                
-                                    <li>tutor @ the quantitative skills center in STEM subjects: computer science, calculus, etc</li>
-                                
-                                    <li>mentor new tutors on best practices and fostering a growth mindset</li>
-                                
-                            </ul>
-                        </div>
-                    
-                        <div id="job-2" class="job-panel ">
-                            <h3>instructor <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer"><img src="/img/cwk.png" alt="coding with kids Logo" class="job-company-logo cwk-logo"></a></h3>
-                            <p class="job-period">march 2023 - oct 2025</p>
-                            <ul>
-                                
-                                    <li>taught programming fundamentals to students aged 5-18 using scratch, python, and java</li>
-                                
-                                    <li>managed classroom dynamics and adapted curriculum to different skill levels</li>
-                                
-                            </ul>
-                        </div>
-                    
-                </div>
             </div>
-        </div>
-    </section>
+            <a href="#page-2" class="scroll-cue" aria-label="Scroll to experience">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+                </svg>
+            </a>
+        </section>
 
-    <!-- Page 3: projects -->
-    <section id="page-3" class="full-page">
-        <div class="content-wrapper">
-            <h1 class="section-title">projects</h1>
-            <div class="projects-grid">
-                <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" class="project-card-link">
-                    <div class="project-card">
-                        <img src="/img/whatnow.jpeg" alt="what now band photo" class="project-image">
-                        <div class="project-content">
-                            <h3>what now</h3>
-                            <p>based in seattle, we make music in a bedroom for you to enjoy in your bedroom</p>
-                        </div>
+        <!-- Page 2: experience -->
+        
+        <section id="page-2" class="full-page section-block">
+            <div class="content-wrapper">
+                <div class="section-heading">
+                    <h2 class="section-title">experience</h2>
+                </div>
+
+                <div
+                    class="jobs-container"
+                    style="--job-accent: #4da3ff; --job-accent-soft: rgba(77, 163, 255, 0.14); --job-accent-glow: rgba(0, 130, 240, 0.24); --job-accent-border: rgba(77, 163, 255, 0.36);"
+                >
+                    <div class="job-tabs" role="tablist" aria-label="Work experience">
+                        <div class="tab-indicator" aria-hidden="true"></div>
+                        
+                            <button
+                                type="button"
+                                role="tab"
+                                id="tab-job-ericsson"
+                                aria-controls="job-ericsson"
+                                aria-selected="true"
+                                tabindex="0"
+                                class="job-tab active"
+                                data-target="job-ericsson"
+                                data-accent="#4da3ff"
+                                data-accent-soft="rgba(77, 163, 255, 0.14)"
+                                data-accent-glow="rgba(0, 130, 240, 0.24)"
+                                data-accent-border="rgba(77, 163, 255, 0.36)"
+                            >
+                                <span class="tab-dot" style="background: #4da3ff;" aria-hidden="true"></span>
+                                <span>ericsson</span>
+                            </button>
+                        
+                            <button
+                                type="button"
+                                role="tab"
+                                id="tab-job-uwb"
+                                aria-controls="job-uwb"
+                                aria-selected="false"
+                                tabindex="-1"
+                                class="job-tab "
+                                data-target="job-uwb"
+                                data-accent="#b394ff"
+                                data-accent-soft="rgba(179, 148, 255, 0.14)"
+                                data-accent-glow="rgba(128, 92, 230, 0.24)"
+                                data-accent-border="rgba(179, 148, 255, 0.36)"
+                            >
+                                <span class="tab-dot" style="background: #b394ff;" aria-hidden="true"></span>
+                                <span>uw bothell</span>
+                            </button>
+                        
+                            <button
+                                type="button"
+                                role="tab"
+                                id="tab-job-cwk"
+                                aria-controls="job-cwk"
+                                aria-selected="false"
+                                tabindex="-1"
+                                class="job-tab "
+                                data-target="job-cwk"
+                                data-accent="#ff914d"
+                                data-accent-soft="rgba(255, 145, 77, 0.14)"
+                                data-accent-glow="rgba(232, 108, 37, 0.24)"
+                                data-accent-border="rgba(255, 145, 77, 0.36)"
+                            >
+                                <span class="tab-dot" style="background: #ff914d;" aria-hidden="true"></span>
+                                <span>coding with kids</span>
+                            </button>
+                        
                     </div>
-                </a>
-                <!-- You can add more project cards here in the future -->
+
+                    <div class="job-panels">
+                        
+                            <article
+                                id="job-ericsson"
+                                role="tabpanel"
+                                aria-labelledby="tab-job-ericsson"
+                                class="job-panel active"
+                                
+                            >
+                                <div class="job-header">
+                                    <div>
+                                        <h3 class="job-position">software engineer intern</h3>
+                                        <p class="job-company-line">
+                                            <a href="https://est.tech/" target="_blank" rel="noopener noreferrer" class="job-company-link">ericsson software technologies</a>
+                                            <span class="meta-sep" aria-hidden="true">·</span>
+                                            <span>athlone, ireland</span>
+                                        </p>
+                                    </div>
+                                    <a href="https://est.tech/" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="ericsson software technologies">
+                                        <img src="/img/ericsson.svg" alt="ericsson software technologies logo" class="job-company-logo ericsson-logo">
+                                    </a>
+                                </div>
+
+                                <div class="job-meta-row">
+                                    <p class="job-period">june 2026 - dec 2026</p>
+                                    
+                                        <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer" class="job-extra-link">
+                                            github.com/rayhanest
+                                            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
+                                            </svg>
+                                        </a>
+                                    
+                                </div>
+
+                                <ul class="job-bullets">
+                                    
+                                        <li>fixed 46+ cves across 18 merged open-source pull requests (including 16 in ragflow, plus async and castor) by updating dependencies, moving off deprecated sdks, and checking fixes with automated scans and tests</li>
+                                    
+                                        <li>backported 7 cve fixes across legacy rabbitmq (erlang) and spring framework repos after confirming each bug could be reached in deployed code</li>
+                                    
+                                        <li>moved legacy ci pipelines to github actions in 3 rabbitmq repos and added docker layer caching, which cut ci run times by over 60% after cold start</li>
+                                    
+                                        <li>built a python cli tool that scans and triages vulnerabilities across 150+ open-source repos used inside ericsson</li>
+                                    
+                                </ul>
+                            </article>
+                        
+                            <article
+                                id="job-uwb"
+                                role="tabpanel"
+                                aria-labelledby="tab-job-uwb"
+                                class="job-panel "
+                                hidden
+                            >
+                                <div class="job-header">
+                                    <div>
+                                        <h3 class="job-position">lead peer tutor + facilitator</h3>
+                                        <p class="job-company-line">
+                                            <a href="https://www.uwb.edu/" target="_blank" rel="noopener noreferrer" class="job-company-link">university of washington, bothell</a>
+                                            <span class="meta-sep" aria-hidden="true">·</span>
+                                            <span>bothell, wa</span>
+                                        </p>
+                                    </div>
+                                    <a href="https://www.uwb.edu/" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="university of washington, bothell">
+                                        <img src="/img/uw.svg" alt="university of washington, bothell logo" class="job-company-logo uw-logo">
+                                    </a>
+                                </div>
+
+                                <div class="job-meta-row">
+                                    <p class="job-period">sept 2024 - current</p>
+                                    
+                                </div>
+
+                                <ul class="job-bullets">
+                                    
+                                        <li>tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)</li>
+                                    
+                                        <li>lead pair-programming discussions in classes of up to 30 students alongside professors</li>
+                                    
+                                        <li>mentor new peer tutors on teaching habits and structured debugging</li>
+                                    
+                                </ul>
+                            </article>
+                        
+                            <article
+                                id="job-cwk"
+                                role="tabpanel"
+                                aria-labelledby="tab-job-cwk"
+                                class="job-panel "
+                                hidden
+                            >
+                                <div class="job-header">
+                                    <div>
+                                        <h3 class="job-position">coding instructor</h3>
+                                        <p class="job-company-line">
+                                            <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" class="job-company-link">coding with kids</a>
+                                            <span class="meta-sep" aria-hidden="true">·</span>
+                                            <span>seattle area</span>
+                                        </p>
+                                    </div>
+                                    <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="coding with kids">
+                                        <img src="/img/cwk.png" alt="coding with kids logo" class="job-company-logo cwk-logo">
+                                    </a>
+                                </div>
+
+                                <div class="job-meta-row">
+                                    <p class="job-period">march 2023 - oct 2025</p>
+                                    
+                                </div>
+
+                                <ul class="job-bullets">
+                                    
+                                        <li>taught computer science basics to 15+ k-12 students each week in after-school classes, camps, and private lessons</li>
+                                    
+                                        <li>ran hands-on coding lessons across java, c#, and python</li>
+                                    
+                                </ul>
+                            </article>
+                        
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: projects -->
+        <section id="page-3" class="full-page section-block">
+            <div class="content-wrapper">
+                <div class="section-heading">
+                    <h2 class="section-title">projects</h2>
+                </div>
+
+                <div class="projects-grid is-single">
+                    
+                        <article class="project-card is-featured" data-tilt>
+                            <div class="project-media project-media-reverie">
+                                
+                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
+                                        <g class="turntable-plinth">
+                                            <rect x="76" y="20" width="208" height="150" rx="16" class="plinth-base"/>
+                                            <circle cx="164" cy="95" r="58" class="vinyl-disc"/>
+                                            <g class="vinyl-spin">
+                                                <circle cx="164" cy="95" r="50" class="vinyl-groove"/>
+                                                <circle cx="164" cy="95" r="40" class="vinyl-groove"/>
+                                                <circle cx="164" cy="95" r="30" class="vinyl-groove"/>
+                                                <circle cx="164" cy="95" r="18" class="vinyl-label"/>
+                                                <path d="M164 77 A18 18 0 0 1 182 95" fill="none" stroke="#f5ecee" stroke-width="2" opacity="0.55"/>
+                                                <circle cx="164" cy="95" r="4.5" class="vinyl-spindle"/>
+                                            </g>
+                                            <g class="tonearm">
+                                                <circle cx="256" cy="48" r="9" class="tonearm-base"/>
+                                                <path d="M256 48 L244 108 L224 128" fill="none" class="tonearm-bar" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <circle cx="256" cy="144" r="5" class="tonearm-led"/>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                
+                            </div>
+
+                            <div class="project-content">
+                                <div class="project-top">
+                                    <h3>reverie</h3>
+                                    <span class="project-date">sept 2026</span>
+                                </div>
+                                <p class="project-desc">built a full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that samples listening time every second while ignoring seeks.</p>
+                                <div class="project-footer">
+                                    <div class="project-tags">
+                                        
+                                            <span class="tag-pill">next.js</span>
+                                        
+                                            <span class="tag-pill">typescript</span>
+                                        
+                                            <span class="tag-pill">sqlite</span>
+                                        
+                                            <span class="tag-pill">spotify sdk</span>
+                                        
+                                    </div>
+                                    
+                                        <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer" class="project-link">
+                                            github
+                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
+                                            </svg>
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                        </article>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 4: interests -->
+        <section id="page-4" class="full-page section-block">
+            <div class="content-wrapper">
+                <div class="section-heading">
+                    <h2 class="section-title">interests</h2>
+                    <p class="section-subtitle">homelabbing and music</p>
+                </div>
+
+                <div class="projects-grid">
+                    
+                        <article class="project-card" data-tilt>
+                            <div class="project-media project-media-homelab">
+                                
+                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
+                                        <g class="mesh-lines" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5">
+                                            <line x1="180" y1="95" x2="72" y2="48"/>
+                                            <line x1="180" y1="95" x2="288" y2="48"/>
+                                            <line x1="180" y1="95" x2="72" y2="142"/>
+                                            <line x1="180" y1="95" x2="288" y2="142"/>
+                                            <line x1="72" y1="48" x2="288" y2="48" opacity="0.28"/>
+                                            <line x1="72" y1="142" x2="288" y2="142" opacity="0.28"/>
+                                        </g>
+                                        <g class="mesh-nodes">
+                                            <circle cx="72" cy="48" r="14" class="node-outer"/>
+                                            <circle cx="72" cy="48" r="4.5" class="node-core"/>
+                                            <text x="72" y="75" text-anchor="middle" class="svg-label">linux</text>
+
+                                            <circle cx="288" cy="48" r="14" class="node-outer"/>
+                                            <circle cx="288" cy="48" r="4.5" class="node-core"/>
+                                            <text x="288" y="75" text-anchor="middle" class="svg-label">windows</text>
+
+                                            <circle cx="72" cy="142" r="14" class="node-outer"/>
+                                            <circle cx="72" cy="142" r="4.5" class="node-core"/>
+                                            <text x="72" y="169" text-anchor="middle" class="svg-label">macos</text>
+
+                                            <circle cx="288" cy="142" r="14" class="node-outer"/>
+                                            <circle cx="288" cy="142" r="4.5" class="node-core"/>
+                                            <text x="288" y="169" text-anchor="middle" class="svg-label">ios</text>
+
+                                            <circle cx="180" cy="95" r="28" class="hub-ring"/>
+                                            <circle cx="180" cy="95" r="18" class="hub-core"/>
+                                            <text x="180" y="99" text-anchor="middle" class="svg-hub-label">pi</text>
+                                        </g>
+                                    </svg>
+                                
+                            </div>
+
+                            <div class="project-content">
+                                <div class="project-top">
+                                    <h3>tailscale mesh &amp; linux homelab</h3>
+                                    <span class="project-date">dec 2026</span>
+                                </div>
+                                <p class="project-desc">built a 4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.</p>
+                                <div class="project-footer">
+                                    <div class="project-tags">
+                                        
+                                            <span class="tag-pill">linux</span>
+                                        
+                                            <span class="tag-pill">tailscale</span>
+                                        
+                                            <span class="tag-pill">bash</span>
+                                        
+                                            <span class="tag-pill">pi-hole</span>
+                                        
+                                    </div>
+                                    
+                                </div>
+                            </div>
+                        </article>
+                    
+                        <article class="project-card" data-tilt>
+                            <div class="project-media ">
+                                
+                                    <img src="/img/whatnow.jpeg" alt="what now band photo" class="project-image" loading="lazy">
+                                
+                            </div>
+
+                            <div class="project-content">
+                                <div class="project-top">
+                                    <h3>what now</h3>
+                                    <span class="project-date">music</span>
+                                </div>
+                                <p class="project-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
+                                <div class="project-footer">
+                                    <div class="project-tags">
+                                        
+                                            <span class="tag-pill">seattle</span>
+                                        
+                                            <span class="tag-pill">bedroom music</span>
+                                        
+                                    </div>
+                                    
+                                        <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" class="project-link">
+                                            listen
+                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
+                                            </svg>
+                                        </a>
+                                    
+                                </div>
+                            </div>
+                        </article>
+                    
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-name">rayhan irfan</p>
+            <div class="footer-links">
+                <a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a>
+                <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+                <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
             </div>
         </div>
-    </section>
+    </footer>
 
     <script src="/js/scroll-animations.js"></script>
 </body>

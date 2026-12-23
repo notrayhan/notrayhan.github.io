@@ -1,73 +1,276 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <link rel="stylesheet" href="/style.css">
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
+    <meta name="theme-color" content="#0b0406">
+    <link rel="stylesheet" href="/style.css">
     <title>{{ title }}</title>
 </head>
 <body>
-    <!-- Page 1: about -->
+    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+    <div class="ambient-glow ambient-glow-a" aria-hidden="true"></div>
+    <div class="ambient-glow ambient-glow-b" aria-hidden="true"></div>
+
     <header id="main-header">
-        <nav>
-          <ul>
-            {% for item in navigation %}
-              <li><a href="{{ item.url }}">{{ item.text }}</a></li>
-            {% endfor %}
-          </ul>
+        <nav aria-label="Primary">
+            <ul class="nav-list">
+                {% for item in navigation %}
+                    <li><a href="{{ item.url }}" class="nav-link {% if loop.first %}is-active{% endif %}" data-section="{{ item.url | replace('#', '') }}">{{ item.text }}</a></li>
+                {% endfor %}
+            </ul>
         </nav>
+        <div class="scroll-progress" aria-hidden="true"></div>
     </header>
 
-    <section id="page-1" class="full-page is-visible">
-        {{ content | safe }}
-    </section>
-
-    <!-- Page 2: experience -->
-    <section id="page-2" class="full-page">
-        <div class="content-wrapper">
-            <h1 class="section-title">experience</h1>
-            <div class="jobs-container">
-                <div class="job-tabs">
-                    {% for job in experience %}
-                        <button class="job-tab {% if loop.first %}active{% endif %}" data-target="{{ job.id }}">{{ job.company }}</button>
-                    {% endfor %}
-                    <div class="tab-indicator"></div>
-                </div>
-                <div class="job-panels">
-                    {% for job in experience %}
-                        <div id="{{ job.id }}" class="job-panel {% if loop.first %}active{% endif %}">
-                            <h3>{{ job.position }} <a href="{{ job.link }}" target="_blank" rel="noopener noreferrer"><img src="{{ job.logo }}" alt="{{ job.company }} Logo" class="job-company-logo {{ job.logoClass }}"></a></h3>
-                            <p class="job-period">{{ job.period }}</p>
-                            <ul>
-                                {% for item in job.description %}
-                                    <li>{{ item }}</li>
-                                {% endfor %}
-                            </ul>
-                        </div>
-                    {% endfor %}
-                </div>
+    <main>
+        <!-- Page 1: about -->
+        <section id="page-1" class="full-page hero-section is-visible">
+            <div class="content-wrapper">
+                {{ content | safe }}
             </div>
-        </div>
-    </section>
+            <a href="#page-2" class="scroll-cue" aria-label="Scroll to experience">
+                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
+                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
+                </svg>
+            </a>
+        </section>
 
-    <!-- Page 3: projects -->
-    <section id="page-3" class="full-page">
-        <div class="content-wrapper">
-            <h1 class="section-title">projects</h1>
-            <div class="projects-grid">
-                <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" class="project-card-link">
-                    <div class="project-card">
-                        <img src="/img/whatnow.jpeg" alt="what now band photo" class="project-image">
-                        <div class="project-content">
-                            <h3>what now</h3>
-                            <p>based in seattle, we make music in a bedroom for you to enjoy in your bedroom</p>
-                        </div>
+        <!-- Page 2: experience -->
+        {% set firstJob = experience[0] %}
+        <section id="page-2" class="full-page section-block">
+            <div class="content-wrapper">
+                <div class="section-heading">
+                    <h2 class="section-title">experience</h2>
+                </div>
+
+                <div
+                    class="jobs-container"
+                    style="--job-accent: {{ firstJob.accent }}; --job-accent-soft: {{ firstJob.accentSoft }}; --job-accent-glow: {{ firstJob.accentGlow }}; --job-accent-border: {{ firstJob.accentBorder }};"
+                >
+                    <div class="job-tabs" role="tablist" aria-label="Work experience">
+                        <div class="tab-indicator" aria-hidden="true"></div>
+                        {% for job in experience %}
+                            <button
+                                type="button"
+                                role="tab"
+                                id="tab-{{ job.id }}"
+                                aria-controls="{{ job.id }}"
+                                aria-selected="{% if loop.first %}true{% else %}false{% endif %}"
+                                tabindex="{% if loop.first %}0{% else %}-1{% endif %}"
+                                class="job-tab {% if loop.first %}active{% endif %}"
+                                data-target="{{ job.id }}"
+                                data-accent="{{ job.accent }}"
+                                data-accent-soft="{{ job.accentSoft }}"
+                                data-accent-glow="{{ job.accentGlow }}"
+                                data-accent-border="{{ job.accentBorder }}"
+                            >
+                                <span class="tab-dot" style="background: {{ job.accent }};" aria-hidden="true"></span>
+                                <span>{{ job.tabLabel }}</span>
+                            </button>
+                        {% endfor %}
                     </div>
-                </a>
-                <!-- You can add more project cards here in the future -->
+
+                    <div class="job-panels">
+                        {% for job in experience %}
+                            <article
+                                id="{{ job.id }}"
+                                role="tabpanel"
+                                aria-labelledby="tab-{{ job.id }}"
+                                class="job-panel {% if loop.first %}active{% endif %}"
+                                {% if not loop.first %}hidden{% endif %}
+                            >
+                                <div class="job-header">
+                                    <div>
+                                        <h3 class="job-position">{{ job.position }}</h3>
+                                        <p class="job-company-line">
+                                            <a href="{{ job.link }}" target="_blank" rel="noopener noreferrer" class="job-company-link">{{ job.company }}</a>
+                                            <span class="meta-sep" aria-hidden="true">·</span>
+                                            <span>{{ job.location }}</span>
+                                        </p>
+                                    </div>
+                                    <a href="{{ job.link }}" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="{{ job.company }}">
+                                        <img src="{{ job.logo }}" alt="{{ job.company }} logo" class="job-company-logo {{ job.logoClass }}">
+                                    </a>
+                                </div>
+
+                                <div class="job-meta-row">
+                                    <p class="job-period">{{ job.period }}</p>
+                                    {% if job.extraLink %}
+                                        <a href="{{ job.extraLink.url }}" target="_blank" rel="noopener noreferrer" class="job-extra-link">
+                                            {{ job.extraLink.text }}
+                                            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
+                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                </div>
+
+                                <ul class="job-bullets">
+                                    {% for item in job.description %}
+                                        <li>{{ item }}</li>
+                                    {% endfor %}
+                                </ul>
+                            </article>
+                        {% endfor %}
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 3: projects -->
+        <section id="page-3" class="full-page section-block">
+            <div class="content-wrapper">
+                <div class="section-heading">
+                    <h2 class="section-title">projects</h2>
+                </div>
+
+                <div class="projects-grid {% if projects.length == 1 %}is-single{% endif %}">
+                    {% for project in projects %}
+                        <article class="project-card {% if projects.length == 1 %}is-featured{% endif %}" data-tilt>
+                            <div class="project-media {% if project.visual %}project-media-{{ project.visual }}{% endif %}">
+                                {% if project.image %}
+                                    <img src="{{ project.image }}" alt="{{ project.alt }}" class="project-image" loading="lazy">
+                                {% elif project.visual == 'reverie' %}
+                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
+                                        <g class="turntable-plinth">
+                                            <rect x="76" y="20" width="208" height="150" rx="16" class="plinth-base"/>
+                                            <circle cx="164" cy="95" r="58" class="vinyl-disc"/>
+                                            <g class="vinyl-spin">
+                                                <circle cx="164" cy="95" r="50" class="vinyl-groove"/>
+                                                <circle cx="164" cy="95" r="40" class="vinyl-groove"/>
+                                                <circle cx="164" cy="95" r="30" class="vinyl-groove"/>
+                                                <circle cx="164" cy="95" r="18" class="vinyl-label"/>
+                                                <path d="M164 77 A18 18 0 0 1 182 95" fill="none" stroke="#f5ecee" stroke-width="2" opacity="0.55"/>
+                                                <circle cx="164" cy="95" r="4.5" class="vinyl-spindle"/>
+                                            </g>
+                                            <g class="tonearm">
+                                                <circle cx="256" cy="48" r="9" class="tonearm-base"/>
+                                                <path d="M256 48 L244 108 L224 128" fill="none" class="tonearm-bar" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
+                                                <circle cx="256" cy="144" r="5" class="tonearm-led"/>
+                                            </g>
+                                        </g>
+                                    </svg>
+                                {% endif %}
+                            </div>
+
+                            <div class="project-content">
+                                <div class="project-top">
+                                    <h3>{{ project.title }}</h3>
+                                    <span class="project-date">{{ project.date }}</span>
+                                </div>
+                                <p class="project-desc">{{ project.description }}</p>
+                                <div class="project-footer">
+                                    <div class="project-tags">
+                                        {% for tag in project.tags %}
+                                            <span class="tag-pill">{{ tag }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    {% if project.link %}
+                                        <a href="{{ project.link }}" target="_blank" rel="noopener noreferrer" class="project-link">
+                                            {{ project.linkLabel }}
+                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+
+        <!-- Page 4: interests -->
+        <section id="page-4" class="full-page section-block">
+            <div class="content-wrapper">
+                <div class="section-heading">
+                    <h2 class="section-title">interests</h2>
+                    <p class="section-subtitle">homelabbing and music</p>
+                </div>
+
+                <div class="projects-grid">
+                    {% for item in interests %}
+                        <article class="project-card" data-tilt>
+                            <div class="project-media {% if item.visual %}project-media-{{ item.visual }}{% endif %}">
+                                {% if item.image %}
+                                    <img src="{{ item.image }}" alt="{{ item.alt }}" class="project-image" loading="lazy">
+                                {% elif item.visual == 'homelab' %}
+                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
+                                        <g class="mesh-lines" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5">
+                                            <line x1="180" y1="95" x2="72" y2="48"/>
+                                            <line x1="180" y1="95" x2="288" y2="48"/>
+                                            <line x1="180" y1="95" x2="72" y2="142"/>
+                                            <line x1="180" y1="95" x2="288" y2="142"/>
+                                            <line x1="72" y1="48" x2="288" y2="48" opacity="0.28"/>
+                                            <line x1="72" y1="142" x2="288" y2="142" opacity="0.28"/>
+                                        </g>
+                                        <g class="mesh-nodes">
+                                            <circle cx="72" cy="48" r="14" class="node-outer"/>
+                                            <circle cx="72" cy="48" r="4.5" class="node-core"/>
+                                            <text x="72" y="75" text-anchor="middle" class="svg-label">linux</text>
+
+                                            <circle cx="288" cy="48" r="14" class="node-outer"/>
+                                            <circle cx="288" cy="48" r="4.5" class="node-core"/>
+                                            <text x="288" y="75" text-anchor="middle" class="svg-label">windows</text>
+
+                                            <circle cx="72" cy="142" r="14" class="node-outer"/>
+                                            <circle cx="72" cy="142" r="4.5" class="node-core"/>
+                                            <text x="72" y="169" text-anchor="middle" class="svg-label">macos</text>
+
+                                            <circle cx="288" cy="142" r="14" class="node-outer"/>
+                                            <circle cx="288" cy="142" r="4.5" class="node-core"/>
+                                            <text x="288" y="169" text-anchor="middle" class="svg-label">ios</text>
+
+                                            <circle cx="180" cy="95" r="28" class="hub-ring"/>
+                                            <circle cx="180" cy="95" r="18" class="hub-core"/>
+                                            <text x="180" y="99" text-anchor="middle" class="svg-hub-label">pi</text>
+                                        </g>
+                                    </svg>
+                                {% endif %}
+                            </div>
+
+                            <div class="project-content">
+                                <div class="project-top">
+                                    <h3>{{ item.title }}</h3>
+                                    <span class="project-date">{{ item.date }}</span>
+                                </div>
+                                <p class="project-desc">{{ item.description }}</p>
+                                <div class="project-footer">
+                                    <div class="project-tags">
+                                        {% for tag in item.tags %}
+                                            <span class="tag-pill">{{ tag }}</span>
+                                        {% endfor %}
+                                    </div>
+                                    {% if item.link %}
+                                        <a href="{{ item.link }}" target="_blank" rel="noopener noreferrer" class="project-link">
+                                            {{ item.linkLabel }}
+                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
+                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
+                                            </svg>
+                                        </a>
+                                    {% endif %}
+                                </div>
+                            </div>
+                        </article>
+                    {% endfor %}
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <footer class="site-footer">
+        <div class="footer-inner">
+            <p class="footer-name">rayhan irfan</p>
+            <div class="footer-links">
+                <a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a>
+                <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+                <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
             </div>
         </div>
-    </section>
+    </footer>
 
     <script src="/js/scroll-animations.js"></script>
 </body>

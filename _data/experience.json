@@ -1,29 +1,66 @@
 [
   {
-    "id": "job-1",
-    "company": "uw bothell",
-    "logo": "/img/uw.svg",
-    "logoClass": "uw-logo",
-    "link": "https://www.uwb.edu/",
-    "position": "lead tutor + peer facilitator",
-    "period": "sept 2024 - current",
+    "id": "job-ericsson",
+    "tabLabel": "ericsson",
+    "company": "ericsson software technologies",
+    "location": "athlone, ireland",
+    "logo": "/img/ericsson.svg",
+    "logoClass": "ericsson-logo",
+    "link": "https://est.tech/",
+    "position": "software engineer intern",
+    "period": "june 2026 - dec 2026",
+    "accent": "#4da3ff",
+    "accentSoft": "rgba(77, 163, 255, 0.14)",
+    "accentGlow": "rgba(0, 130, 240, 0.24)",
+    "accentBorder": "rgba(77, 163, 255, 0.36)",
+    "extraLink": {
+      "text": "github.com/rayhanest",
+      "url": "https://github.com/rayhanest"
+    },
     "description": [
-      "work with professors to assist peers in the classroom",
-      "tutor @ the quantitative skills center in STEM subjects: computer science, calculus, etc",
-      "mentor new tutors on best practices and fostering a growth mindset"
+      "fixed 46+ cves across 18 merged open-source pull requests (including 16 in ragflow, plus async and castor) by updating dependencies, moving off deprecated sdks, and checking fixes with automated scans and tests",
+      "backported 7 cve fixes across legacy rabbitmq (erlang) and spring framework repos after confirming each bug could be reached in deployed code",
+      "moved legacy ci pipelines to github actions in 3 rabbitmq repos and added docker layer caching, which cut ci run times by over 60% after cold start",
+      "built a python cli tool that scans and triages vulnerabilities across 150+ open-source repos used inside ericsson"
     ]
   },
   {
-    "id": "job-2",
+    "id": "job-uwb",
+    "tabLabel": "uw bothell",
+    "company": "university of washington, bothell",
+    "location": "bothell, wa",
+    "logo": "/img/uw.svg",
+    "logoClass": "uw-logo",
+    "link": "https://www.uwb.edu/",
+    "position": "lead peer tutor + facilitator",
+    "period": "sept 2024 - current",
+    "accent": "#b394ff",
+    "accentSoft": "rgba(179, 148, 255, 0.14)",
+    "accentGlow": "rgba(128, 92, 230, 0.24)",
+    "accentBorder": "rgba(179, 148, 255, 0.36)",
+    "description": [
+      "tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)",
+      "lead pair-programming discussions in classes of up to 30 students alongside professors",
+      "mentor new peer tutors on teaching habits and structured debugging"
+    ]
+  },
+  {
+    "id": "job-cwk",
+    "tabLabel": "coding with kids",
     "company": "coding with kids",
+    "location": "seattle area",
     "logo": "/img/cwk.png",
     "logoClass": "cwk-logo",
     "link": "https://www.codingwithkids.com/",
-    "position": "instructor",
+    "position": "coding instructor",
     "period": "march 2023 - oct 2025",
+    "accent": "#ff914d",
+    "accentSoft": "rgba(255, 145, 77, 0.14)",
+    "accentGlow": "rgba(232, 108, 37, 0.24)",
+    "accentBorder": "rgba(255, 145, 77, 0.36)",
     "description": [
-      "taught programming fundamentals to students aged 5-18 using scratch, python, and java",
-      "managed classroom dynamics and adapted curriculum to different skill levels"
+      "taught computer science basics to 15+ k-12 students each week in after-school classes, camps, and private lessons",
+      "ran hands-on coding lessons across java, c#, and python"
     ]
   }
 ]
