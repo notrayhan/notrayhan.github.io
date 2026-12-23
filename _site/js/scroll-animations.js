@@ -420,15 +420,8 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath();
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(153, 53, 53, ${(life * 0.5).toFixed(3)})`;
-            ctx.lineWidth = life * 6.5;
-            ctx.stroke();
-
-            ctx.beginPath();
-            ctx.moveTo(p0.x, p0.y);
-            ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(242, 232, 232, ${(life * 0.68).toFixed(3)})`;
-            ctx.lineWidth = life * 2.1;
+            ctx.strokeStyle = `rgba(214, 207, 207, ${(life * 0.42).toFixed(3)})`;
+            ctx.lineWidth = life * 1.8;
             ctx.stroke();
           }
 
@@ -436,8 +429,8 @@ document.addEventListener('DOMContentLoaded', () => {
           const headLife = Math.max(0, 1 - (now - head.t) / maxAge);
           if (headLife > 0.12) {
             ctx.beginPath();
-            ctx.arc(head.x, head.y, 2.2 * headLife, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 248, 248, ${(headLife * 0.92).toFixed(3)})`;
+            ctx.arc(head.x, head.y, 1.5 * headLife, 0, Math.PI * 2);
+            ctx.fillStyle = `rgba(239, 236, 236, ${(headLife * 0.58).toFixed(3)})`;
             ctx.fill();
           }
         }
@@ -446,14 +439,14 @@ document.addEventListener('DOMContentLoaded', () => {
           const s = sparks[i];
           s.x += s.vx;
           s.y += s.vy;
-          s.life -= 0.032;
+          s.life -= 0.036;
           if (s.life <= 0) {
             sparks.splice(i, 1);
             continue;
           }
           ctx.beginPath();
-          ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(201, 107, 107, ${(s.life * 0.65).toFixed(3)})`;
+          ctx.arc(s.x, s.y, s.size * 0.7 * s.life, 0, Math.PI * 2);
+          ctx.fillStyle = `rgba(180, 168, 168, ${(s.life * 0.45).toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -486,12 +479,11 @@ document.addEventListener('DOMContentLoaded', () => {
         const tailX = m.x - m.vx * 14;
         const tailY = m.y - m.vy * 14;
         const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(255, 248, 248, ${(m.life * 0.85).toFixed(3)})`);
-        grad.addColorStop(0.35, `rgba(153, 53, 53, ${(m.life * 0.52).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(71, 25, 25, 0)');
+        grad.addColorStop(0, `rgba(239, 236, 236, ${(m.life * 0.6).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(214, 207, 207, 0)');
 
         ctx.strokeStyle = grad;
-        ctx.lineWidth = 1.6;
+        ctx.lineWidth = 1.2;
         ctx.lineCap = 'round';
         ctx.beginPath();
         ctx.moveTo(m.x, m.y);
