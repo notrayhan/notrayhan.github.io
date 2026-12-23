@@ -9,19 +9,20 @@
     "link": "https://est.tech/",
     "position": "software engineer intern",
     "period": "june 2026 - dec 2026",
-    "accent": "#4da3ff",
-    "accentSoft": "rgba(77, 163, 255, 0.14)",
-    "accentGlow": "rgba(0, 130, 240, 0.24)",
-    "accentBorder": "rgba(77, 163, 255, 0.36)",
+    "accent": "#7cc4ff",
+    "accentSoft": "rgba(124, 196, 255, 0.14)",
+    "accentGlow": "rgba(124, 196, 255, 0.20)",
+    "accentBorder": "rgba(124, 196, 255, 0.42)",
     "extraLink": {
       "text": "github.com/rayhanest",
       "url": "https://github.com/rayhanest"
     },
     "description": [
-      "fixed 46+ cves across 18 merged open-source pull requests (including 16 in ragflow, plus async and castor) by updating dependencies, moving off deprecated sdks, and checking fixes with automated scans and tests",
-      "backported 7 cve fixes across legacy rabbitmq (erlang) and spring framework repos after confirming each bug could be reached in deployed code",
-      "moved legacy ci pipelines to github actions in 3 rabbitmq repos and added docker layer caching, which cut ci run times by over 60% after cold start",
-      "built a python cli tool that scans and triages vulnerabilities across 150+ open-source repos used inside ericsson"
+      "found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)",
+      "checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases",
+      "built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort",
+      "moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start",
+      "reviewed teammates' security fixes and mentored high school interns through ericsson's infuse program"
     ]
   },
   {

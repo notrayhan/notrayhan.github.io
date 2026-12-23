@@ -87,7 +87,7 @@
 
                 <div
                     class="jobs-container"
-                    style="--job-accent: #4da3ff; --job-accent-soft: rgba(77, 163, 255, 0.14); --job-accent-glow: rgba(0, 130, 240, 0.24); --job-accent-border: rgba(77, 163, 255, 0.36);"
+                    style="--job-accent: #7cc4ff; --job-accent-soft: rgba(124, 196, 255, 0.14); --job-accent-glow: rgba(124, 196, 255, 0.20); --job-accent-border: rgba(124, 196, 255, 0.42);"
                 >
                     <div class="job-tabs" role="tablist" aria-label="Work experience">
                         <div class="tab-indicator" aria-hidden="true"></div>
@@ -101,12 +101,12 @@
                                 tabindex="0"
                                 class="job-tab active"
                                 data-target="job-ericsson"
-                                data-accent="#4da3ff"
-                                data-accent-soft="rgba(77, 163, 255, 0.14)"
-                                data-accent-glow="rgba(0, 130, 240, 0.24)"
-                                data-accent-border="rgba(77, 163, 255, 0.36)"
+                                data-accent="#7cc4ff"
+                                data-accent-soft="rgba(124, 196, 255, 0.14)"
+                                data-accent-glow="rgba(124, 196, 255, 0.20)"
+                                data-accent-border="rgba(124, 196, 255, 0.42)"
                             >
-                                <span class="tab-dot" style="background: #4da3ff;" aria-hidden="true"></span>
+                                <span class="tab-dot" style="background: #7cc4ff;" aria-hidden="true"></span>
                                 <span>ericsson</span>
                             </button>
                         
@@ -185,13 +185,15 @@
 
                                 <ul class="job-bullets">
                                     
-                                        <li>fixed 46+ cves across 18 merged open-source pull requests (including 16 in ragflow, plus async and castor) by updating dependencies, moving off deprecated sdks, and checking fixes with automated scans and tests</li>
+                                        <li>found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)</li>
                                     
-                                        <li>backported 7 cve fixes across legacy rabbitmq (erlang) and spring framework repos after confirming each bug could be reached in deployed code</li>
+                                        <li>checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases</li>
                                     
-                                        <li>moved legacy ci pipelines to github actions in 3 rabbitmq repos and added docker layer caching, which cut ci run times by over 60% after cold start</li>
+                                        <li>built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort</li>
                                     
-                                        <li>built a python cli tool that scans and triages vulnerabilities across 150+ open-source repos used inside ericsson</li>
+                                        <li>moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start</li>
+                                    
+                                        <li>reviewed teammates&#39; security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
                                     
                                 </ul>
                             </article>
