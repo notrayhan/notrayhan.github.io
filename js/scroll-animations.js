@@ -150,7 +150,7 @@ document.addEventListener('DOMContentLoaded', () => {
     requestAnimationFrame(syncActiveIndicator);
   }
 
-  // --- Subtle 3D tilt on project cards ---
+  // --- Meteor cursor trail & accurate J2000 constellations ---
   if (!prefersReducedMotion) {
     const isFinePointer = window.matchMedia('(pointer: fine)').matches;
     const trail = [];
@@ -192,23 +192,6 @@ document.addEventListener('DOMContentLoaded', () => {
       document.addEventListener('pointerleave', () => {
         lastPointer = null;
       });
-
-      const tiltCards = document.querySelectorAll('[data-tilt]');
-      for (const card of tiltCards) {
-        card.addEventListener('pointermove', (event) => {
-          const rect = card.getBoundingClientRect();
-          const x = event.clientX - rect.left;
-          const y = event.clientY - rect.top;
-          const rx = ((y / rect.height) - 0.5) * -6;
-          const ry = ((x / rect.width) - 0.5) * 6;
-
-          card.style.transform = `perspective(900px) rotateX(${rx.toFixed(2)}deg) rotateY(${ry.toFixed(2)}deg) translateY(-4px)`;
-        });
-
-        card.addEventListener('pointerleave', () => {
-          card.style.transform = '';
-        });
-      }
     }
 
     // --- Accurate J2000 constellations + meteor cursor trail ---

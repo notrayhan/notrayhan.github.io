@@ -10,8 +10,6 @@
 </head>
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
-    <div class="ambient-glow ambient-glow-a" aria-hidden="true"></div>
-    <div class="ambient-glow ambient-glow-b" aria-hidden="true"></div>
 
     <header id="main-header">
         <nav aria-label="Primary">
@@ -128,7 +126,7 @@
 
                 <div class="projects-grid {% if projects.length == 1 %}is-single{% endif %}">
                     {% for project in projects %}
-                        <article class="project-card {% if projects.length == 1 %}is-featured{% endif %}" data-tilt>
+                        <article class="project-card {% if projects.length == 1 %}is-featured{% endif %}">
                             <div class="project-media {% if project.visual %}project-media-{{ project.visual }}{% endif %}">
                                 {% if project.image %}
                                     <img src="{{ project.image }}" alt="{{ project.alt }}" class="project-image" loading="lazy">
@@ -213,7 +211,7 @@
 
                 <div class="projects-grid">
                     {% for item in interests %}
-                        <article class="project-card" data-tilt>
+                        <article class="project-card">
                             <div class="project-media {% if item.visual %}project-media-{{ item.visual }}{% endif %}">
                                 {% if item.image %}
                                     <img src="{{ item.image }}" alt="{{ item.alt }}" class="project-image" loading="lazy">

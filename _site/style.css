@@ -23,7 +23,6 @@
   --ease-out-expo: cubic-bezier(0.16, 1, 0.3, 1);
 
   --header-height: 76px;
-  --shadow-card: 0 18px 42px rgba(6, 2, 4, 0.48);
 }
 
 @font-face {
@@ -107,7 +106,7 @@ a {
   outline-offset: 3px;
 }
 
-/* --- Ambient Layered Background --- */
+/* --- Background Constellation Canvas --- */
 #bg-canvas {
   position: fixed;
   inset: 0;
@@ -116,44 +115,6 @@ a {
   pointer-events: none;
   z-index: 0;
   opacity: 0.72;
-}
-
-.ambient-glow {
-  position: fixed;
-  border-radius: 50%;
-  pointer-events: none;
-  z-index: 0;
-  filter: blur(110px);
-  opacity: 0.42;
-  will-change: transform;
-}
-
-.ambient-glow-a {
-  width: 520px;
-  height: 520px;
-  top: -160px;
-  right: -110px;
-  background: radial-gradient(circle, rgba(107, 35, 35, 0.48), transparent 68%);
-  animation: driftA 22s ease-in-out infinite alternate;
-}
-
-.ambient-glow-b {
-  width: 480px;
-  height: 480px;
-  bottom: -140px;
-  left: -130px;
-  background: radial-gradient(circle, rgba(71, 25, 25, 0.56), transparent 70%);
-  animation: driftB 26s ease-in-out infinite alternate;
-}
-
-@keyframes driftA {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(-48px, 60px, 0) scale(1.08); }
-}
-
-@keyframes driftB {
-  from { transform: translate3d(0, 0, 0) scale(1); }
-  to { transform: translate3d(56px, -42px, 0) scale(1.06); }
 }
 
 /* --- Floating Pill Header & Scroll Progress --- */
@@ -165,17 +126,14 @@ a {
   z-index: 1000;
   padding: 6px;
   border-radius: var(--radius-pill);
-  background: rgba(24, 22, 22, 0.78);
+  background: rgba(24, 22, 22, 0.92);
   border: 1px solid var(--border-color);
-  backdrop-filter: blur(14px);
-  -webkit-backdrop-filter: blur(14px);
-  box-shadow: 0 12px 32px rgba(4, 1, 2, 0.45);
   overflow: hidden;
-  transition: background-color 0.3s ease, border-color 0.3s ease;
+  transition: background-color 0.25s ease, border-color 0.25s ease;
 }
 
 #main-header.scrolled {
-  background: rgba(22, 20, 20, 0.92);
+  background: #181616;
   border-color: var(--border-strong);
 }
 
@@ -282,13 +240,12 @@ main,
   letter-spacing: -0.04em;
   line-height: 1.02;
   color: var(--text-color);
-  transition: transform 0.35s var(--ease-out-expo), color 0.35s var(--ease-out-expo);
+  transition: color 0.25s ease;
   animation: heroRise 0.9s var(--ease-out-expo) both;
 }
 
 .hero-name:hover {
   color: var(--primary-soft);
-  transform: scale(1.02);
 }
 
 .hero-bio {
@@ -337,14 +294,13 @@ main,
   border: 1px solid var(--border-color);
   background: rgba(28, 25, 25, 0.72);
   color: var(--text-soft);
-  transition: transform 0.28s var(--ease-out-expo), color 0.25s ease, border-color 0.25s ease, background-color 0.25s ease;
+  transition: color 0.2s ease, border-color 0.2s ease, background-color 0.2s ease;
 }
 
 .social-links a:hover {
-  transform: translateY(-3px);
-  color: #fff6f6;
-  border-color: var(--primary-color);
-  background: var(--burgundy-deep);
+  color: var(--text-color);
+  border-color: var(--border-strong);
+  background: var(--surface-hover);
 }
 
 .social-links svg {
@@ -583,11 +539,11 @@ main,
   flex-shrink: 0;
   border-radius: 12px;
   background: transparent;
-  transition: transform 0.28s var(--ease-out-expo);
+  transition: opacity 0.2s ease;
 }
 
 .job-logo-wrap:hover {
-  transform: scale(1.06);
+  opacity: 0.82;
 }
 
 .job-company-logo {
@@ -706,17 +662,12 @@ main,
   background: var(--surface-color);
   border: 1px solid var(--border-color);
   overflow: hidden;
-  transform-style: preserve-3d;
-  transition:
-    transform 0.28s var(--ease-out-expo),
-    border-color 0.3s ease,
-    box-shadow 0.35s var(--ease-out-expo);
-  will-change: transform;
+  transition: background-color 0.22s ease, border-color 0.22s ease;
 }
 
 .project-card:hover {
+  background-color: var(--surface-hover);
   border-color: var(--border-strong);
-  box-shadow: var(--shadow-card);
 }
 
 .project-media {
@@ -732,11 +683,6 @@ main,
   height: 100%;
   object-fit: cover;
   display: block;
-  transition: transform 0.6s var(--ease-out-expo);
-}
-
-.project-card:hover .project-image {
-  transform: scale(1.04);
 }
 
 .project-svg {
@@ -964,8 +910,8 @@ main,
 }
 
 .project-link:hover {
-  color: #fff6f6;
-  transform: translate(1px, -1px);
+  color: var(--text-color);
+  text-decoration: underline;
 }
 
 /* --- Footer --- */
