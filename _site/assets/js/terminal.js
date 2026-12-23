@@ -9,7 +9,7 @@
       'focus: software engineering, security remediation, linux homelabbing',
     ].join('\n'),
     'experience.log': [
-      '[2026-06..2026-12] ericsson software technologies — software engineer intern (athlone, ireland)',
+      '[2026-06..2026-12] ericsson software technology — software engineer intern (athlone, ireland)',
       '  46+ cves resolved across 18 merged prs; rabbitmq & spring backports; repo-auditor cli; github actions + docker caching (>60% faster)',
       '[2024-09..current] university of washington, bothell — lead peer tutor + facilitator',
       '  30+ students/week in dsa and oop (java, c++); mentor new peer tutors',
@@ -185,7 +185,7 @@
           ].join('\n'), 'is-ok');
         } else if (sub === 'ping') {
           const target = parts[2] || 'pi-hub';
-          window.meshBg?.pulse(undefined, undefined, 1.35);
+          window.meshBg?.pingNode?.(target, 1.35);
           const r1 = (1.3 + Math.random() * 1.4).toFixed(1);
           const r2 = (1.1 + Math.random() * 1.5).toFixed(1);
           appendLine(output, [

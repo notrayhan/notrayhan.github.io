@@ -394,6 +394,17 @@ body.mode-plain #space-planets {
   animation: bandSway 9s ease-in-out infinite alternate;
 }
 
+.planet-crescent {
+  width: 56px;
+  left: 11%;
+  top: 50%;
+  animation: planetDriftCrescent 16s ease-in-out infinite alternate;
+}
+
+.planet-meridian-spin {
+  animation: meridianDashCrawl 10s linear infinite;
+}
+
 .planet-rocky {
   width: 46px;
   left: 16%;
@@ -416,6 +427,17 @@ body.mode-plain #space-planets {
   0%   { translate: 0 0; rotate: 0deg; }
   50%  { translate: 8px 9px; rotate: 4deg; }
   100% { translate: -5px 12px; rotate: -3deg; }
+}
+
+@keyframes planetDriftCrescent {
+  0%   { translate: 0 0; rotate: -2deg; }
+  50%  { translate: 5px -8px; rotate: 3deg; }
+  100% { translate: -3px 6px; rotate: -1deg; }
+}
+
+@keyframes meridianDashCrawl {
+  from { stroke-dashoffset: 0; }
+  to   { stroke-dashoffset: -36; }
 }
 
 @keyframes planetDriftRocky {
@@ -463,6 +485,12 @@ body.mode-plain #space-planets {
     width: 48px;
     right: 8%;
     top: 10%;
+  }
+
+  .planet-crescent {
+    width: 44px;
+    left: 9%;
+    top: 14%;
   }
 
   .planet-rocky {
@@ -951,6 +979,17 @@ body.mode-os .exp-company a:hover {
 .mesh-table th {
   color: var(--green);
   background: var(--bg);
+}
+
+.mesh-table tr.is-pinging td {
+  background: rgba(var(--mesh-rgb), 0.12);
+  color: var(--text);
+}
+
+.mesh-table td.is-pong {
+  color: var(--green-bright);
+  font-variant-numeric: tabular-nums;
+  white-space: nowrap;
 }
 
 .status-up {
@@ -1471,9 +1510,12 @@ body.mode-os .exp-company a:hover {
     cursor: default;
   }
 
-  .win-btn-min,
-  .win-btn-close {
+  .win-btn-min {
     display: none;
+  }
+
+  .win-btn-close {
+    display: inline-flex;
   }
 
   .projects-layout {

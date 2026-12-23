@@ -6,8 +6,8 @@
     <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
     <meta name="theme-color" content="#111111">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Cpath d='M7 10l6 6-6 6M15 22h10' stroke='%23e06c6c' stroke-width='2.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/assets/css/theme.css?v=11">
-    <link rel="stylesheet" href="/assets/css/plain.css?v=8">
+    <link rel="stylesheet" href="/assets/css/theme.css?v=14">
+    <link rel="stylesheet" href="/assets/css/plain.css?v=10">
     <title>rayhan irfan</title>
 </head>
 <body class="mode-os">
@@ -45,16 +45,16 @@
     <div id="scanlines" aria-hidden="true"></div>
     <canvas id="mesh-canvas" aria-hidden="true"></canvas>
     <div id="space-planets" class="space-planets" aria-hidden="true">
-        <!-- Lower right open space: ringed planet (reacts to bass) -->
-        <svg class="space-planet planet-ringed" viewBox="0 0 96 64" fill="none">
+        <!-- win-pc: ringed powerhouse world (lower right) -->
+        <svg class="space-planet planet-ringed" data-node="win-pc" viewBox="0 0 96 64" fill="none">
             <ellipse class="planet-ring-spin" cx="48" cy="34" rx="40" ry="10" transform="rotate(-14 48 34)" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
             <circle cx="48" cy="32" r="15" fill="#121212" stroke="currentColor" stroke-width="1.2"/>
             <path d="M35 28h26M34 36h28" stroke="currentColor" stroke-width="0.9" opacity="0.35"/>
             <path d="M10 43.5a40 10 -14 0 0 76 -19" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
             <circle class="planet-moon" cx="48" cy="34" r="2.2" fill="currentColor" opacity="0.9"/>
         </svg>
-        <!-- Upper right margin: banded gas giant (reacts to mids) -->
-        <svg class="space-planet planet-banded" viewBox="0 0 64 64" fill="none">
+        <!-- pi-hub: banded always-on hub (upper right) -->
+        <svg class="space-planet planet-banded" data-node="pi-hub" viewBox="0 0 64 64" fill="none">
             <g class="planet-orbit-spin">
                 <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 6" opacity="0.35"/>
                 <circle cx="32" cy="7" r="1.6" fill="currentColor" opacity="0.8"/>
@@ -62,8 +62,14 @@
             <circle cx="32" cy="32" r="18" fill="#121212" stroke="currentColor" stroke-width="1.2"/>
             <path class="planet-bands" d="M16 24h32M14 31h36M16 39h32M21 45h22" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
         </svg>
-        <!-- Lower left margin: small cratered rocky world (reacts to highs) -->
-        <svg class="space-planet planet-rocky" viewBox="0 0 48 48" fill="none">
+        <!-- macbook: sleek crescent orb (mid left) -->
+        <svg class="space-planet planet-crescent" data-node="macbook" viewBox="0 0 56 56" fill="none">
+            <circle cx="28" cy="28" r="14" fill="#121212" stroke="currentColor" stroke-width="1.1"/>
+            <path d="M28 14a14 14 0 0 1 0 28a8 14 0 0 1 0-28Z" fill="currentColor" opacity="0.18"/>
+            <ellipse class="planet-meridian-spin" cx="28" cy="28" rx="22" ry="7" transform="rotate(32 28 28)" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.45"/>
+        </svg>
+        <!-- iphone: compact rocky moon (lower left) -->
+        <svg class="space-planet planet-rocky" data-node="iphone" viewBox="0 0 48 48" fill="none">
             <g class="planet-rocky-spin">
                 <circle cx="24" cy="24" r="11" fill="#121212" stroke="currentColor" stroke-width="1.1"/>
                 <circle cx="20" cy="20" r="2.2" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
@@ -134,7 +140,7 @@
                 <hr class="os-divider">
                 <div class="os-kv-grid">
                     <span class="os-k">latest</span>
-                    <span class="os-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technologies</a></span>
+                    <span class="os-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technology</a></span>
                     <span class="os-k">current</span>
                     <span class="os-v">lead peer tutor @ <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer">uw bothell</a></span>
                 </div>
@@ -223,12 +229,12 @@
                                 <div>
                                     <h3 class="exp-role">software engineer intern</h3>
                                     <p class="exp-company">
-                                        <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technologies</a>
+                                        <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technology</a>
                                         · athlone, ireland
                                     </p>
                                 </div>
-                                <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" aria-label="ericsson software technologies">
-                                    <img src="/img/ericsson.svg" alt="ericsson software technologies logo" class="exp-logo ericsson-logo">
+                                <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" aria-label="ericsson software technology">
+                                    <img src="/img/ericsson.svg" alt="ericsson software technology logo" class="exp-logo ericsson-logo">
                                 </a>
                             </div>
                             <p class="exp-period">
@@ -576,7 +582,7 @@
                     <p class="plain-meta">seattle, wa · expected march 2027</p>
                     <div class="plain-kv-grid">
                         <span class="plain-k">latest</span>
-                        <span class="plain-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technologies</a></span>
+                        <span class="plain-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technology</a></span>
                         <span class="plain-k">current</span>
                         <span class="plain-v">lead peer tutor @ <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer">uw bothell</a></span>
                     </div>
@@ -597,12 +603,12 @@
                                 <div>
                                     <h3 class="plain-job-role">software engineer intern</h3>
                                     <p class="plain-job-company">
-                                        <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" style="color: #7cc4ff;">ericsson software technologies</a>
+                                        <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" style="color: #7cc4ff;">ericsson software technology</a>
                                         · athlone, ireland
                                     </p>
                                 </div>
-                                <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" aria-label="ericsson software technologies">
-                                    <img src="/img/ericsson.svg" alt="ericsson software technologies logo" class="plain-job-logo ericsson-logo">
+                                <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" aria-label="ericsson software technology">
+                                    <img src="/img/ericsson.svg" alt="ericsson software technology logo" class="plain-job-logo ericsson-logo">
                                 </a>
                             </div>
                             <p class="plain-job-meta">
@@ -740,7 +746,6 @@
                                     <th>addr</th>
                                     <th>os</th>
                                     <th>role</th>
-                                    <th>state</th>
                                 </tr>
                             </thead>
                             <tbody>
@@ -750,7 +755,6 @@
                                         <td>100.x.x.1</td>
                                         <td>raspberry pi 3</td>
                                         <td>wol jump host + pi-hole v6 dnssec</td>
-                                        <td class="plain-status-up">active</td>
                                     </tr>
                                 
                                     <tr>
@@ -758,7 +762,6 @@
                                         <td>100.x.x.2</td>
                                         <td>windows 11</td>
                                         <td>rx 9060 xt (16 gb) · ollama + sunshine</td>
-                                        <td class="plain-status-idle">idle</td>
                                     </tr>
                                 
                                     <tr>
@@ -766,7 +769,6 @@
                                         <td>100.x.x.3</td>
                                         <td>macbook air</td>
                                         <td>mobile dev machine</td>
-                                        <td class="plain-status-up">active</td>
                                     </tr>
                                 
                                     <tr>
@@ -774,7 +776,6 @@
                                         <td>100.x.x.4</td>
                                         <td>iphone</td>
                                         <td>remote ssh + dns client</td>
-                                        <td class="plain-status-up">active</td>
                                     </tr>
                                 
                             </tbody>
@@ -810,8 +811,8 @@
     </div>
 
     <script src="/assets/js/audio.js?v=8"></script>
-    <script src="/assets/js/mesh-bg.js?v=18"></script>
-    <script src="/assets/js/desktop.js?v=6"></script>
-    <script src="/assets/js/terminal.js?v=6"></script>
+    <script src="/assets/js/mesh-bg.js?v=20"></script>
+    <script src="/assets/js/desktop.js?v=10"></script>
+    <script src="/assets/js/terminal.js?v=8"></script>
 </body>
 </html>

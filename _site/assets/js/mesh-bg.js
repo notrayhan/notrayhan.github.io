@@ -401,11 +401,22 @@
     }
   }
 
+  function pingNode(nodeName) {
+    const match = planetItems.find((p) => p.node === nodeName);
+    if (!match) return;
+    match.energy = 1;
+    if (prefersReducedMotion) draw(0, true);
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     canvas = document.getElementById('mesh-canvas');
     const planetsEl = document.getElementById('space-planets');
     planetItems = planetsEl
-      ? Array.from(planetsEl.querySelectorAll('.space-planet'), (el) => ({ el, energy: 0 }))
+      ? Array.from(planetsEl.querySelectorAll('.space-planet'), (el) => ({
+          el,
+          node: el.getAttribute('data-node') || '',
+          energy: 0,
+        }))
       : [];
     if (!canvas) return;
     ctx = canvas.getContext('2d');
@@ -437,6 +448,7 @@
 
   window.meshBg = {
     pulse,
+    pingNode,
     refreshColor,
   };
 })();

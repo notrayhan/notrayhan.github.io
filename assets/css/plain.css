@@ -157,13 +157,14 @@ body.mode-plain ::selection {
 .plain-table-wrap {
   margin: 18px 0 20px;
   overflow-x: auto;
+  -webkit-overflow-scrolling: touch;
+  touch-action: pan-x pan-y;
 }
 
 .plain-mesh-table {
   width: 100%;
   border-collapse: collapse;
   font-size: 0.88rem;
-  min-width: 520px;
 }
 
 .plain-mesh-table th,
@@ -180,14 +181,6 @@ body.mode-plain ::selection {
 
 .plain-mesh-table td {
   color: #cfcbcb;
-}
-
-.plain-status-up {
-  color: #c96b6b !important;
-}
-
-.plain-status-idle {
-  color: #9a9393 !important;
 }
 
 .plain-links {
@@ -371,5 +364,16 @@ body.mode-plain ::selection {
 @media (max-width: 640px) {
   .plain-entry.has-photo {
     grid-template-columns: 1fr;
+  }
+
+  .plain-mesh-table {
+    font-size: 0.78rem;
+  }
+
+  .plain-mesh-table th,
+  .plain-mesh-table td {
+    padding: 7px 6px 7px 0;
+    vertical-align: top;
+    word-break: break-word;
   }
 }

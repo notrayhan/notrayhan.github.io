@@ -92,7 +92,7 @@
       },
       experience: { x: Math.min(180, Math.max(vw - 620, 114)), y: 54, w: Math.min(600, availW), h: Math.min(470, vh - 90), open: false },
       projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 54, w: Math.min(680, availW), h: Math.min(540, vh - 84), open: false },
-      homelab: { x: Math.min(220, Math.max(vw - 580, 114)), y: 74, w: Math.min(600, availW), h: Math.min(480, vh - 96), open: false },
+      homelab: { x: Math.min(220, Math.max(vw - 680, 114)), y: 52, w: Math.min(660, availW), h: Math.min(540, vh - 76), open: false },
       contact: { x: Math.min(260, Math.max(vw - 420, 114)), y: 112, w: Math.min(400, availW), h: Math.min(320, vh - 140), open: false },
     };
   }
@@ -169,7 +169,8 @@
     const target = windowsMap[id];
     if (!target) return;
     target.classList.add('is-minimized');
-    target.classList.remove('is-focused');
+    target.classList.remove('is-focused', 'is-mobile-active');
+    if (activeMobileId === id) activeMobileId = null;
     syncTaskbar();
   }
 
@@ -177,7 +178,8 @@
     const target = windowsMap[id];
     if (!target) return;
     target.classList.add('is-closed');
-    target.classList.remove('is-focused', 'is-minimized');
+    target.classList.remove('is-focused', 'is-minimized', 'is-mobile-active');
+    if (activeMobileId === id) activeMobileId = null;
     syncTaskbar();
   }
 
@@ -535,7 +537,13 @@
     for (const tab of document.querySelectorAll('.mobile-tab')) {
       tab.addEventListener('click', () => {
         window.retroAudio?.click();
-        openWindow(tab.dataset.mobileWin);
+        const winId = tab.dataset.mobileWin;
+        const win = windowsMap[winId];
+        if (activeMobileId === winId && win && win.classList.contains('is-mobile-active')) {
+          closeWindow(winId);
+        } else {
+          openWindow(winId);
+        }
       });
     }
 
@@ -639,14 +647,80 @@
 
     const pingBtn = document.getElementById('homelab-ping-btn');
     if (pingBtn) {
+      let pingRunning = false;
+      const PING_FRAMES = ['[o   ]', '[ o  ]', '[  o ]', '[   o]', '[  o ]', '[ o  ]'];
       pingBtn.addEventListener('click', () => {
-        window.retroAudio?.confirm();
-        window.meshBg?.pulse(undefined, undefined, 1.25);
+        if (pingRunning) return;
         const out = document.getElementById('homelab-ping-out');
-        if (out) {
-          const rtt = (1.4 + Math.random() * 2.8).toFixed(1);
-          out.textContent = `ping pi-hub (100.x.x.1): pong in ${rtt} ms`;
+        const rows = Array.from(document.querySelectorAll('[data-window="homelab"] .mesh-table tbody tr'));
+        const origStates = rows.map((row) => {
+          const cell = row.lastElementChild;
+          return { cell, text: cell ? cell.textContent : '', cls: cell ? cell.className : '' };
+        });
+
+        if (prefersReducedMotion || rows.length === 0) {
+          window.retroAudio?.confirm();
+          window.meshBg?.pulse(undefined, undefined, 1.25);
+          if (out) {
+            const avg = (1.6 + Math.random() * 2.4).toFixed(1);
+            out.textContent = `4/4 pong · avg ${avg} ms (sim)`;
+          }
+          return;
         }
+
+        pingRunning = true;
+        pingBtn.disabled = true;
+        window.retroAudio?.confirm();
+
+        let step = 0;
+        let frame = 0;
+        const rtts = [];
+        const bounceTimer = setInterval(() => {
+          frame = (frame + 1) % PING_FRAMES.length;
+          if (out && step < rows.length) {
+            const nodeName = rows[step].firstElementChild?.textContent || 'node';
+            out.textContent = `${PING_FRAMES[frame]} pinging ${nodeName}...`;
+          }
+        }, 120);
+
+        const sweepNext = () => {
+          if (step > 0) {
+            rows[step - 1].classList.remove('is-pinging');
+          }
+          if (step >= rows.length) {
+            clearInterval(bounceTimer);
+            const avg = (rtts.reduce((a, b) => a + b, 0) / Math.max(1, rtts.length)).toFixed(1);
+            if (out) out.textContent = `[====] 4/4 pong · avg ${avg} ms (sim)`;
+            setTimeout(() => {
+              origStates.forEach(({ cell, text, cls }) => {
+                if (!cell) return;
+                cell.textContent = text;
+                cell.className = cls;
+              });
+              pingBtn.disabled = false;
+              pingRunning = false;
+            }, 1300);
+            return;
+          }
+
+          const row = rows[step];
+          const nodeName = row.firstElementChild?.textContent || 'node';
+          const rtt = 1.4 + Math.random() * 3.1;
+          rtts.push(rtt);
+          row.classList.add('is-pinging');
+          const { cell } = origStates[step];
+          if (cell) {
+            cell.textContent = `pong ${rtt.toFixed(1)}ms`;
+            cell.className = 'is-pong';
+          }
+          if (out) out.textContent = `${PING_FRAMES[frame]} ${nodeName} -> pong ${rtt.toFixed(1)}ms`;
+          window.meshBg?.pingNode?.(nodeName, 1.05);
+          window.retroAudio?.blip(480 + step * 70, 0.03, 0.015);
+          step += 1;
+          setTimeout(sweepNext, 260);
+        };
+
+        sweepNext();
       });
     }
 
