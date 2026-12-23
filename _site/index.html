@@ -6,8 +6,8 @@
     <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
     <meta name="theme-color" content="#111111">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Cpath d='M7 10l6 6-6 6M15 22h10' stroke='%23e06c6c' stroke-width='2.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/assets/css/theme.css">
-    <link rel="stylesheet" href="/assets/css/plain.css">
+    <link rel="stylesheet" href="/assets/css/theme.css?v=11">
+    <link rel="stylesheet" href="/assets/css/plain.css?v=8">
     <title>rayhan irfan</title>
 </head>
 <body class="mode-os">
@@ -41,9 +41,37 @@
         </div>
     </div>
 
-    <!-- Subtle CRT Scanlines + Interactive Node Mesh -->
+    <!-- Subtle CRT Scanlines + Interactive Node Mesh + SVG Planets -->
     <div id="scanlines" aria-hidden="true"></div>
     <canvas id="mesh-canvas" aria-hidden="true"></canvas>
+    <div id="space-planets" class="space-planets" aria-hidden="true">
+        <!-- Lower right open space: ringed planet (reacts to bass) -->
+        <svg class="space-planet planet-ringed" viewBox="0 0 96 64" fill="none">
+            <ellipse class="planet-ring-spin" cx="48" cy="34" rx="40" ry="10" transform="rotate(-14 48 34)" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
+            <circle cx="48" cy="32" r="15" fill="#121212" stroke="currentColor" stroke-width="1.2"/>
+            <path d="M35 28h26M34 36h28" stroke="currentColor" stroke-width="0.9" opacity="0.35"/>
+            <path d="M10 43.5a40 10 -14 0 0 76 -19" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
+            <circle class="planet-moon" cx="48" cy="34" r="2.2" fill="currentColor" opacity="0.9"/>
+        </svg>
+        <!-- Upper right margin: banded gas giant (reacts to mids) -->
+        <svg class="space-planet planet-banded" viewBox="0 0 64 64" fill="none">
+            <g class="planet-orbit-spin">
+                <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 6" opacity="0.35"/>
+                <circle cx="32" cy="7" r="1.6" fill="currentColor" opacity="0.8"/>
+            </g>
+            <circle cx="32" cy="32" r="18" fill="#121212" stroke="currentColor" stroke-width="1.2"/>
+            <path class="planet-bands" d="M16 24h32M14 31h36M16 39h32M21 45h22" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
+        </svg>
+        <!-- Lower left margin: small cratered rocky world (reacts to highs) -->
+        <svg class="space-planet planet-rocky" viewBox="0 0 48 48" fill="none">
+            <g class="planet-rocky-spin">
+                <circle cx="24" cy="24" r="11" fill="#121212" stroke="currentColor" stroke-width="1.1"/>
+                <circle cx="20" cy="20" r="2.2" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
+                <circle cx="28" cy="27" r="1.7" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>
+                <circle cx="25" cy="18" r="1.1" fill="currentColor" opacity="0.45"/>
+            </g>
+        </svg>
+    </div>
 
     <!-- Desktop OS Workspace -->
     <div id="desktop">
@@ -307,7 +335,16 @@
                 <div class="projects-layout">
                     <div class="proj-list">
                         
-                            <div class="proj-item" tabindex="0" data-preview="disk-audit" data-url="https://github.com/notrayhan/disk-audit">
+                            <div class="proj-item" tabindex="0" data-preview="ollama-mcp">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">ollama-mcp</h3>
+                                    <span class="proj-date">dec 2026</span>
+                                </div>
+                                <p class="proj-desc">minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.</p>
+                                <p class="proj-stack">python · mcp · ollama · uv · <a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">github</a></p>
+                            </div>
+                        
+                            <div class="proj-item" tabindex="0" data-preview="disk-audit">
                                 <div class="proj-head">
                                     <h3 class="proj-name">disk-audit</h3>
                                     <span class="proj-date">dec 2026</span>
@@ -316,7 +353,7 @@
                                 <p class="proj-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
-                            <div class="proj-item" tabindex="0" data-preview="reverie" data-url="https://github.com/notrayhan/reverie">
+                            <div class="proj-item" tabindex="0" data-preview="reverie">
                                 <div class="proj-head">
                                     <h3 class="proj-name">reverie</h3>
                                     <span class="proj-date">sept 2026</span>
@@ -325,7 +362,7 @@
                                 <p class="proj-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
-                        <div class="proj-item" tabindex="0" data-preview="whatnow" data-url="https://linktr.ee/whatnowaudio">
+                        <div class="proj-item" tabindex="0" data-preview="whatnow">
                             <div class="proj-head">
                                 <h3 class="proj-name">what now</h3>
                                 <span class="proj-date">music</span>
@@ -465,6 +502,12 @@
         <div class="deck-bars" aria-hidden="true">
             <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
         </div>
+        <input type="range" id="deck-seek" class="deck-seek" min="0" max="1000" step="1" value="0" aria-label="Seek track position">
+        <div class="deck-vol-row">
+            <button type="button" id="deck-mute-btn" class="deck-mute" aria-pressed="false" aria-label="Mute audio">vol</button>
+            <input type="range" id="deck-volume" class="deck-volume" min="0" max="1" step="0.01" value="0.25" aria-label="Audio volume">
+            <span id="deck-vol-pct" class="deck-vol-pct">25%</span>
+        </div>
         <div class="deck-foot">
             <span id="deck-time">0:00 / --:--</span>
             <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">linktr.ee</a>
@@ -517,7 +560,8 @@
                     <a href="#plain-about">about</a>
                     <a href="#plain-experience">experience</a>
                     <a href="#plain-projects">projects</a>
-                    <a href="#plain-interests">interests</a>
+                    <a href="#plain-homelab">homelab</a>
+                    <a href="#plain-contact">contact</a>
                 </nav>
                 <button type="button" id="back-to-os" class="plain-mode-switch">Terminal Mode</button>
             </header>
@@ -530,8 +574,15 @@
                         <img src="/img/indonesia.svg" alt="Indonesian flag" class="plain-flag">
                     </p>
                     <p class="plain-meta">seattle, wa · expected march 2027</p>
+                    <div class="plain-kv-grid">
+                        <span class="plain-k">latest</span>
+                        <span class="plain-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technologies</a></span>
+                        <span class="plain-k">current</span>
+                        <span class="plain-v">lead peer tutor @ <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer">uw bothell</a></span>
+                    </div>
                     <p class="plain-links">
                         <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+                        <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer">est gh</a>
                         <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
                         <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer">instagram</a>
                         <a href="mailto:rayhan.irfan@gmail.com">email</a>
@@ -637,11 +688,20 @@
                         
                             <li class="plain-entry">
                                 <div class="plain-entry-head">
+                                    <h3 class="plain-entry-title"><a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">ollama-mcp</a></h3>
+                                    <span class="plain-entry-date">dec 2026</span>
+                                </div>
+                                <p class="plain-entry-desc">minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.</p>
+                                <p class="plain-entry-stack">python · mcp · ollama · uv · <a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">github</a></p>
+                            </li>
+                        
+                            <li class="plain-entry">
+                                <div class="plain-entry-head">
                                     <h3 class="plain-entry-title"><a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">disk-audit</a></h3>
                                     <span class="plain-entry-date">dec 2026</span>
                                 </div>
                                 <p class="plain-entry-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
-                                <p class="plain-entry-stack">rust · cli · json · cross-platform</p>
+                                <p class="plain-entry-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
                             <li class="plain-entry">
@@ -650,70 +710,108 @@
                                     <span class="plain-entry-date">sept 2026</span>
                                 </div>
                                 <p class="plain-entry-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
-                                <p class="plain-entry-stack">next.js · typescript · sqlite · spotify sdk</p>
+                                <p class="plain-entry-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
+                        <li class="plain-entry has-photo">
+                            <div>
+                                <div class="plain-entry-head">
+                                    <h3 class="plain-entry-title"><a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">what now</a></h3>
+                                    <span class="plain-entry-date">music</span>
+                                </div>
+                                <p class="plain-entry-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
+                                <p class="plain-entry-stack">seattle · bedroom music · <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">listen</a></p>
+                            </div>
+                            <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" aria-label="what now">
+                                <img src="/img/whatnow.jpeg" alt="what now band photo" class="plain-photo" loading="lazy">
+                            </a>
+                        </li>
                     </ul>
                 </section>
 
-                <section id="plain-interests" class="plain-section">
-                    <h2 class="plain-title">interests</h2>
-                    <ul class="plain-entry-list">
+                <section id="plain-homelab" class="plain-section">
+                    <h2 class="plain-title">homelab</h2>
+                    <p class="plain-entry-desc" style="margin-top: 0;">4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.</p>
+                    <div class="plain-table-wrap">
+                        <table class="plain-mesh-table">
+                            <thead>
+                                <tr>
+                                    <th>node</th>
+                                    <th>addr</th>
+                                    <th>os</th>
+                                    <th>role</th>
+                                    <th>state</th>
+                                </tr>
+                            </thead>
+                            <tbody>
+                                
+                                    <tr>
+                                        <td>pi-hub</td>
+                                        <td>100.x.x.1</td>
+                                        <td>raspberry pi 3</td>
+                                        <td>wol jump host + pi-hole v6 dnssec</td>
+                                        <td class="plain-status-up">active</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>win-pc</td>
+                                        <td>100.x.x.2</td>
+                                        <td>windows 11</td>
+                                        <td>rx 9060 xt (16 gb) · ollama + sunshine</td>
+                                        <td class="plain-status-idle">idle</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>macbook</td>
+                                        <td>100.x.x.3</td>
+                                        <td>macbook air</td>
+                                        <td>mobile dev machine</td>
+                                        <td class="plain-status-up">active</td>
+                                    </tr>
+                                
+                                    <tr>
+                                        <td>iphone</td>
+                                        <td>100.x.x.4</td>
+                                        <td>iphone</td>
+                                        <td>remote ssh + dns client</td>
+                                        <td class="plain-status-up">active</td>
+                                    </tr>
+                                
+                            </tbody>
+                        </table>
+                    </div>
+                    <ul class="plain-job-bullets">
                         
-                            <li class="plain-entry ">
-                                <div>
-                                    <div class="plain-entry-head">
-                                        <h3 class="plain-entry-title">
-                                            
-                                                tailscale mesh &amp; linux homelab
-                                            
-                                        </h3>
-                                        <span class="plain-entry-date">dec 2026</span>
-                                    </div>
-                                    <p class="plain-entry-desc">4-node tailscale mesh linking windows 11 (rx 9060 xt), raspberry pi 3 (pi-hole v6 + cloudflare dnssec), macbook air, and iphone with shell helpers for wake-on-lan and sunshine streaming. also self-hosts ollama (qwen3.5:9b, gemma4:12b) locked to tailscale with a custom python mcp server so cloud agents offload logs, diffs, regex, and boilerplate locally.</p>
-                                    <p class="plain-entry-stack">tailscale · pi-hole v6 · ollama · python mcp · sunshine</p>
-                                </div>
-                                
-                            </li>
+                            <li>custom shell helpers for wake-on-lan, health checks, and sunshine game streaming</li>
                         
-                            <li class="plain-entry has-photo">
-                                <div>
-                                    <div class="plain-entry-head">
-                                        <h3 class="plain-entry-title">
-                                            
-                                                <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">what now</a>
-                                            
-                                        </h3>
-                                        <span class="plain-entry-date">music</span>
-                                    </div>
-                                    <p class="plain-entry-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
-                                    <p class="plain-entry-stack">seattle · bedroom music</p>
-                                </div>
-                                
-                                    <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" aria-label="what now">
-                                        <img src="/img/whatnow.jpeg" alt="what now band photo" class="plain-photo" loading="lazy">
-                                    </a>
-                                
-                            </li>
+                            <li>pi runs pi-hole v6 with cloudflare dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with no data loss</li>
+                        
+                            <li>windows ollama serves qwen3.5:9b and gemma4:12b, starts pre-login, frees vram after 2 minutes idle, and restricts access to tailscale</li>
+                        
+                            <li>built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally</li>
+                        
+                            <li>registered across agy and grok with one shared routing rule (public view uses sanitized hostnames and masked addresses only)</li>
                         
                     </ul>
                 </section>
             </main>
 
-            <footer class="plain-footer">
-                <span>rayhan irfan</span>
+            <footer id="plain-contact" class="plain-footer">
+                <span>rayhan irfan · seattle, wa</span>
                 <div class="plain-footer-links">
                     <a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a>
                     <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+                    <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer">est gh</a>
                     <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
+                    <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer">instagram</a>
                 </div>
             </footer>
         </div>
     </div>
 
-    <script src="/assets/js/audio.js"></script>
-    <script src="/assets/js/mesh-bg.js"></script>
-    <script src="/assets/js/desktop.js"></script>
-    <script src="/assets/js/terminal.js"></script>
+    <script src="/assets/js/audio.js?v=8"></script>
+    <script src="/assets/js/mesh-bg.js?v=18"></script>
+    <script src="/assets/js/desktop.js?v=6"></script>
+    <script src="/assets/js/terminal.js?v=6"></script>
 </body>
 </html>

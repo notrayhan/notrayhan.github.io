@@ -1,5 +1,13 @@
 [
   {
+    "id": "ollama-mcp",
+    "title": "ollama-mcp",
+    "date": "dec 2026",
+    "link": "https://github.com/notrayhan/ollama-mcp",
+    "description": "minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.",
+    "stack": "python · mcp · ollama · uv"
+  },
+  {
     "id": "disk-audit",
     "title": "disk-audit",
     "date": "dec 2026",

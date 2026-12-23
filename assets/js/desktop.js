@@ -18,6 +18,17 @@
   ];
 
   const PREVIEWS = {
+    'ollama-mcp': {
+      title: 'ollama-mcp · preview',
+      caption: 'lets cli coding agents offload tasks to local ollama over stdio mcp',
+      ascii: [
+        'agy / grok  --(stdio mcp)-->  server.py',
+        '  ask_local(input_path, model="qwen")',
+        '    reads file straight off disk',
+        '  qwen3.5:9b  fast logs / diffs / regex',
+        '  gemma4:12b  single-file reasoning',
+      ].join('\n'),
+    },
     'disk-audit': {
       title: 'disk-audit · preview',
       caption: 'read-only rust cli with risk labels: safe, check_first, keep',
@@ -80,7 +91,7 @@
         open: true,
       },
       experience: { x: Math.min(180, Math.max(vw - 620, 114)), y: 54, w: Math.min(600, availW), h: Math.min(470, vh - 90), open: false },
-      projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 66, w: Math.min(660, availW), h: Math.min(480, vh - 90), open: false },
+      projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 54, w: Math.min(680, availW), h: Math.min(540, vh - 84), open: false },
       homelab: { x: Math.min(220, Math.max(vw - 580, 114)), y: 74, w: Math.min(600, availW), h: Math.min(480, vh - 96), open: false },
       contact: { x: Math.min(260, Math.max(vw - 420, 114)), y: 112, w: Math.min(400, availW), h: Math.min(320, vh - 140), open: false },
     };
@@ -477,10 +488,10 @@
     for (const item of items) {
       item.addEventListener('mouseenter', () => showPreview(item.dataset.preview, item));
       item.addEventListener('focus', () => showPreview(item.dataset.preview, item));
-      item.addEventListener('click', () => {
+      item.addEventListener('click', (event) => {
+        if (event.target.closest('a')) return;
+        window.retroAudio?.click();
         showPreview(item.dataset.preview, item);
-        const url = item.dataset.url;
-        if (url) window.open(url, '_blank', 'noopener,noreferrer');
       });
     }
 

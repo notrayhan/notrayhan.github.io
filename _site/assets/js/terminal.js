@@ -17,6 +17,7 @@
       '  15+ k-12 students/week across java, c#, and python',
     ].join('\n'),
     'projects.md': [
+      '- ollama-mcp (dec 2026): python stdio mcp server for local ollama -> https://github.com/notrayhan/ollama-mcp',
       '- disk-audit (dec 2026): read-only rust cli -> https://github.com/notrayhan/disk-audit',
       '- reverie (sept 2026): full-stack spotify room player -> https://github.com/notrayhan/reverie',
     ].join('\n'),
