@@ -350,7 +350,7 @@
                 </div>
             </div>
             <div class="win-body">
-                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">4-node private tailscale mesh connecting linux, windows, macos, and ios through an always-on raspberry pi jump host and pi-hole v6 dns resolver with no router port forwarding.</p>
+                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.</p>
                 <table class="mesh-table">
                     <thead>
                         <tr>
@@ -366,7 +366,7 @@
                             <tr>
                                 <td>pi-hub</td>
                                 <td>100.x.x.1</td>
-                                <td>linux (debian)</td>
+                                <td>raspberry pi 3</td>
                                 <td>wol jump host + pi-hole v6 dnssec</td>
                                 <td class="status-up">active</td>
                             </tr>
@@ -374,15 +374,15 @@
                             <tr>
                                 <td>win-pc</td>
                                 <td>100.x.x.2</td>
-                                <td>windows</td>
-                                <td>desktop workstation (wol target)</td>
+                                <td>windows 11</td>
+                                <td>rx 9060 xt (16 gb) · ollama + sunshine</td>
                                 <td class="status-idle">idle</td>
                             </tr>
                         
                             <tr>
                                 <td>macbook</td>
                                 <td>100.x.x.3</td>
-                                <td>macos</td>
+                                <td>macbook air</td>
                                 <td>mobile dev machine</td>
                                 <td class="status-up">active</td>
                             </tr>
@@ -390,7 +390,7 @@
                             <tr>
                                 <td>iphone</td>
                                 <td>100.x.x.4</td>
-                                <td>ios</td>
+                                <td>iphone</td>
                                 <td>remote ssh + dns client</td>
                                 <td class="status-up">active</td>
                             </tr>
@@ -399,11 +399,15 @@
                 </table>
                 <ul class="exp-bullets">
                     
-                        <li>cross-platform cli tooling (bash, zsh, powershell) for wake-on-lan, tcp port-22 wake polling, ed25519 ssh, and health checks</li>
+                        <li>custom shell helpers for wake-on-lan, health checks, and sunshine game streaming</li>
                     
-                        <li>in-place recovery of a corrupted debian boot kernel (kernel8.img) from its version-matched .deb package without reflashing</li>
+                        <li>pi runs pi-hole v6 with cloudflare dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with no data loss</li>
                     
-                        <li>public view uses sanitized hostnames and masked addresses only (no real private ips, macs, or credentials)</li>
+                        <li>windows ollama serves qwen3.5:9b and gemma4:12b, starts pre-login, frees vram after 2 minutes idle, and restricts access to tailscale</li>
+                    
+                        <li>built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally</li>
+                    
+                        <li>registered across agy and grok with one shared routing rule (public view uses sanitized hostnames and masked addresses only)</li>
                     
                 </ul>
                 <div class="os-actions">
@@ -666,8 +670,8 @@
                                         </h3>
                                         <span class="plain-entry-date">dec 2026</span>
                                     </div>
-                                    <p class="plain-entry-desc">4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.</p>
-                                    <p class="plain-entry-stack">linux · tailscale · bash · pi-hole</p>
+                                    <p class="plain-entry-desc">4-node tailscale mesh linking windows 11 (rx 9060 xt), raspberry pi 3 (pi-hole v6 + cloudflare dnssec), macbook air, and iphone with shell helpers for wake-on-lan and sunshine streaming. also self-hosts ollama (qwen3.5:9b, gemma4:12b) locked to tailscale with a custom python mcp server so cloud agents offload logs, diffs, regex, and boilerplate locally.</p>
+                                    <p class="plain-entry-stack">tailscale · pi-hole v6 · ollama · python mcp · sunshine</p>
                                 </div>
                                 
                             </li>

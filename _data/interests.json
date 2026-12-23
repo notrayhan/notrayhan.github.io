@@ -3,8 +3,8 @@
     "id": "homelab",
     "title": "tailscale mesh & linux homelab",
     "date": "dec 2026",
-    "description": "4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.",
-    "stack": "linux · tailscale · bash · pi-hole"
+    "description": "4-node tailscale mesh linking windows 11 (rx 9060 xt), raspberry pi 3 (pi-hole v6 + cloudflare dnssec), macbook air, and iphone with shell helpers for wake-on-lan and sunshine streaming. also self-hosts ollama (qwen3.5:9b, gemma4:12b) locked to tailscale with a custom python mcp server so cloud agents offload logs, diffs, regex, and boilerplate locally.",
+    "stack": "tailscale · pi-hole v6 · ollama · python mcp · sunshine"
   },
   {
     "id": "whatnow",

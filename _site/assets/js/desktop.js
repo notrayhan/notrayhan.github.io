@@ -81,7 +81,7 @@
       },
       experience: { x: Math.min(180, Math.max(vw - 620, 114)), y: 54, w: Math.min(600, availW), h: Math.min(470, vh - 90), open: false },
       projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 66, w: Math.min(660, availW), h: Math.min(480, vh - 90), open: false },
-      homelab: { x: Math.min(220, Math.max(vw - 580, 114)), y: 88, w: Math.min(560, availW), h: Math.min(410, vh - 110), open: false },
+      homelab: { x: Math.min(220, Math.max(vw - 580, 114)), y: 74, w: Math.min(600, availW), h: Math.min(480, vh - 96), open: false },
       contact: { x: Math.min(260, Math.max(vw - 420, 114)), y: 112, w: Math.min(400, availW), h: Math.min(320, vh - 140), open: false },
     };
   }

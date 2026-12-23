@@ -22,10 +22,11 @@
     ].join('\n'),
     'homelab.conf': [
       '# sanitized mesh config (no real ips, macs, or credentials)',
-      'pi-hub    100.x.x.1  debian     wol jump host + pi-hole v6 dnssec',
-      'win-pc    100.x.x.2  windows    desktop workstation (wol target)',
-      'macbook   100.x.x.3  macos      mobile dev machine',
-      'iphone    100.x.x.4  ios        remote ssh + dns client',
+      'pi-hub    100.x.x.1  pi 3         wol jump host + pi-hole v6 dnssec',
+      'win-pc    100.x.x.2  windows 11   rx 9060 xt · ollama + sunshine',
+      'macbook   100.x.x.3  macbook air  mobile dev machine',
+      'iphone    100.x.x.4  iphone       remote ssh + dns client',
+      '# local ai: ollama (qwen3.5:9b, gemma4:12b) + ollama-mcp (agy, grok)',
     ].join('\n'),
     'contact.txt': [
       'email:     rayhan.irfan@gmail.com',

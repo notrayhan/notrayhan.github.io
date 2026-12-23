@@ -1,36 +1,38 @@
 {
-  "summary": "4-node private tailscale mesh connecting linux, windows, macos, and ios through an always-on raspberry pi jump host and pi-hole v6 dns resolver with no router port forwarding.",
+  "summary": "4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.",
   "notes": [
-    "cross-platform cli tooling (bash, zsh, powershell) for wake-on-lan, tcp port-22 wake polling, ed25519 ssh, and health checks",
-    "in-place recovery of a corrupted debian boot kernel (kernel8.img) from its version-matched .deb package without reflashing",
-    "public view uses sanitized hostnames and masked addresses only (no real private ips, macs, or credentials)"
+    "custom shell helpers for wake-on-lan, health checks, and sunshine game streaming",
+    "pi runs pi-hole v6 with cloudflare dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with no data loss",
+    "windows ollama serves qwen3.5:9b and gemma4:12b, starts pre-login, frees vram after 2 minutes idle, and restricts access to tailscale",
+    "built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally",
+    "registered across agy and grok with one shared routing rule (public view uses sanitized hostnames and masked addresses only)"
   ],
   "nodes": [
     {
       "name": "pi-hub",
       "ip": "100.x.x.1",
-      "os": "linux (debian)",
+      "os": "raspberry pi 3",
       "role": "wol jump host + pi-hole v6 dnssec",
       "status": "active"
     },
     {
       "name": "win-pc",
       "ip": "100.x.x.2",
-      "os": "windows",
-      "role": "desktop workstation (wol target)",
+      "os": "windows 11",
+      "role": "rx 9060 xt (16 gb) · ollama + sunshine",
       "status": "idle"
     },
     {
       "name": "macbook",
       "ip": "100.x.x.3",
-      "os": "macos",
+      "os": "macbook air",
       "role": "mobile dev machine",
       "status": "active"
     },
     {
       "name": "iphone",
       "ip": "100.x.x.4",
-      "os": "ios",
+      "os": "iphone",
       "role": "remote ssh + dns client",
       "status": "active"
     }
