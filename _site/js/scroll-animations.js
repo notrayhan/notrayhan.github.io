@@ -1,25 +1,17 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.getElementById('main-header');
-  const scrollCue = document.querySelector('.scroll-cue');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
-  const sections = Array.from(document.querySelectorAll('.full-page'));
+  const sections = Array.from(document.querySelectorAll('.page-section'));
 
-  // --- Scroll progress bar, sticky header state, active nav link ---
+  // --- Sticky header border & active nav link ---
   function updateScrollState() {
     const scrollTop = window.scrollY;
-    const maxScroll = Math.max(document.documentElement.scrollHeight - window.innerHeight, 1);
-    const progress = Math.min(Math.max(scrollTop / maxScroll, 0), 1);
-
-    document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
     if (header) {
-      header.classList.toggle('scrolled', scrollTop > 24);
-    }
-    if (scrollCue) {
-      scrollCue.classList.toggle('is-hidden', scrollTop > 40);
+      header.classList.toggle('scrolled', scrollTop > 16);
     }
 
-    const probeY = scrollTop + window.innerHeight * 0.36;
+    const probeY = scrollTop + window.innerHeight * 0.32;
     let activeId = sections[0]?.id;
     for (const section of sections) {
       if (section.offsetTop <= probeY) {
@@ -36,25 +28,6 @@ document.addEventListener('DOMContentLoaded', () => {
   window.addEventListener('resize', updateScrollState);
   updateScrollState();
 
-  // --- Section reveal observer (stay visible once revealed) ---
-  const revealObserver = new IntersectionObserver(
-    (entries) => {
-      for (const entry of entries) {
-        if (entry.isIntersecting) {
-          entry.target.classList.add('is-visible');
-          revealObserver.unobserve(entry.target);
-        }
-      }
-    },
-    { threshold: 0.05 }
-  );
-
-  for (const section of sections) {
-    if (section.id !== 'page-1') {
-      revealObserver.observe(section);
-    }
-  }
-
   // --- Experience Tabs with dynamic company-logo accent colors ---
   const jobsContainer = document.querySelector('.jobs-container');
   if (jobsContainer) {
@@ -65,24 +38,12 @@ document.addEventListener('DOMContentLoaded', () => {
 
     function positionIndicator(activeTab) {
       if (!activeTab || !indicator) return;
-      const isMobile = window.innerWidth <= 780;
-
-      if (isMobile) {
-        indicator.style.width = `${activeTab.offsetWidth}px`;
-        indicator.style.height = `${activeTab.offsetHeight}px`;
-        indicator.style.transform = `translate3d(${activeTab.offsetLeft - 8}px, 0, 0)`;
-      } else {
-        indicator.style.width = '';
-        indicator.style.height = `${activeTab.offsetHeight}px`;
-        indicator.style.transform = `translate3d(0, ${activeTab.offsetTop - 8}px, 0)`;
-      }
+      indicator.style.width = `${activeTab.offsetWidth}px`;
+      indicator.style.transform = `translate3d(${activeTab.offsetLeft}px, 0, 0)`;
     }
 
     function applyCompanyTheme(tab) {
       jobsContainer.style.setProperty('--job-accent', tab.dataset.accent);
-      jobsContainer.style.setProperty('--job-accent-soft', tab.dataset.accentSoft);
-      jobsContainer.style.setProperty('--job-accent-glow', tab.dataset.accentGlow);
-      jobsContainer.style.setProperty('--job-accent-border', tab.dataset.accentBorder);
     }
 
     function selectTab(targetTab, focusTab = false) {

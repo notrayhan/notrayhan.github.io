@@ -4,19 +4,15 @@
     "title": "disk-audit",
     "date": "dec 2026",
     "link": "https://github.com/notrayhan/disk-audit",
-    "linkLabel": "github",
-    "description": "built a read-only rust cli that scans drives across windows, linux, and macos, checks live os state, and outputs json findings with risk labels (safe, check_first, keep) so cleanup decisions never rely on guessing.",
-    "tags": ["rust", "cli", "json", "cross-platform"],
-    "visual": "disk-audit"
+    "description": "read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.",
+    "stack": "rust · cli · json · cross-platform"
   },
   {
     "id": "reverie",
     "title": "reverie",
     "date": "sept 2026",
     "link": "https://github.com/notrayhan/reverie",
-    "linkLabel": "github",
-    "description": "built a full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that samples listening time every second while ignoring seeks.",
-    "tags": ["next.js", "typescript", "sqlite", "spotify sdk"],
-    "visual": "reverie"
+    "description": "full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.",
+    "stack": "next.js · typescript · sqlite · spotify sdk"
   }
 ]

@@ -11,80 +11,51 @@
 <body>
     <canvas id="bg-canvas" aria-hidden="true"></canvas>
 
-    <header id="main-header">
-        <nav aria-label="Primary">
-            <ul class="nav-list">
-                
-                    <li><a href="#page-1" class="nav-link is-active" data-section="page-1">about</a></li>
-                
-                    <li><a href="#page-2" class="nav-link " data-section="page-2">experience</a></li>
-                
-                    <li><a href="#page-3" class="nav-link " data-section="page-3">projects</a></li>
-                
-                    <li><a href="#page-4" class="nav-link " data-section="page-4">interests</a></li>
-                
-            </ul>
-        </nav>
-        <div class="scroll-progress" aria-hidden="true"></div>
-    </header>
+    <div class="site-shell">
+        <header id="main-header">
+            <nav aria-label="Primary">
+                <ul class="nav-list">
+                    
+                        <li><a href="#page-1" class="nav-link is-active" data-section="page-1">about</a></li>
+                    
+                        <li><a href="#page-2" class="nav-link " data-section="page-2">experience</a></li>
+                    
+                        <li><a href="#page-3" class="nav-link " data-section="page-3">projects</a></li>
+                    
+                        <li><a href="#page-4" class="nav-link " data-section="page-4">interests</a></li>
+                    
+                </ul>
+            </nav>
+        </header>
 
-    <main>
-        <!-- Page 1: about -->
-        <section id="page-1" class="full-page hero-section is-visible">
-            <div class="content-wrapper">
-                <div class="hero-content">
+        <main>
+            <section id="page-1" class="page-section hero-section is-visible">
+                <header class="hero">
   <h1 class="hero-name">rayhan irfan</h1>
   <p class="hero-bio">
     computer science and software engineering student @ university of washington, bothell<br>
     <img src="/img/indonesia.svg" alt="Indonesian flag" class="flag">
   </p>
   <p class="hero-meta">seattle, wa · expected march 2027</p>
-  <div class="social-links">
-    <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer" aria-label="GitHub" title="github">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M12 .5C5.65.5.5 5.65.5 12c0 5.08 3.29 9.39 7.86 10.91.58.11.79-.25.79-.56 0-.28-.01-1.02-.02-2-3.2.7-3.88-1.54-3.88-1.54-.52-1.33-1.28-1.69-1.28-1.69-1.05-.72.08-.7.08-.7 1.16.08 1.77 1.19 1.77 1.19 1.03 1.77 2.71 1.26 3.37.96.1-.75.4-1.26.73-1.55-2.56-.29-5.25-1.28-5.25-5.69 0-1.26.45-2.29 1.19-3.09-.12-.29-.52-1.46.11-3.05 0 0 .97-.31 3.17 1.18a11 11 0 0 1 5.77 0c2.2-1.49 3.17-1.18 3.17-1.18.63 1.59.23 2.76.11 3.05.74.8 1.19 1.83 1.19 3.09 0 4.42-2.69 5.39-5.26 5.68.41.36.78 1.06.78 2.14 0 1.54-.01 2.79-.01 3.17 0 .31.21.67.8.56A11.51 11.51 0 0 0 23.5 12C23.5 5.65 18.35.5 12 .5Z"/>
-      </svg>
-    </a>
-    <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer" aria-label="LinkedIn" title="linkedin">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M20.45 20.45h-3.55v-5.57c0-1.33-.02-3.04-1.85-3.04-1.86 0-2.14 1.45-2.14 2.94v5.67H9.35V9h3.41v1.56h.05c.48-.9 1.64-1.85 3.37-1.85 3.6 0 4.27 2.37 4.27 5.46v6.28ZM5.34 7.43a2.06 2.06 0 1 1 0-4.12 2.06 2.06 0 0 1 0 4.12ZM7.12 20.45H3.56V9h3.56v11.45ZM22.22 0H1.77C.79 0 0 .77 0 1.72v20.56C0 23.23.79 24 1.77 24h20.45c.98 0 1.78-.77 1.78-1.72V1.72C24 .77 23.2 0 22.22 0Z"/>
-      </svg>
-    </a>
-    <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer" aria-label="Instagram" title="instagram">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="currentColor" d="M12 2.16c3.2 0 3.58.01 4.85.07 1.17.05 1.81.25 2.23.41.56.22.96.48 1.38.9.42.42.68.82.9 1.38.16.42.36 1.06.41 2.23.06 1.27.07 1.65.07 4.85s-.01 3.58-.07 4.85c-.05 1.17-.25 1.81-.41 2.23-.22.56-.48.96-.9 1.38-.42.42-.82.68-1.38.9-.42.16-1.06.36-2.23.41-1.27.06-1.65.07-4.85.07s-3.58-.01-4.85-.07c-1.17-.05-1.81-.25-2.23-.41a3.7 3.7 0 0 1-1.38-.9 3.7 3.7 0 0 1-.9-1.38c-.16-.42-.36-1.06-.41-2.23C2.17 15.58 2.16 15.2 2.16 12s.01-3.58.07-4.85c.05-1.17.25-1.81.41-2.23.22-.56.48-.96.9-1.38.42-.42.82-.68 1.38-.9.42-.16 1.06-.36 2.23-.41C8.42 2.17 8.8 2.16 12 2.16Zm0-2.16C8.74 0 8.33.01 7.05.07 5.78.13 4.9.33 4.14.63c-.79.31-1.46.72-2.12 1.38A5.86 5.86 0 0 0 .63 4.14C.33 4.9.13 5.78.07 7.05.01 8.33 0 8.74 0 12s.01 3.67.07 4.95c.06 1.27.26 2.15.56 2.91.31.79.72 1.46 1.38 2.12.66.66 1.33 1.07 2.12 1.38.76.3 1.64.5 2.91.56C8.33 23.99 8.74 24 12 24s3.67-.01 4.95-.07c1.27-.06 2.15-.26 2.91-.56a5.86 5.86 0 0 0 2.12-1.38 5.86 5.86 0 0 0 1.38-2.12c.3-.76.5-1.64.56-2.91.06-1.28.07-1.69.07-4.95s-.01-3.67-.07-4.95c-.06-1.27-.26-2.15-.56-2.91a5.86 5.86 0 0 0-1.38-2.12A5.86 5.86 0 0 0 19.86.63c-.76-.3-1.64-.5-2.91-.56C15.67.01 15.26 0 12 0Zm0 5.84a6.16 6.16 0 1 0 0 12.32 6.16 6.16 0 0 0 0-12.32Zm0 10.16a4 4 0 1 1 0-8 4 4 0 0 1 0 8Zm7.85-10.4a1.44 1.44 0 1 1-2.88 0 1.44 1.44 0 0 1 2.88 0Z"/>
-      </svg>
-    </a>
-    <a href="mailto:rayhan.irfan@gmail.com" aria-label="Email" title="rayhan.irfan@gmail.com">
-      <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" aria-hidden="true">
-        <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="M3 6.5A1.5 1.5 0 0 1 4.5 5h15A1.5 1.5 0 0 1 21 6.5v11a1.5 1.5 0 0 1-1.5 1.5h-15A1.5 1.5 0 0 1 3 17.5v-11Zm0 .5 9 6 9-6"/>
-      </svg>
-    </a>
-  </div>
-</div>
+  <p class="hero-links">
+    <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+    <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
+    <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer">instagram</a>
+    <a href="mailto:rayhan.irfan@gmail.com">email</a>
+  </p>
+</header>
 
-            </div>
-            <a href="#page-2" class="scroll-cue" aria-label="Scroll to experience">
-                <svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true">
-                    <path fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round" d="m6 9 6 6 6-6"/>
-                </svg>
-            </a>
-        </section>
+            </section>
 
-        <!-- Page 2: experience -->
-        
-        <section id="page-2" class="full-page section-block">
-            <div class="content-wrapper">
-                <div class="section-heading">
-                    <h2 class="section-title">experience</h2>
-                </div>
+            
+            <section id="page-2" class="page-section">
+                <h2 class="section-title">experience</h2>
 
                 <div
                     class="jobs-container"
-                    style="--job-accent: #7cc4ff; --job-accent-soft: rgba(124, 196, 255, 0.14); --job-accent-glow: rgba(124, 196, 255, 0.20); --job-accent-border: rgba(124, 196, 255, 0.42);"
+                    style="--job-accent: #7cc4ff;"
                 >
                     <div class="job-tabs" role="tablist" aria-label="Work experience">
-                        <div class="tab-indicator" aria-hidden="true"></div>
                         
                             <button
                                 type="button"
@@ -96,13 +67,7 @@
                                 class="job-tab active"
                                 data-target="job-ericsson"
                                 data-accent="#7cc4ff"
-                                data-accent-soft="rgba(124, 196, 255, 0.14)"
-                                data-accent-glow="rgba(124, 196, 255, 0.20)"
-                                data-accent-border="rgba(124, 196, 255, 0.42)"
-                            >
-                                <span class="tab-dot" style="background: #7cc4ff;" aria-hidden="true"></span>
-                                <span>ericsson</span>
-                            </button>
+                            >ericsson</button>
                         
                             <button
                                 type="button"
@@ -114,13 +79,7 @@
                                 class="job-tab "
                                 data-target="job-uwb"
                                 data-accent="#b394ff"
-                                data-accent-soft="rgba(179, 148, 255, 0.14)"
-                                data-accent-glow="rgba(128, 92, 230, 0.24)"
-                                data-accent-border="rgba(179, 148, 255, 0.36)"
-                            >
-                                <span class="tab-dot" style="background: #b394ff;" aria-hidden="true"></span>
-                                <span>uw bothell</span>
-                            </button>
+                            >uw bothell</button>
                         
                             <button
                                 type="button"
@@ -132,14 +91,9 @@
                                 class="job-tab "
                                 data-target="job-cwk"
                                 data-accent="#ff914d"
-                                data-accent-soft="rgba(255, 145, 77, 0.14)"
-                                data-accent-glow="rgba(232, 108, 37, 0.24)"
-                                data-accent-border="rgba(255, 145, 77, 0.36)"
-                            >
-                                <span class="tab-dot" style="background: #ff914d;" aria-hidden="true"></span>
-                                <span>coding with kids</span>
-                            </button>
+                            >coding with kids</button>
                         
+                        <div class="tab-indicator" aria-hidden="true"></div>
                     </div>
 
                     <div class="job-panels">
@@ -165,17 +119,13 @@
                                     </a>
                                 </div>
 
-                                <div class="job-meta-row">
-                                    <p class="job-period">june 2026 - dec 2026</p>
+                                <p class="job-meta-line">
+                                    <span class="job-period">june 2026 - dec 2026</span>
                                     
-                                        <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer" class="job-extra-link">
-                                            github.com/rayhanest
-                                            <svg viewBox="0 0 16 16" width="12" height="12" aria-hidden="true">
-                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
-                                            </svg>
-                                        </a>
+                                        <span class="meta-sep" aria-hidden="true">·</span>
+                                        <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/rayhanest</a>
                                     
-                                </div>
+                                </p>
 
                                 <ul class="job-bullets">
                                     
@@ -213,10 +163,10 @@
                                     </a>
                                 </div>
 
-                                <div class="job-meta-row">
-                                    <p class="job-period">sept 2024 - current</p>
+                                <p class="job-meta-line">
+                                    <span class="job-period">sept 2024 - current</span>
                                     
-                                </div>
+                                </p>
 
                                 <ul class="job-bullets">
                                     
@@ -250,10 +200,10 @@
                                     </a>
                                 </div>
 
-                                <div class="job-meta-row">
-                                    <p class="job-period">march 2023 - oct 2025</p>
+                                <p class="job-meta-line">
+                                    <span class="job-period">march 2023 - oct 2025</span>
                                     
-                                </div>
+                                </p>
 
                                 <ul class="job-bullets">
                                     
@@ -266,250 +216,96 @@
                         
                     </div>
                 </div>
-            </div>
-        </section>
+            </section>
 
-        <!-- Page 3: projects -->
-        <section id="page-3" class="full-page section-block">
-            <div class="content-wrapper">
-                <div class="section-heading">
-                    <h2 class="section-title">projects</h2>
-                </div>
+            <section id="page-3" class="page-section">
+                <h2 class="section-title">projects</h2>
 
-                <div class="projects-grid ">
+                <ul class="entry-list">
                     
-                        <article class="project-card ">
-                            <div class="project-media project-media-disk-audit">
-                                
-                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
-                                        <rect x="44" y="34" width="272" height="122" rx="14" class="disk-frame"/>
-                                        <rect x="64" y="58" width="232" height="18" rx="6" class="disk-track"/>
-                                        <rect x="64" y="58" width="84" height="18" rx="6" class="disk-seg-keep"/>
-                                        <rect x="152" y="58" width="76" height="18" rx="6" class="disk-seg-check"/>
-                                        <rect x="232" y="58" width="44" height="18" rx="6" class="disk-seg-safe"/>
-
-                                        <circle cx="71" cy="99" r="4" class="disk-dot-keep"/>
-                                        <rect x="82" y="95" width="76" height="8" rx="4" class="disk-bar"/>
-                                        <rect x="252" y="95" width="44" height="8" rx="4" class="disk-bar-dim"/>
-
-                                        <circle cx="71" cy="119" r="4" class="disk-dot-check"/>
-                                        <rect x="82" y="115" width="102" height="8" rx="4" class="disk-bar"/>
-                                        <rect x="238" y="115" width="58" height="8" rx="4" class="disk-bar-dim"/>
-
-                                        <circle cx="71" cy="139" r="4" class="disk-dot-safe"/>
-                                        <rect x="82" y="135" width="60" height="8" rx="4" class="disk-bar"/>
-                                        <rect x="262" y="135" width="34" height="8" rx="4" class="disk-bar-dim"/>
-                                    </svg>
-                                
-                            </div>
-
-                            <div class="project-content">
-                                <div class="project-top">
-                                    <h3>disk-audit</h3>
-                                    <span class="project-date">dec 2026</span>
-                                </div>
-                                <p class="project-desc">built a read-only rust cli that scans drives across windows, linux, and macos, checks live os state, and outputs json findings with risk labels (safe, check_first, keep) so cleanup decisions never rely on guessing.</p>
-                                <div class="project-footer">
-                                    <div class="project-tags">
-                                        
-                                            <span class="tag-pill">rust</span>
-                                        
-                                            <span class="tag-pill">cli</span>
-                                        
-                                            <span class="tag-pill">json</span>
-                                        
-                                            <span class="tag-pill">cross-platform</span>
-                                        
-                                    </div>
+                        <li class="entry-row">
+                            <div class="entry-head">
+                                <h3 class="entry-title">
                                     
-                                        <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer" class="project-link">
-                                            github
-                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
-                                            </svg>
-                                        </a>
+                                        <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">disk-audit</a>
                                     
-                                </div>
+                                </h3>
+                                <span class="entry-date">dec 2026</span>
                             </div>
-                        </article>
+                            <p class="entry-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
+                            <p class="entry-stack">rust · cli · json · cross-platform</p>
+                        </li>
                     
-                        <article class="project-card ">
-                            <div class="project-media project-media-reverie">
-                                
-                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
-                                        <g class="turntable-plinth">
-                                            <rect x="76" y="20" width="208" height="150" rx="16" class="plinth-base"/>
-                                            <circle cx="164" cy="95" r="58" class="vinyl-disc"/>
-                                            <g class="vinyl-spin">
-                                                <circle cx="164" cy="95" r="50" class="vinyl-groove"/>
-                                                <circle cx="164" cy="95" r="40" class="vinyl-groove"/>
-                                                <circle cx="164" cy="95" r="30" class="vinyl-groove"/>
-                                                <circle cx="164" cy="95" r="18" class="vinyl-label"/>
-                                                <path d="M164 77 A18 18 0 0 1 182 95" fill="none" stroke="#efecec" stroke-width="2" opacity="0.55"/>
-                                                <circle cx="164" cy="95" r="4.5" class="vinyl-spindle"/>
-                                            </g>
-                                            <g class="tonearm">
-                                                <circle cx="256" cy="48" r="9" class="tonearm-base"/>
-                                                <path d="M256 48 L244 108 L224 128" fill="none" class="tonearm-bar" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"/>
-                                                <circle cx="256" cy="144" r="5" class="tonearm-led"/>
-                                            </g>
-                                        </g>
-                                    </svg>
-                                
-                            </div>
-
-                            <div class="project-content">
-                                <div class="project-top">
-                                    <h3>reverie</h3>
-                                    <span class="project-date">sept 2026</span>
-                                </div>
-                                <p class="project-desc">built a full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that samples listening time every second while ignoring seeks.</p>
-                                <div class="project-footer">
-                                    <div class="project-tags">
-                                        
-                                            <span class="tag-pill">next.js</span>
-                                        
-                                            <span class="tag-pill">typescript</span>
-                                        
-                                            <span class="tag-pill">sqlite</span>
-                                        
-                                            <span class="tag-pill">spotify sdk</span>
-                                        
-                                    </div>
+                        <li class="entry-row">
+                            <div class="entry-head">
+                                <h3 class="entry-title">
                                     
-                                        <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer" class="project-link">
-                                            github
-                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
-                                            </svg>
-                                        </a>
+                                        <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">reverie</a>
                                     
-                                </div>
+                                </h3>
+                                <span class="entry-date">sept 2026</span>
                             </div>
-                        </article>
+                            <p class="entry-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
+                            <p class="entry-stack">next.js · typescript · sqlite · spotify sdk</p>
+                        </li>
                     
-                </div>
-            </div>
-        </section>
+                </ul>
+            </section>
 
-        <!-- Page 4: interests -->
-        <section id="page-4" class="full-page section-block">
-            <div class="content-wrapper">
-                <div class="section-heading">
-                    <h2 class="section-title">interests</h2>
-                    <p class="section-subtitle">homelabbing and music</p>
-                </div>
+            <section id="page-4" class="page-section">
+                <h2 class="section-title">interests</h2>
 
-                <div class="projects-grid">
+                <ul class="entry-list">
                     
-                        <article class="project-card">
-                            <div class="project-media project-media-homelab">
-                                
-                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
-                                        <g class="mesh-lines" fill="none" stroke="currentColor" stroke-width="1.4" stroke-dasharray="5 5">
-                                            <line x1="180" y1="95" x2="72" y2="48"/>
-                                            <line x1="180" y1="95" x2="288" y2="48"/>
-                                            <line x1="180" y1="95" x2="72" y2="142"/>
-                                            <line x1="180" y1="95" x2="288" y2="142"/>
-                                            <line x1="72" y1="48" x2="288" y2="48" opacity="0.28"/>
-                                            <line x1="72" y1="142" x2="288" y2="142" opacity="0.28"/>
-                                        </g>
-                                        <g class="mesh-nodes">
-                                            <circle cx="72" cy="48" r="14" class="node-outer"/>
-                                            <circle cx="72" cy="48" r="4.5" class="node-core"/>
-                                            <text x="72" y="75" text-anchor="middle" class="svg-label">linux</text>
-
-                                            <circle cx="288" cy="48" r="14" class="node-outer"/>
-                                            <circle cx="288" cy="48" r="4.5" class="node-core"/>
-                                            <text x="288" y="75" text-anchor="middle" class="svg-label">windows</text>
-
-                                            <circle cx="72" cy="142" r="14" class="node-outer"/>
-                                            <circle cx="72" cy="142" r="4.5" class="node-core"/>
-                                            <text x="72" y="169" text-anchor="middle" class="svg-label">macos</text>
-
-                                            <circle cx="288" cy="142" r="14" class="node-outer"/>
-                                            <circle cx="288" cy="142" r="4.5" class="node-core"/>
-                                            <text x="288" y="169" text-anchor="middle" class="svg-label">ios</text>
-
-                                            <circle cx="180" cy="95" r="28" class="hub-ring"/>
-                                            <circle cx="180" cy="95" r="18" class="hub-core"/>
-                                            <text x="180" y="99" text-anchor="middle" class="svg-hub-label">pi</text>
-                                        </g>
-                                    </svg>
-                                
-                            </div>
-
-                            <div class="project-content">
-                                <div class="project-top">
-                                    <h3>tailscale mesh &amp; linux homelab</h3>
-                                    <span class="project-date">dec 2026</span>
+                        <li class="entry-row ">
+                            <div class="entry-body">
+                                <div class="entry-head">
+                                    <h3 class="entry-title">
+                                        
+                                            tailscale mesh &amp; linux homelab
+                                        
+                                    </h3>
+                                    <span class="entry-date">dec 2026</span>
                                 </div>
-                                <p class="project-desc">built a 4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.</p>
-                                <div class="project-footer">
-                                    <div class="project-tags">
-                                        
-                                            <span class="tag-pill">linux</span>
-                                        
-                                            <span class="tag-pill">tailscale</span>
-                                        
-                                            <span class="tag-pill">bash</span>
-                                        
-                                            <span class="tag-pill">pi-hole</span>
-                                        
-                                    </div>
-                                    
-                                </div>
+                                <p class="entry-desc">4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.</p>
+                                <p class="entry-stack">linux · tailscale · bash · pi-hole</p>
                             </div>
-                        </article>
+                            
+                        </li>
                     
-                        <article class="project-card">
-                            <div class="project-media ">
-                                
-                                    <img src="/img/whatnow.jpeg" alt="what now band photo" class="project-image" loading="lazy">
-                                
-                            </div>
-
-                            <div class="project-content">
-                                <div class="project-top">
-                                    <h3>what now</h3>
-                                    <span class="project-date">music</span>
+                        <li class="entry-row has-photo">
+                            <div class="entry-body">
+                                <div class="entry-head">
+                                    <h3 class="entry-title">
+                                        
+                                            <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">what now</a>
+                                        
+                                    </h3>
+                                    <span class="entry-date">music</span>
                                 </div>
-                                <p class="project-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
-                                <div class="project-footer">
-                                    <div class="project-tags">
-                                        
-                                            <span class="tag-pill">seattle</span>
-                                        
-                                            <span class="tag-pill">bedroom music</span>
-                                        
-                                    </div>
-                                    
-                                        <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" class="project-link">
-                                            listen
-                                            <svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true">
-                                                <path fill="none" stroke="currentColor" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round" d="M5 11 11 5m0 0H6m5 0v5"/>
-                                            </svg>
-                                        </a>
-                                    
-                                </div>
+                                <p class="entry-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
+                                <p class="entry-stack">seattle · bedroom music</p>
                             </div>
-                        </article>
+                            
+                                <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" class="entry-photo-link" aria-label="what now">
+                                    <img src="/img/whatnow.jpeg" alt="what now band photo" class="entry-photo" loading="lazy">
+                                </a>
+                            
+                        </li>
                     
-                </div>
-            </div>
-        </section>
-    </main>
+                </ul>
+            </section>
+        </main>
 
-    <footer class="site-footer">
-        <div class="footer-inner">
-            <p class="footer-name">rayhan irfan</p>
+        <footer class="site-footer">
+            <span>rayhan irfan</span>
             <div class="footer-links">
                 <a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a>
                 <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
                 <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
             </div>
-        </div>
-    </footer>
+        </footer>
+    </div>
 
     <script src="/js/scroll-animations.js"></script>
 </body>
