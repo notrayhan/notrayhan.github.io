@@ -4,309 +4,712 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
-    <meta name="theme-color" content="#111010">
-    <link rel="stylesheet" href="/style.css">
+    <meta name="theme-color" content="#111111">
+    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Cpath d='M7 10l6 6-6 6M15 22h10' stroke='%23e06c6c' stroke-width='2.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
+    <link rel="stylesheet" href="/assets/css/theme.css">
+    <link rel="stylesheet" href="/assets/css/plain.css">
     <title>rayhan irfan</title>
 </head>
-<body>
-    <canvas id="bg-canvas" aria-hidden="true"></canvas>
+<body class="mode-os">
+    <!-- Skippable BIOS/POST Boot Overlay -->
+    <div id="boot-overlay" class="is-hidden" role="dialog" aria-label="Boot sequence">
+        <div class="boot-box">
+            <div class="boot-head">
+                <span>RAYHAN-BIOS v2.7 // POST</span>
+                <span id="boot-stage">PHASE 1/2</span>
+            </div>
+            <div class="boot-banner" aria-hidden="true">
+<pre class="boot-ascii">  ____            _                  ___  ____
+ |  _ \ __ _ _  _| |__   __ _ _ __  / _ \/ ___|
+ | |_) / _` | || | '_ \ / _` | '_ \| | | \___ \
+ |  _ &lt; (_| | || | | | | (_| | | | | |_| |___) |
+ |_| \_\__,_|\_, |_| |_|\__,_|_| |_|\___/|____/
+             |__/</pre>
+            </div>
+            <div id="boot-post" class="boot-post"></div>
+            <ul id="boot-log" class="boot-log"></ul>
+            <div class="boot-progress-wrap" aria-hidden="true">
+                <div class="boot-progress-track">
+                    <div id="boot-progress-fill" class="boot-progress-fill"></div>
+                </div>
+                <span id="boot-progress-pct" class="boot-progress-pct">0%</span>
+            </div>
+            <p class="boot-hint">
+                <span>click or press any key to skip</span>
+                <span class="boot-dim">esc / enter / space</span>
+            </p>
+        </div>
+    </div>
 
-    <div class="site-shell">
-        <header id="main-header">
-            <nav aria-label="Primary">
-                <ul class="nav-list">
-                    
-                        <li><a href="#page-1" class="nav-link is-active" data-section="page-1">about</a></li>
-                    
-                        <li><a href="#page-2" class="nav-link " data-section="page-2">experience</a></li>
-                    
-                        <li><a href="#page-3" class="nav-link " data-section="page-3">projects</a></li>
-                    
-                        <li><a href="#page-4" class="nav-link " data-section="page-4">interests</a></li>
-                    
-                </ul>
-            </nav>
-        </header>
+    <!-- Subtle CRT Scanlines + Interactive Node Mesh -->
+    <div id="scanlines" aria-hidden="true"></div>
+    <canvas id="mesh-canvas" aria-hidden="true"></canvas>
 
-        <main>
-            <section id="page-1" class="page-section hero-section is-visible">
-                <header class="hero">
-  <h1 class="hero-name">rayhan irfan</h1>
-  <p class="hero-bio">
-    computer science and software engineering student @ university of washington, bothell<br>
-    <img src="/img/indonesia.svg" alt="Indonesian flag" class="flag">
-  </p>
-  <p class="hero-meta">seattle, wa · expected march 2027</p>
-  <p class="hero-links">
-    <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
-    <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
-    <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer">instagram</a>
-    <a href="mailto:rayhan.irfan@gmail.com">email</a>
-  </p>
-</header>
+    <!-- Desktop OS Workspace -->
+    <div id="desktop">
+        <nav class="mobile-bar" aria-label="Windows">
+            <button type="button" class="mobile-tab is-active" data-mobile-win="about">about</button>
+            <button type="button" class="mobile-tab" data-mobile-win="terminal">terminal</button>
+            <button type="button" class="mobile-tab" data-mobile-win="experience">experience</button>
+            <button type="button" class="mobile-tab" data-mobile-win="projects">projects</button>
+            <button type="button" class="mobile-tab" data-mobile-win="homelab">homelab</button>
+            <button type="button" class="mobile-tab" data-mobile-win="contact">contact</button>
+        </nav>
 
-            </section>
+        <div class="desktop-status-badge" aria-hidden="true">
+            <div class="badge-strip"><strong id="badge-user">guest</strong> @ <span id="badge-host">web</span></div>
+        </div>
 
-            
-            <section id="page-2" class="page-section">
-                <h2 class="section-title">experience</h2>
+        <div class="desktop-icons" aria-label="Desktop shortcuts">
+            <button type="button" class="desktop-icon" data-open-win="about">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><circle cx="12" cy="8" r="4"/><path d="M5 20a7 7 0 0 1 14 0"/></svg>
+                <span>about</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-win="experience">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="7" width="18" height="13"/><path d="M8 7V4h8v3"/></svg>
+                <span>experience</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-win="projects">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M3 6h7l2 2h9v11H3z"/></svg>
+                <span>projects</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-win="homelab">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="4" y="4" width="16" height="6"/><rect x="4" y="14" width="16" height="6"/><path d="M8 7h.01M8 17h.01"/></svg>
+                <span>homelab</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-win="terminal">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="4" width="18" height="16"/><path d="m7 9 3 3-3 3M13 15h4"/></svg>
+                <span>terminal</span>
+            </button>
+            <button type="button" class="desktop-icon" data-open-win="contact">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg>
+                <span>contact</span>
+            </button>
+        </div>
 
-                <div
-                    class="jobs-container"
-                    style="--job-accent: #7cc4ff;"
-                >
-                    <div class="job-tabs" role="tablist" aria-label="Work experience">
+        <!-- Window: About -->
+        <section class="os-window is-mobile-active" data-window="about" aria-label="About">
+            <div class="win-titlebar">
+                <span class="win-title"><span class="win-prompt-tag">~/</span>about.txt</span>
+                <div class="win-controls">
+                    <button type="button" class="win-btn win-btn-min" aria-label="Minimize about"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    <button type="button" class="win-btn win-btn-close" aria-label="Close about">×</button>
+                </div>
+            </div>
+            <div class="win-body">
+                <h1 class="os-h1">rayhan irfan</h1>
+                <p class="os-subtitle">
+                    computer science and software engineering student @ university of washington, bothell<br>
+                    <img src="/img/indonesia.svg" alt="Indonesian flag" class="os-flag">
+                </p>
+                <p class="os-meta">seattle, wa · expected march 2027</p>
+                <hr class="os-divider">
+                <div class="os-kv-grid">
+                    <span class="os-k">latest</span>
+                    <span class="os-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technologies</a></span>
+                    <span class="os-k">current</span>
+                    <span class="os-v">lead peer tutor @ <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer">uw bothell</a></span>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: Terminal -->
+        <section class="os-window is-focused" data-window="terminal" aria-label="Terminal">
+            <div class="win-titlebar">
+                <span class="win-title"><span class="win-prompt-tag">$_</span><span id="term-win-host">guest@web</span>:~</span>
+                <div class="win-controls">
+                    <button type="button" class="win-btn win-btn-min" aria-label="Minimize terminal"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    <button type="button" class="win-btn win-btn-close" aria-label="Close terminal">×</button>
+                </div>
+            </div>
+            <div id="term-body" class="win-body term-body">
+                <div id="term-output" class="term-output" aria-live="polite"></div>
+                <div class="term-input-row">
+                    <label for="term-input" id="term-prompt-label" class="term-prompt-label">guest@web:~$</label>
+                    <input id="term-input" type="text" autocomplete="off" spellcheck="false" aria-label="Terminal command input">
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: Experience -->
+        
+        <section class="os-window is-closed" data-window="experience" aria-label="Experience">
+            <div class="win-titlebar">
+                <span class="win-title"><span class="win-prompt-tag">~/</span>experience.log</span>
+                <div class="win-controls">
+                    <button type="button" class="win-btn win-btn-min" aria-label="Minimize experience"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    <button type="button" class="win-btn win-btn-close" aria-label="Close experience">×</button>
+                </div>
+            </div>
+            <div class="win-body">
+                <div id="os-exp-container" style="--job-accent: #7cc4ff;">
+                    <div class="exp-tabs" role="tablist" aria-label="Companies">
                         
                             <button
                                 type="button"
                                 role="tab"
-                                id="tab-job-ericsson"
-                                aria-controls="job-ericsson"
+                                id="os-tab-job-ericsson"
+                                aria-controls="os-panel-job-ericsson"
                                 aria-selected="true"
                                 tabindex="0"
-                                class="job-tab active"
-                                data-target="job-ericsson"
+                                class="exp-tab active"
+                                data-target="os-panel-job-ericsson"
                                 data-accent="#7cc4ff"
                             >ericsson</button>
                         
                             <button
                                 type="button"
                                 role="tab"
-                                id="tab-job-uwb"
-                                aria-controls="job-uwb"
+                                id="os-tab-job-uwb"
+                                aria-controls="os-panel-job-uwb"
                                 aria-selected="false"
                                 tabindex="-1"
-                                class="job-tab "
-                                data-target="job-uwb"
+                                class="exp-tab "
+                                data-target="os-panel-job-uwb"
                                 data-accent="#b394ff"
                             >uw bothell</button>
                         
                             <button
                                 type="button"
                                 role="tab"
-                                id="tab-job-cwk"
-                                aria-controls="job-cwk"
+                                id="os-tab-job-cwk"
+                                aria-controls="os-panel-job-cwk"
                                 aria-selected="false"
                                 tabindex="-1"
-                                class="job-tab "
-                                data-target="job-cwk"
+                                class="exp-tab "
+                                data-target="os-panel-job-cwk"
                                 data-accent="#ff914d"
                             >coding with kids</button>
                         
-                        <div class="tab-indicator" aria-hidden="true"></div>
                     </div>
 
-                    <div class="job-panels">
-                        
-                            <article
-                                id="job-ericsson"
-                                role="tabpanel"
-                                aria-labelledby="tab-job-ericsson"
-                                class="job-panel active"
-                                
-                            >
-                                <div class="job-header">
-                                    <div>
-                                        <h3 class="job-position">software engineer intern</h3>
-                                        <p class="job-company-line">
-                                            <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" class="job-company-link">ericsson software technologies</a>
-                                            <span class="meta-sep" aria-hidden="true">·</span>
-                                            <span>athlone, ireland</span>
-                                        </p>
-                                    </div>
-                                    <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="ericsson software technologies">
-                                        <img src="/img/ericsson.svg" alt="ericsson software technologies logo" class="job-company-logo ericsson-logo">
-                                    </a>
-                                </div>
-
-                                <p class="job-meta-line">
-                                    <span class="job-period">june 2026 - dec 2026</span>
-                                    
-                                        <span class="meta-sep" aria-hidden="true">·</span>
-                                        <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer" class="inline-link">github.com/rayhanest</a>
-                                    
-                                </p>
-
-                                <ul class="job-bullets">
-                                    
-                                        <li>found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)</li>
-                                    
-                                        <li>checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases</li>
-                                    
-                                        <li>built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort</li>
-                                    
-                                        <li>moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start</li>
-                                    
-                                        <li>reviewed teammates&#39; security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
-                                    
-                                </ul>
-                            </article>
-                        
-                            <article
-                                id="job-uwb"
-                                role="tabpanel"
-                                aria-labelledby="tab-job-uwb"
-                                class="job-panel "
-                                hidden
-                            >
-                                <div class="job-header">
-                                    <div>
-                                        <h3 class="job-position">lead peer tutor + facilitator</h3>
-                                        <p class="job-company-line">
-                                            <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer" class="job-company-link">university of washington, bothell</a>
-                                            <span class="meta-sep" aria-hidden="true">·</span>
-                                            <span>bothell, wa</span>
-                                        </p>
-                                    </div>
-                                    <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="university of washington, bothell">
-                                        <img src="/img/uw.svg" alt="university of washington, bothell logo" class="job-company-logo uw-logo">
-                                    </a>
-                                </div>
-
-                                <p class="job-meta-line">
-                                    <span class="job-period">sept 2024 - current</span>
-                                    
-                                </p>
-
-                                <ul class="job-bullets">
-                                    
-                                        <li>tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)</li>
-                                    
-                                        <li>lead pair-programming discussions in classes of up to 30 students alongside professors</li>
-                                    
-                                        <li>mentor new peer tutors on teaching habits and structured debugging</li>
-                                    
-                                </ul>
-                            </article>
-                        
-                            <article
-                                id="job-cwk"
-                                role="tabpanel"
-                                aria-labelledby="tab-job-cwk"
-                                class="job-panel "
-                                hidden
-                            >
-                                <div class="job-header">
-                                    <div>
-                                        <h3 class="job-position">coding instructor</h3>
-                                        <p class="job-company-line">
-                                            <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" class="job-company-link">coding with kids</a>
-                                            <span class="meta-sep" aria-hidden="true">·</span>
-                                            <span>seattle area</span>
-                                        </p>
-                                    </div>
-                                    <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" class="job-logo-wrap" aria-label="coding with kids">
-                                        <img src="/img/cwk.png" alt="coding with kids logo" class="job-company-logo cwk-logo">
-                                    </a>
-                                </div>
-
-                                <p class="job-meta-line">
-                                    <span class="job-period">march 2023 - oct 2025</span>
-                                    
-                                </p>
-
-                                <ul class="job-bullets">
-                                    
-                                        <li>taught computer science basics to 15+ k-12 students each week in after-school classes, camps, and private lessons</li>
-                                    
-                                        <li>ran hands-on coding lessons across java, c#, and python</li>
-                                    
-                                </ul>
-                            </article>
-                        
-                    </div>
-                </div>
-            </section>
-
-            <section id="page-3" class="page-section">
-                <h2 class="section-title">projects</h2>
-
-                <ul class="entry-list">
                     
-                        <li class="entry-row">
-                            <div class="entry-head">
-                                <h3 class="entry-title">
-                                    
-                                        <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">disk-audit</a>
-                                    
-                                </h3>
-                                <span class="entry-date">dec 2026</span>
-                            </div>
-                            <p class="entry-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
-                            <p class="entry-stack">rust · cli · json · cross-platform</p>
-                        </li>
-                    
-                        <li class="entry-row">
-                            <div class="entry-head">
-                                <h3 class="entry-title">
-                                    
-                                        <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">reverie</a>
-                                    
-                                </h3>
-                                <span class="entry-date">sept 2026</span>
-                            </div>
-                            <p class="entry-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
-                            <p class="entry-stack">next.js · typescript · sqlite · spotify sdk</p>
-                        </li>
-                    
-                </ul>
-            </section>
-
-            <section id="page-4" class="page-section">
-                <h2 class="section-title">interests</h2>
-
-                <ul class="entry-list">
-                    
-                        <li class="entry-row ">
-                            <div class="entry-body">
-                                <div class="entry-head">
-                                    <h3 class="entry-title">
-                                        
-                                            tailscale mesh &amp; linux homelab
-                                        
-                                    </h3>
-                                    <span class="entry-date">dec 2026</span>
-                                </div>
-                                <p class="entry-desc">4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.</p>
-                                <p class="entry-stack">linux · tailscale · bash · pi-hole</p>
-                            </div>
+                        <article
+                            id="os-panel-job-ericsson"
+                            role="tabpanel"
+                            aria-labelledby="os-tab-job-ericsson"
+                            class="exp-panel"
                             
-                        </li>
-                    
-                        <li class="entry-row has-photo">
-                            <div class="entry-body">
-                                <div class="entry-head">
-                                    <h3 class="entry-title">
-                                        
-                                            <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">what now</a>
-                                        
-                                    </h3>
-                                    <span class="entry-date">music</span>
+                        >
+                            <div class="exp-head">
+                                <div>
+                                    <h3 class="exp-role">software engineer intern</h3>
+                                    <p class="exp-company">
+                                        <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technologies</a>
+                                        · athlone, ireland
+                                    </p>
                                 </div>
-                                <p class="entry-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
-                                <p class="entry-stack">seattle · bedroom music</p>
-                            </div>
-                            
-                                <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" class="entry-photo-link" aria-label="what now">
-                                    <img src="/img/whatnow.jpeg" alt="what now band photo" class="entry-photo" loading="lazy">
+                                <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" aria-label="ericsson software technologies">
+                                    <img src="/img/ericsson.svg" alt="ericsson software technologies logo" class="exp-logo ericsson-logo">
                                 </a>
-                            
-                        </li>
+                            </div>
+                            <p class="exp-period">
+                                june 2026 - dec 2026
+                                
+                                    · <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer">github.com/rayhanest</a>
+                                
+                            </p>
+                            <ul class="exp-bullets">
+                                
+                                    <li>found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)</li>
+                                
+                                    <li>checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases</li>
+                                
+                                    <li>built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort</li>
+                                
+                                    <li>moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start</li>
+                                
+                                    <li>reviewed teammates&#39; security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
+                                
+                            </ul>
+                        </article>
+                    
+                        <article
+                            id="os-panel-job-uwb"
+                            role="tabpanel"
+                            aria-labelledby="os-tab-job-uwb"
+                            class="exp-panel"
+                            hidden
+                        >
+                            <div class="exp-head">
+                                <div>
+                                    <h3 class="exp-role">lead peer tutor + facilitator</h3>
+                                    <p class="exp-company">
+                                        <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer">university of washington, bothell</a>
+                                        · bothell, wa
+                                    </p>
+                                </div>
+                                <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer" aria-label="university of washington, bothell">
+                                    <img src="/img/uw.svg" alt="university of washington, bothell logo" class="exp-logo uw-logo">
+                                </a>
+                            </div>
+                            <p class="exp-period">
+                                sept 2024 - current
+                                
+                            </p>
+                            <ul class="exp-bullets">
+                                
+                                    <li>tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)</li>
+                                
+                                    <li>lead pair-programming discussions in classes of up to 30 students alongside professors</li>
+                                
+                                    <li>mentor new peer tutors on teaching habits and structured debugging</li>
+                                
+                            </ul>
+                        </article>
+                    
+                        <article
+                            id="os-panel-job-cwk"
+                            role="tabpanel"
+                            aria-labelledby="os-tab-job-cwk"
+                            class="exp-panel"
+                            hidden
+                        >
+                            <div class="exp-head">
+                                <div>
+                                    <h3 class="exp-role">coding instructor</h3>
+                                    <p class="exp-company">
+                                        <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer">coding with kids</a>
+                                        · seattle area
+                                    </p>
+                                </div>
+                                <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" aria-label="coding with kids">
+                                    <img src="/img/cwk.png" alt="coding with kids logo" class="exp-logo cwk-logo">
+                                </a>
+                            </div>
+                            <p class="exp-period">
+                                march 2023 - oct 2025
+                                
+                            </p>
+                            <ul class="exp-bullets">
+                                
+                                    <li>taught computer science basics to 15+ k-12 students each week in after-school classes, camps, and private lessons</li>
+                                
+                                    <li>ran hands-on coding lessons across java, c#, and python</li>
+                                
+                            </ul>
+                        </article>
+                    
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: Projects (with hover preview slot) -->
+        <section class="os-window is-closed" data-window="projects" aria-label="Projects">
+            <div class="win-titlebar">
+                <span class="win-title"><span class="win-prompt-tag">~/</span>projects/</span>
+                <div class="win-controls">
+                    <button type="button" class="win-btn win-btn-min" aria-label="Minimize projects"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    <button type="button" class="win-btn win-btn-close" aria-label="Close projects">×</button>
+                </div>
+            </div>
+            <div class="win-body">
+                <div class="projects-layout">
+                    <div class="proj-list">
+                        
+                            <div class="proj-item" tabindex="0" data-preview="disk-audit" data-url="https://github.com/notrayhan/disk-audit">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">disk-audit</h3>
+                                    <span class="proj-date">dec 2026</span>
+                                </div>
+                                <p class="proj-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
+                                <p class="proj-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
+                            </div>
+                        
+                            <div class="proj-item" tabindex="0" data-preview="reverie" data-url="https://github.com/notrayhan/reverie">
+                                <div class="proj-head">
+                                    <h3 class="proj-name">reverie</h3>
+                                    <span class="proj-date">sept 2026</span>
+                                </div>
+                                <p class="proj-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
+                                <p class="proj-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
+                            </div>
+                        
+                        <div class="proj-item" tabindex="0" data-preview="whatnow" data-url="https://linktr.ee/whatnowaudio">
+                            <div class="proj-head">
+                                <h3 class="proj-name">what now</h3>
+                                <span class="proj-date">music</span>
+                            </div>
+                            <p class="proj-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
+                            <p class="proj-stack">seattle · bedroom music · <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">listen</a></p>
+                        </div>
+                    </div>
+
+                    <aside id="proj-preview-slot" class="proj-preview" aria-label="Project preview"></aside>
+                </div>
+            </div>
+        </section>
+
+        <!-- Window: Homelab -->
+        <section class="os-window is-closed" data-window="homelab" aria-label="Homelab">
+            <div class="win-titlebar">
+                <span class="win-title"><span class="win-prompt-tag">/etc/</span>tailnet.conf</span>
+                <div class="win-controls">
+                    <button type="button" class="win-btn win-btn-min" aria-label="Minimize homelab"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    <button type="button" class="win-btn win-btn-close" aria-label="Close homelab">×</button>
+                </div>
+            </div>
+            <div class="win-body">
+                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">4-node private tailscale mesh connecting linux, windows, macos, and ios through an always-on raspberry pi jump host and pi-hole v6 dns resolver with no router port forwarding.</p>
+                <table class="mesh-table">
+                    <thead>
+                        <tr>
+                            <th>node</th>
+                            <th>addr</th>
+                            <th>os</th>
+                            <th>role</th>
+                            <th>state</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        
+                            <tr>
+                                <td>pi-hub</td>
+                                <td>100.x.x.1</td>
+                                <td>linux (debian)</td>
+                                <td>wol jump host + pi-hole v6 dnssec</td>
+                                <td class="status-up">active</td>
+                            </tr>
+                        
+                            <tr>
+                                <td>win-pc</td>
+                                <td>100.x.x.2</td>
+                                <td>windows</td>
+                                <td>desktop workstation (wol target)</td>
+                                <td class="status-idle">idle</td>
+                            </tr>
+                        
+                            <tr>
+                                <td>macbook</td>
+                                <td>100.x.x.3</td>
+                                <td>macos</td>
+                                <td>mobile dev machine</td>
+                                <td class="status-up">active</td>
+                            </tr>
+                        
+                            <tr>
+                                <td>iphone</td>
+                                <td>100.x.x.4</td>
+                                <td>ios</td>
+                                <td>remote ssh + dns client</td>
+                                <td class="status-up">active</td>
+                            </tr>
+                        
+                    </tbody>
+                </table>
+                <ul class="exp-bullets">
+                    
+                        <li>cross-platform cli tooling (bash, zsh, powershell) for wake-on-lan, tcp port-22 wake polling, ed25519 ssh, and health checks</li>
+                    
+                        <li>in-place recovery of a corrupted debian boot kernel (kernel8.img) from its version-matched .deb package without reflashing</li>
+                    
+                        <li>public view uses sanitized hostnames and masked addresses only (no real private ips, macs, or credentials)</li>
                     
                 </ul>
-            </section>
-        </main>
-
-        <footer class="site-footer">
-            <span>rayhan irfan</span>
-            <div class="footer-links">
-                <a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a>
-                <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
-                <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
+                <div class="os-actions">
+                    <button type="button" id="homelab-ping-btn" class="os-cmd-btn">ping mesh</button>
+                    <span id="homelab-ping-out" style="font-size: 11px; color: var(--green); align-self: center;"></span>
+                </div>
             </div>
-        </footer>
+        </section>
+
+        <!-- Window: Contact -->
+        <section class="os-window is-closed" data-window="contact" aria-label="Contact">
+            <div class="win-titlebar">
+                <span class="win-title"><span class="win-prompt-tag">~/</span>contact.txt</span>
+                <div class="win-controls">
+                    <button type="button" class="win-btn win-btn-min" aria-label="Minimize contact"><svg viewBox="0 0 10 10" width="9" height="9" aria-hidden="true"><line x1="1" y1="5" x2="9" y2="5" stroke="currentColor" stroke-width="1.5"/></svg></button>
+                    <button type="button" class="win-btn win-btn-close" aria-label="Close contact">×</button>
+                </div>
+            </div>
+            <div class="win-body">
+                <div class="os-kv-grid">
+                    <span class="os-k">email</span>
+                    <span class="os-v"><a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a></span>
+                    <span class="os-k">github</span>
+                    <span class="os-v"><a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">notrayhan</a></span>
+                    <span class="os-k">est gh</span>
+                    <span class="os-v"><a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer">rayhanest</a></span>
+                    <span class="os-k">linkedin</span>
+                    <span class="os-v"><a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">in/rayhanirfan</a></span>
+                    <span class="os-k">instagram</span>
+                    <span class="os-v"><a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer">@notrayhan</a></span>
+                    <span class="os-k">location</span>
+                    <span class="os-v">seattle, wa</span>
+                </div>
+                <div class="os-actions">
+                    <button type="button" id="copy-email-btn" class="os-cmd-btn">copy email</button>
+                </div>
+            </div>
+        </section>
     </div>
 
-    <script src="/js/scroll-animations.js"></script>
+    <!-- Docked What Now Tape-Deck Audio Widget -->
+    <aside id="tape-deck" aria-label="What Now tape deck">
+        <div class="deck-top">
+            <span>deck://what-now</span>
+            <span id="deck-status">ready</span>
+        </div>
+        <div class="deck-row">
+            <img src="/img/blur-cover.png" alt="Dirty Laundry album cover by What Now" class="deck-cover">
+            <div class="deck-meta">
+                <div class="deck-track">blur</div>
+                <div class="deck-artist">what now · dirty laundry</div>
+            </div>
+            <button type="button" id="deck-play-btn" class="deck-play" aria-label="Play blur by what now">[>]</button>
+        </div>
+        <div class="deck-bars" aria-hidden="true">
+            <span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+        </div>
+        <div class="deck-foot">
+            <span id="deck-time">0:00 / --:--</span>
+            <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">linktr.ee</a>
+        </div>
+        <audio id="whatnow-audio" src="/assets/audio/blur.mp3" preload="metadata" loop muted></audio>
+    </aside>
+
+    <!-- Single Slim Bottom Taskbar -->
+    <footer id="taskbar" aria-label="System taskbar">
+        <div class="taskbar-left">
+            <button type="button" id="tb-brand-reset" class="tb-brand" title="Reset window layout">rayhanOS</button>
+            <div id="taskbar-tabs" class="taskbar-tabs"></div>
+        </div>
+        <div class="taskbar-right">
+            <button type="button" id="accent-toggle" class="tb-btn" aria-haspopup="menu" aria-expanded="false" aria-controls="accent-menu" title="Choose accent color">accent: red</button>
+            <button type="button" id="plain-toggle" class="tb-btn" aria-pressed="false">Plain Mode</button>
+            <button type="button" id="sfx-toggle" class="tb-btn is-on" aria-pressed="true">sfx: on</button>
+            <span id="tb-clock" class="tb-clock">--:--:-- PT</span>
+        </div>
+    </footer>
+
+    <!-- Sharp CRT Accent Picker Popover (outside taskbar so overflow-x never clips it) -->
+    <div id="accent-menu" class="accent-menu" role="menu" aria-label="Accent color" hidden>
+        <div class="accent-menu-head">palette</div>
+        <button type="button" role="menuitemradio" aria-checked="true" class="accent-opt is-selected" data-set-accent="red">
+            <span class="accent-swatch" style="background: #e06c6c;"></span><span>red</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" class="accent-opt" data-set-accent="amber">
+            <span class="accent-swatch" style="background: #eab308;"></span><span>amber</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" class="accent-opt" data-set-accent="green">
+            <span class="accent-swatch" style="background: #4ade80;"></span><span>green</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" class="accent-opt" data-set-accent="ice">
+            <span class="accent-swatch" style="background: #7cc4ff;"></span><span>ice</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" class="accent-opt" data-set-accent="violet">
+            <span class="accent-swatch" style="background: #c084fc;"></span><span>violet</span>
+        </button>
+        <button type="button" role="menuitemradio" aria-checked="false" class="accent-opt" data-set-accent="mono">
+            <span class="accent-swatch" style="background: #d6d6d6;"></span><span>mono</span>
+        </button>
+    </div>
+
+    <!-- Plain Mode: Distilled Editorial Static Layout -->
+    <div id="plain-view">
+        <div class="plain-shell">
+            <header class="plain-header">
+                <nav class="plain-nav" aria-label="Plain navigation">
+                    <a href="#plain-about">about</a>
+                    <a href="#plain-experience">experience</a>
+                    <a href="#plain-projects">projects</a>
+                    <a href="#plain-interests">interests</a>
+                </nav>
+                <button type="button" id="back-to-os" class="plain-mode-switch">Terminal Mode</button>
+            </header>
+
+            <main>
+                <section id="plain-about" class="plain-section plain-hero">
+                    <h1 class="plain-name">rayhan irfan</h1>
+                    <p class="plain-bio">
+                        computer science and software engineering student @ university of washington, bothell<br>
+                        <img src="/img/indonesia.svg" alt="Indonesian flag" class="plain-flag">
+                    </p>
+                    <p class="plain-meta">seattle, wa · expected march 2027</p>
+                    <p class="plain-links">
+                        <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+                        <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
+                        <a href="https://www.instagram.com/notrayhan/" target="_blank" rel="noopener noreferrer">instagram</a>
+                        <a href="mailto:rayhan.irfan@gmail.com">email</a>
+                    </p>
+                </section>
+
+                <section id="plain-experience" class="plain-section">
+                    <h2 class="plain-title">experience</h2>
+                    
+                        <article class="plain-job">
+                            <div class="plain-job-head">
+                                <div>
+                                    <h3 class="plain-job-role">software engineer intern</h3>
+                                    <p class="plain-job-company">
+                                        <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" style="color: #7cc4ff;">ericsson software technologies</a>
+                                        · athlone, ireland
+                                    </p>
+                                </div>
+                                <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer" aria-label="ericsson software technologies">
+                                    <img src="/img/ericsson.svg" alt="ericsson software technologies logo" class="plain-job-logo ericsson-logo">
+                                </a>
+                            </div>
+                            <p class="plain-job-meta">
+                                june 2026 - dec 2026
+                                
+                                    · <a href="https://github.com/rayhanest" target="_blank" rel="noopener noreferrer" style="color: #cfcbcb;">github.com/rayhanest</a>
+                                
+                            </p>
+                            <ul class="plain-job-bullets">
+                                
+                                    <li>found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)</li>
+                                
+                                    <li>checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases</li>
+                                
+                                    <li>built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort</li>
+                                
+                                    <li>moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start</li>
+                                
+                                    <li>reviewed teammates&#39; security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
+                                
+                            </ul>
+                        </article>
+                    
+                        <article class="plain-job">
+                            <div class="plain-job-head">
+                                <div>
+                                    <h3 class="plain-job-role">lead peer tutor + facilitator</h3>
+                                    <p class="plain-job-company">
+                                        <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer" style="color: #b394ff;">university of washington, bothell</a>
+                                        · bothell, wa
+                                    </p>
+                                </div>
+                                <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer" aria-label="university of washington, bothell">
+                                    <img src="/img/uw.svg" alt="university of washington, bothell logo" class="plain-job-logo uw-logo">
+                                </a>
+                            </div>
+                            <p class="plain-job-meta">
+                                sept 2024 - current
+                                
+                            </p>
+                            <ul class="plain-job-bullets">
+                                
+                                    <li>tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)</li>
+                                
+                                    <li>lead pair-programming discussions in classes of up to 30 students alongside professors</li>
+                                
+                                    <li>mentor new peer tutors on teaching habits and structured debugging</li>
+                                
+                            </ul>
+                        </article>
+                    
+                        <article class="plain-job">
+                            <div class="plain-job-head">
+                                <div>
+                                    <h3 class="plain-job-role">coding instructor</h3>
+                                    <p class="plain-job-company">
+                                        <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" style="color: #ff914d;">coding with kids</a>
+                                        · seattle area
+                                    </p>
+                                </div>
+                                <a href="https://www.codingwithkids.com/" target="_blank" rel="noopener noreferrer" aria-label="coding with kids">
+                                    <img src="/img/cwk.png" alt="coding with kids logo" class="plain-job-logo cwk-logo">
+                                </a>
+                            </div>
+                            <p class="plain-job-meta">
+                                march 2023 - oct 2025
+                                
+                            </p>
+                            <ul class="plain-job-bullets">
+                                
+                                    <li>taught computer science basics to 15+ k-12 students each week in after-school classes, camps, and private lessons</li>
+                                
+                                    <li>ran hands-on coding lessons across java, c#, and python</li>
+                                
+                            </ul>
+                        </article>
+                    
+                </section>
+
+                <section id="plain-projects" class="plain-section">
+                    <h2 class="plain-title">projects</h2>
+                    <ul class="plain-entry-list">
+                        
+                            <li class="plain-entry">
+                                <div class="plain-entry-head">
+                                    <h3 class="plain-entry-title"><a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">disk-audit</a></h3>
+                                    <span class="plain-entry-date">dec 2026</span>
+                                </div>
+                                <p class="plain-entry-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
+                                <p class="plain-entry-stack">rust · cli · json · cross-platform</p>
+                            </li>
+                        
+                            <li class="plain-entry">
+                                <div class="plain-entry-head">
+                                    <h3 class="plain-entry-title"><a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">reverie</a></h3>
+                                    <span class="plain-entry-date">sept 2026</span>
+                                </div>
+                                <p class="plain-entry-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
+                                <p class="plain-entry-stack">next.js · typescript · sqlite · spotify sdk</p>
+                            </li>
+                        
+                    </ul>
+                </section>
+
+                <section id="plain-interests" class="plain-section">
+                    <h2 class="plain-title">interests</h2>
+                    <ul class="plain-entry-list">
+                        
+                            <li class="plain-entry ">
+                                <div>
+                                    <div class="plain-entry-head">
+                                        <h3 class="plain-entry-title">
+                                            
+                                                tailscale mesh &amp; linux homelab
+                                            
+                                        </h3>
+                                        <span class="plain-entry-date">dec 2026</span>
+                                    </div>
+                                    <p class="plain-entry-desc">4-node private tailscale mesh across linux, windows, macos, and ios using a raspberry pi as a wake-on-lan jump host and pi-hole dns resolver with no router port forwarding. also wrote cross-platform cli tools and recovered a corrupted debian boot kernel without reflashing.</p>
+                                    <p class="plain-entry-stack">linux · tailscale · bash · pi-hole</p>
+                                </div>
+                                
+                            </li>
+                        
+                            <li class="plain-entry has-photo">
+                                <div>
+                                    <div class="plain-entry-head">
+                                        <h3 class="plain-entry-title">
+                                            
+                                                <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer">what now</a>
+                                            
+                                        </h3>
+                                        <span class="plain-entry-date">music</span>
+                                    </div>
+                                    <p class="plain-entry-desc">based in seattle, we make music in a bedroom for you to enjoy in your bedroom.</p>
+                                    <p class="plain-entry-stack">seattle · bedroom music</p>
+                                </div>
+                                
+                                    <a href="https://linktr.ee/whatnowaudio" target="_blank" rel="noopener noreferrer" aria-label="what now">
+                                        <img src="/img/whatnow.jpeg" alt="what now band photo" class="plain-photo" loading="lazy">
+                                    </a>
+                                
+                            </li>
+                        
+                    </ul>
+                </section>
+            </main>
+
+            <footer class="plain-footer">
+                <span>rayhan irfan</span>
+                <div class="plain-footer-links">
+                    <a href="mailto:rayhan.irfan@gmail.com">rayhan.irfan@gmail.com</a>
+                    <a href="https://github.com/notrayhan" target="_blank" rel="noopener noreferrer">github</a>
+                    <a href="https://www.linkedin.com/in/rayhanirfan/" target="_blank" rel="noopener noreferrer">linkedin</a>
+                </div>
+            </footer>
+        </div>
+    </div>
+
+    <script src="/assets/js/audio.js"></script>
+    <script src="/assets/js/mesh-bg.js"></script>
+    <script src="/assets/js/desktop.js"></script>
+    <script src="/assets/js/terminal.js"></script>
 </body>
 </html>

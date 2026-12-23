@@ -1,0 +1,38 @@
+{
+  "summary": "4-node private tailscale mesh connecting linux, windows, macos, and ios through an always-on raspberry pi jump host and pi-hole v6 dns resolver with no router port forwarding.",
+  "notes": [
+    "cross-platform cli tooling (bash, zsh, powershell) for wake-on-lan, tcp port-22 wake polling, ed25519 ssh, and health checks",
+    "in-place recovery of a corrupted debian boot kernel (kernel8.img) from its version-matched .deb package without reflashing",
+    "public view uses sanitized hostnames and masked addresses only (no real private ips, macs, or credentials)"
+  ],
+  "nodes": [
+    {
+      "name": "pi-hub",
+      "ip": "100.x.x.1",
+      "os": "linux (debian)",
+      "role": "wol jump host + pi-hole v6 dnssec",
+      "status": "active"
+    },
+    {
+      "name": "win-pc",
+      "ip": "100.x.x.2",
+      "os": "windows",
+      "role": "desktop workstation (wol target)",
+      "status": "idle"
+    },
+    {
+      "name": "macbook",
+      "ip": "100.x.x.3",
+      "os": "macos",
+      "role": "mobile dev machine",
+      "status": "active"
+    },
+    {
+      "name": "iphone",
+      "ip": "100.x.x.4",
+      "os": "ios",
+      "role": "remote ssh + dns client",
+      "status": "active"
+    }
+  ]
+}

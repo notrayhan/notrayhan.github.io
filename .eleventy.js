@@ -1,11 +1,10 @@
 module.exports = function(eleventyConfig) {
-  // Consolidate all passthrough copies into a single object
   eleventyConfig.addPassthroughCopy({
-    "_includes/style.css": "./style.css",
+    "assets": "./assets",
     "img": "./img",
-    "fonts": "./fonts",
-    "js": "./js"
+    "fonts": "./fonts"
   });
 
-  eleventyConfig.addWatchTarget("_includes/style.css");
+  eleventyConfig.addWatchTarget("assets/css");
+  eleventyConfig.addWatchTarget("assets/js");
 };

@@ -1,0 +1,687 @@
+(() => {
+  const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
+  const MODE_KEY = 'rayhan-view-mode';
+  const BOOT_KEY = 'rayhan-booted';
+  const ACCENT_KEY = 'rayhan-accent';
+  const ACCENTS = ['red', 'amber', 'green', 'ice', 'violet', 'mono'];
+  const MOBILE_BP = 820;
+
+  const BOOT_LINES = [
+    { tag: '[OK]', text: 'initializing display driver (crt-60hz)' },
+    { tag: '[OK]', text: 'mounting root filesystem (ro -> rw)' },
+    { tag: '[OK]', text: 'loading window manager & font table' },
+    { tag: '[OK]', text: 'starting audio subsystem' },
+    { tag: '[OK]', text: 'binding keyboard & pointer events' },
+    { tag: '[OK]', text: 'loading user profile' },
+    { tag: '[OK]', text: 'spawning interactive shell' },
+    { tag: '[OK]', text: 'rayhanOS ready' },
+  ];
+
+  const PREVIEWS = {
+    'disk-audit': {
+      title: 'disk-audit · preview',
+      caption: 'read-only rust cli with risk labels: safe, check_first, keep',
+      ascii: [
+        'disk-audit scan /home --top 3',
+        '[keep       ] cache/models   4.2 GB',
+        '[check_first] Downloads/iso  2.8 GB',
+        '[safe       ] .cache/pip     640 MB',
+        'read_only: true | checks: ok',
+      ].join('\n'),
+    },
+    reverie: {
+      title: 'reverie · preview',
+      caption: 'explorable room spotify player with sqlite listening-time tracker',
+      ascii: [
+        ' +-------------------------+',
+        ' |  (o) turntable  [shelf] |',
+        ' |                         |',
+        ' |  [pc: stats]  sqlite db |',
+        ' +-------------------------+',
+        ' sampling: 1Hz (seeks ignored)',
+      ].join('\n'),
+    },
+    whatnow: {
+      title: 'what now · band photo',
+      caption: 'seattle bedroom music project',
+      image: '/img/whatnow.jpeg',
+      alt: 'what now band photo',
+    },
+  };
+
+  let topZ = 20;
+  let bootTimers = [];
+  let bootFinishCleanup = null;
+  let windowsMap = {};
+  let activeMobileId = 'about';
+  let applyAccentFn = () => {};
+
+  function isMobile() {
+    return window.innerWidth <= MOBILE_BP;
+  }
+
+  function getDefaultLayout() {
+    const vw = window.innerWidth;
+    const vh = window.innerHeight - 38;
+    const leftOffset = 114;
+    const rightMargin = 20;
+    const availW = Math.max(vw - leftOffset - rightMargin, 320);
+
+    const aboutW = Math.min(460, Math.floor(availW * 0.44));
+    const termW = Math.min(620, Math.max(availW - aboutW - 24, 340));
+
+    return {
+      about: { x: leftOffset, y: 26, w: aboutW, h: Math.min(282, vh - 90), open: true },
+      terminal: {
+        x: Math.min(leftOffset + aboutW + 22, Math.max(vw - termW - 18, leftOffset)),
+        y: 64,
+        w: termW,
+        h: Math.min(440, vh - 120),
+        open: true,
+      },
+      experience: { x: Math.min(180, Math.max(vw - 620, 114)), y: 54, w: Math.min(600, availW), h: Math.min(470, vh - 90), open: false },
+      projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 66, w: Math.min(660, availW), h: Math.min(480, vh - 90), open: false },
+      homelab: { x: Math.min(220, Math.max(vw - 580, 114)), y: 88, w: Math.min(560, availW), h: Math.min(410, vh - 110), open: false },
+      contact: { x: Math.min(260, Math.max(vw - 420, 114)), y: 112, w: Math.min(400, availW), h: Math.min(320, vh - 140), open: false },
+    };
+  }
+
+  function applyWindowBounds(win, cfg) {
+    win.style.left = `${Math.max(8, cfg.x)}px`;
+    win.style.top = `${Math.max(8, cfg.y)}px`;
+    win.style.width = `${cfg.w}px`;
+    win.style.height = `${cfg.h}px`;
+  }
+
+  function syncTaskbar() {
+    const tabsHost = document.getElementById('taskbar-tabs');
+    if (tabsHost) {
+      tabsHost.innerHTML = '';
+      for (const [id, win] of Object.entries(windowsMap)) {
+        if (win.classList.contains('is-closed')) continue;
+        const btn = document.createElement('button');
+        btn.type = 'button';
+        btn.className = 'tb-tab';
+        if (win.classList.contains('is-focused')) btn.classList.add('is-active');
+        if (win.classList.contains('is-minimized')) btn.classList.add('is-minimized');
+        btn.textContent = id;
+        btn.addEventListener('click', () => {
+          window.retroAudio?.click();
+          if (win.classList.contains('is-minimized')) {
+            openWindow(id);
+          } else if (win.classList.contains('is-focused')) {
+            minimizeWindow(id);
+          } else {
+            focusWindow(id);
+          }
+        });
+        tabsHost.appendChild(btn);
+      }
+    }
+
+    const mobileTabs = document.querySelectorAll('.mobile-tab');
+    for (const tab of mobileTabs) {
+      tab.classList.toggle('is-active', tab.dataset.mobileWin === activeMobileId);
+    }
+  }
+
+  function focusWindow(id) {
+    const target = windowsMap[id];
+    if (!target) return;
+    topZ += 1;
+    target.style.zIndex = String(topZ);
+
+    for (const [winId, win] of Object.entries(windowsMap)) {
+      win.classList.toggle('is-focused', winId === id);
+      win.classList.toggle('is-mobile-active', winId === id);
+    }
+    activeMobileId = id;
+    syncTaskbar();
+
+    if (id === 'terminal') {
+      const input = document.getElementById('term-input');
+      if (input && !document.body.classList.contains('mode-plain')) {
+        input.focus({ preventScroll: true });
+      }
+    }
+  }
+
+  function openWindow(id) {
+    const target = windowsMap[id];
+    if (!target) return false;
+    target.classList.remove('is-closed', 'is-minimized');
+    focusWindow(id);
+    return true;
+  }
+
+  function minimizeWindow(id) {
+    const target = windowsMap[id];
+    if (!target) return;
+    target.classList.add('is-minimized');
+    target.classList.remove('is-focused');
+    syncTaskbar();
+  }
+
+  function closeWindow(id) {
+    const target = windowsMap[id];
+    if (!target) return;
+    target.classList.add('is-closed');
+    target.classList.remove('is-focused', 'is-minimized');
+    syncTaskbar();
+  }
+
+  function resetDesktop() {
+    const layout = getDefaultLayout();
+    for (const [id, win] of Object.entries(windowsMap)) {
+      const cfg = layout[id];
+      if (!cfg) continue;
+      applyWindowBounds(win, cfg);
+      if (cfg.open) {
+        win.classList.remove('is-closed', 'is-minimized');
+      } else {
+        win.classList.add('is-closed');
+        win.classList.remove('is-minimized', 'is-focused');
+      }
+    }
+    focusWindow(isMobile() ? 'about' : 'terminal');
+  }
+
+  function makeDraggable(win) {
+    const bar = win.querySelector('.win-titlebar');
+    if (!bar) return;
+
+    let dragging = false;
+    let startX = 0;
+    let startY = 0;
+    let origX = 0;
+    let origY = 0;
+
+    bar.addEventListener('pointerdown', (event) => {
+      if (isMobile() || event.target.closest('.win-btn')) return;
+      dragging = true;
+      startX = event.clientX;
+      startY = event.clientY;
+      origX = win.offsetLeft;
+      origY = win.offsetTop;
+      focusWindow(win.dataset.window);
+      bar.setPointerCapture(event.pointerId);
+    });
+
+    bar.addEventListener('pointermove', (event) => {
+      if (!dragging) return;
+      const maxX = Math.max(8, window.innerWidth - win.offsetWidth - 8);
+      const maxY = Math.max(8, window.innerHeight - 38 - 36);
+      const nextX = Math.min(Math.max(8, origX + (event.clientX - startX)), maxX);
+      const nextY = Math.min(Math.max(8, origY + (event.clientY - startY)), maxY);
+      win.style.left = `${nextX}px`;
+      win.style.top = `${nextY}px`;
+    });
+
+    const endDrag = () => {
+      dragging = false;
+    };
+    bar.addEventListener('pointerup', endDrag);
+    bar.addEventListener('pointercancel', endDrag);
+  }
+
+  function setMode(mode) {
+    const next = mode === 'plain' ? 'plain' : 'os';
+    document.body.classList.toggle('mode-plain', next === 'plain');
+    document.body.classList.toggle('mode-os', next === 'os');
+    try {
+      localStorage.setItem(MODE_KEY, next);
+    } catch (_) {}
+
+    const plainBtn = document.getElementById('plain-toggle');
+    if (plainBtn) {
+      plainBtn.setAttribute('aria-pressed', next === 'plain' ? 'true' : 'false');
+    }
+    if (next === 'os') {
+      syncTaskbar();
+      window.dispatchEvent(new Event('resize'));
+    }
+  }
+
+  function toggleMode() {
+    setMode(document.body.classList.contains('mode-plain') ? 'os' : 'plain');
+  }
+
+  function runBoot(force = false) {
+    const overlay = document.getElementById('boot-overlay');
+    const post = document.getElementById('boot-post');
+    const log = document.getElementById('boot-log');
+    const stageEl = document.getElementById('boot-stage');
+    const fillEl = document.getElementById('boot-progress-fill');
+    const pctEl = document.getElementById('boot-progress-pct');
+    if (!overlay || !log || !post) return;
+
+    const alreadyBooted = !force && (() => {
+      try { return sessionStorage.getItem(BOOT_KEY) === '1'; } catch (_) { return false; }
+    })();
+
+    if (prefersReducedMotion || alreadyBooted || document.body.classList.contains('mode-plain')) {
+      overlay.classList.add('is-hidden');
+      return;
+    }
+
+    // Clear any prior boot run
+    for (const id of bootTimers) {
+      clearInterval(id);
+      clearTimeout(id);
+    }
+    bootTimers = [];
+    if (bootFinishCleanup) {
+      bootFinishCleanup();
+      bootFinishCleanup = null;
+    }
+
+    log.innerHTML = '';
+    post.innerHTML = '';
+    if (fillEl) fillEl.style.width = '0%';
+    if (pctEl) pctEl.textContent = '0%';
+    if (stageEl) stageEl.textContent = 'POST 1/2';
+    overlay.classList.remove('is-hidden', 'is-fading');
+
+    let finished = false;
+    const setProgress = (pct) => {
+      const clamped = Math.min(100, Math.max(0, Math.round(pct)));
+      if (fillEl) fillEl.style.width = `${clamped}%`;
+      if (pctEl) pctEl.textContent = `${clamped}%`;
+    };
+
+    const finish = (immediate = false) => {
+      if (finished) return;
+      finished = true;
+      for (const id of bootTimers) {
+        clearInterval(id);
+        clearTimeout(id);
+      }
+      bootTimers = [];
+      try { sessionStorage.setItem(BOOT_KEY, '1'); } catch (_) {}
+      if (bootFinishCleanup) {
+        bootFinishCleanup();
+        bootFinishCleanup = null;
+      }
+
+      if (immediate) {
+        overlay.classList.add('is-hidden');
+        overlay.classList.remove('is-fading');
+      } else {
+        setProgress(100);
+        overlay.classList.add('is-fading');
+        bootTimers.push(setTimeout(() => {
+          overlay.classList.add('is-hidden');
+          overlay.classList.remove('is-fading');
+        }, 230));
+      }
+    };
+
+    const skipHandler = () => finish(true);
+    // Wait briefly so the Enter keypress that launched `reboot` cannot immediately skip boot
+    const attachTimer = setTimeout(() => {
+      if (finished) return;
+      overlay.addEventListener('click', skipHandler);
+      document.addEventListener('keydown', skipHandler);
+    }, 120);
+    bootTimers.push(attachTimer);
+    bootFinishCleanup = () => {
+      overlay.removeEventListener('click', skipHandler);
+      document.removeEventListener('keydown', skipHandler);
+    };
+
+    // Phase 1: BIOS POST memory counter + hardware checks (~0.85s)
+    const memTarget = 16384;
+    let mem = 0;
+    const memLine = document.createElement('div');
+    const cpuLine = document.createElement('div');
+    const busLine = document.createElement('div');
+    const dspLine = document.createElement('div');
+    memLine.innerHTML = 'MEM: <span class="boot-post-val">0M</span>';
+    cpuLine.innerHTML = 'CPU: <span class="boot-post-val">x86_64 OK</span>';
+    busLine.innerHTML = 'IO : <span class="boot-post-val">CHECKING</span>';
+    dspLine.innerHTML = 'CRT: <span class="boot-post-val">60HZ SYNC</span>';
+    post.append(memLine, cpuLine, busLine, dspLine);
+
+    const memVal = memLine.querySelector('.boot-post-val');
+    const busVal = busLine.querySelector('.boot-post-val');
+
+    const memTimer = setInterval(() => {
+      mem = Math.min(memTarget, mem + 2048);
+      if (memVal) memVal.textContent = `${mem}M ${mem >= memTarget ? 'OK' : ''}`.trim();
+      setProgress((mem / memTarget) * 24);
+      if (mem >= memTarget) {
+        clearInterval(memTimer);
+        if (busVal) busVal.textContent = 'READY';
+        if (stageEl) stageEl.textContent = 'INIT 2/2';
+        startInitLines();
+      }
+    }, 95);
+    bootTimers.push(memTimer);
+
+    // Phase 2: Staggered OS init stream (~2.1s)
+    function startInitLines() {
+      let index = 0;
+      const pushLine = () => {
+        if (index >= BOOT_LINES.length) {
+          bootTimers.push(setTimeout(() => finish(false), 380));
+          return;
+        }
+        const line = BOOT_LINES[index++];
+        const li = document.createElement('li');
+        const tagSpan = document.createElement('span');
+        tagSpan.className = 'boot-ok';
+        tagSpan.textContent = `${line.tag} `;
+        li.appendChild(tagSpan);
+        li.appendChild(document.createTextNode(line.text));
+        log.appendChild(li);
+        setProgress(24 + (index / BOOT_LINES.length) * 76);
+        const delay = index === BOOT_LINES.length ? 220 : 190 + (index % 3) * 45;
+        bootTimers.push(setTimeout(pushLine, delay));
+      };
+      pushLine();
+    }
+  }
+
+  function updateClock() {
+    const clockEl = document.getElementById('tb-clock');
+    if (!clockEl) return;
+    const now = new Date();
+    const text = new Intl.DateTimeFormat('en-US', {
+      timeZone: 'America/Los_Angeles',
+      hour: '2-digit',
+      minute: '2-digit',
+      second: '2-digit',
+      hour12: false,
+    }).format(now);
+    clockEl.textContent = `${text} PT`;
+  }
+
+  function initExperienceTabs() {
+    const container = document.getElementById('os-exp-container');
+    if (!container) return;
+    const tabs = Array.from(container.querySelectorAll('.exp-tab'));
+    const panels = Array.from(container.querySelectorAll('.exp-panel'));
+
+    function selectTab(tab, shouldFocus = false) {
+      const targetId = tab.dataset.target;
+      container.style.setProperty('--job-accent', tab.dataset.accent || '#e06c6c');
+      for (const t of tabs) {
+        const active = t === tab;
+        t.classList.toggle('active', active);
+        t.setAttribute('aria-selected', active ? 'true' : 'false');
+        t.setAttribute('tabindex', active ? '0' : '-1');
+      }
+      for (const p of panels) {
+        p.hidden = p.id !== targetId;
+      }
+      if (shouldFocus) tab.focus();
+    }
+
+    container.addEventListener('click', (event) => {
+      const tab = event.target.closest('.exp-tab');
+      if (tab) {
+        window.retroAudio?.click();
+        selectTab(tab);
+      }
+    });
+
+    container.addEventListener('keydown', (event) => {
+      const idx = tabs.indexOf(document.activeElement);
+      if (idx === -1) return;
+      let next = idx;
+      if (event.key === 'ArrowRight' || event.key === 'ArrowDown') next = (idx + 1) % tabs.length;
+      else if (event.key === 'ArrowLeft' || event.key === 'ArrowUp') next = (idx - 1 + tabs.length) % tabs.length;
+      else return;
+      event.preventDefault();
+      selectTab(tabs[next], true);
+    });
+  }
+
+  function initProjectPreviews() {
+    const items = Array.from(document.querySelectorAll('.proj-item[data-preview]'));
+    const slot = document.getElementById('proj-preview-slot');
+    if (!items.length || !slot) return;
+
+    function showPreview(key, activeItem) {
+      const data = PREVIEWS[key];
+      if (!data) return;
+      for (const item of items) {
+        item.classList.toggle('is-selected', item === activeItem);
+      }
+
+      slot.innerHTML = '';
+      const bar = document.createElement('div');
+      bar.className = 'proj-preview-bar';
+      bar.textContent = data.title;
+      slot.appendChild(bar);
+
+      if (data.image) {
+        const img = document.createElement('img');
+        img.src = data.image;
+        img.alt = data.alt || data.title;
+        img.className = 'proj-preview-art';
+        slot.appendChild(img);
+      } else if (data.ascii) {
+        const pre = document.createElement('pre');
+        pre.className = 'proj-preview-ascii';
+        pre.textContent = data.ascii;
+        slot.appendChild(pre);
+      }
+
+      const cap = document.createElement('p');
+      cap.style.margin = '0';
+      cap.textContent = data.caption;
+      slot.appendChild(cap);
+    }
+
+    for (const item of items) {
+      item.addEventListener('mouseenter', () => showPreview(item.dataset.preview, item));
+      item.addEventListener('focus', () => showPreview(item.dataset.preview, item));
+      item.addEventListener('click', () => {
+        showPreview(item.dataset.preview, item);
+        const url = item.dataset.url;
+        if (url) window.open(url, '_blank', 'noopener,noreferrer');
+      });
+    }
+
+    showPreview(items[0].dataset.preview, items[0]);
+  }
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const windows = Array.from(document.querySelectorAll('.os-window[data-window]'));
+    for (const win of windows) {
+      windowsMap[win.dataset.window] = win;
+      win.addEventListener('pointerdown', () => focusWindow(win.dataset.window));
+      makeDraggable(win);
+
+      const minBtn = win.querySelector('.win-btn-min');
+      const closeBtn = win.querySelector('.win-btn-close');
+      if (minBtn) {
+        minBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          window.retroAudio?.click();
+          minimizeWindow(win.dataset.window);
+        });
+      }
+      if (closeBtn) {
+        closeBtn.addEventListener('click', (event) => {
+          event.stopPropagation();
+          window.retroAudio?.click();
+          closeWindow(win.dataset.window);
+        });
+      }
+    }
+
+    // Desktop icons and quick window triggers
+    document.addEventListener('click', (event) => {
+      const trigger = event.target.closest('[data-open-win]');
+      if (!trigger) return;
+      window.retroAudio?.click();
+      openWindow(trigger.dataset.openWin);
+    });
+
+    // Mobile tab switcher
+    for (const tab of document.querySelectorAll('.mobile-tab')) {
+      tab.addEventListener('click', () => {
+        window.retroAudio?.click();
+        openWindow(tab.dataset.mobileWin);
+      });
+    }
+
+    const brandBtn = document.getElementById('tb-brand-reset');
+    if (brandBtn) {
+      brandBtn.addEventListener('click', () => {
+        window.retroAudio?.confirm();
+        resetDesktop();
+      });
+    }
+
+    const plainBtn = document.getElementById('plain-toggle');
+    if (plainBtn) {
+      plainBtn.addEventListener('click', () => {
+        window.retroAudio?.click();
+        toggleMode();
+      });
+    }
+
+    const accentBtn = document.getElementById('accent-toggle');
+    const accentMenu = document.getElementById('accent-menu');
+    const accentOpts = accentMenu ? Array.from(accentMenu.querySelectorAll('[data-set-accent]')) : [];
+
+    function applyAccent(name, firePulse = true) {
+      const next = ACCENTS.includes(name) ? name : 'red';
+      if (next === 'red') {
+        document.documentElement.removeAttribute('data-accent');
+      } else {
+        document.documentElement.dataset.accent = next;
+      }
+      if (accentBtn) accentBtn.textContent = `accent: ${next}`;
+      for (const opt of accentOpts) {
+        const active = opt.dataset.setAccent === next;
+        opt.classList.toggle('is-selected', active);
+        opt.setAttribute('aria-checked', active ? 'true' : 'false');
+      }
+      try { localStorage.setItem(ACCENT_KEY, next); } catch (_) {}
+      window.meshBg?.refreshColor?.();
+      if (firePulse) window.meshBg?.pulse(undefined, undefined, 0.7);
+    }
+
+    function positionAccentMenu() {
+      if (!accentBtn || !accentMenu) return;
+      const rect = accentBtn.getBoundingClientRect();
+      const rightOffset = Math.max(8, window.innerWidth - rect.right);
+      accentMenu.style.right = `${rightOffset}px`;
+    }
+
+    function setAccentMenuOpen(open) {
+      if (!accentBtn || !accentMenu) return;
+      if (open) positionAccentMenu();
+      accentMenu.hidden = !open;
+      accentBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
+    }
+
+    applyAccentFn = applyAccent;
+    let savedAccent = 'red';
+    try {
+      const val = localStorage.getItem(ACCENT_KEY);
+      if (ACCENTS.includes(val)) savedAccent = val;
+    } catch (_) {}
+    applyAccent(savedAccent, false);
+
+    if (accentBtn && accentMenu) {
+      accentBtn.addEventListener('click', (event) => {
+        event.stopPropagation();
+        window.retroAudio?.click();
+        setAccentMenuOpen(accentMenu.hidden);
+      });
+
+      accentMenu.addEventListener('click', (event) => {
+        const opt = event.target.closest('[data-set-accent]');
+        if (!opt) return;
+        window.retroAudio?.confirm();
+        applyAccent(opt.dataset.setAccent, true);
+        setAccentMenuOpen(false);
+      });
+
+      document.addEventListener('click', (event) => {
+        if (!accentMenu.hidden && !accentMenu.contains(event.target) && event.target !== accentBtn) {
+          setAccentMenuOpen(false);
+        }
+      });
+
+      document.addEventListener('keydown', (event) => {
+        if (event.key === 'Escape' && !accentMenu.hidden) {
+          setAccentMenuOpen(false);
+          accentBtn.focus();
+        }
+      });
+
+      window.addEventListener('resize', () => {
+        if (!accentMenu.hidden) positionAccentMenu();
+      });
+    }
+
+    const backToOsBtn = document.getElementById('back-to-os');
+    if (backToOsBtn) {
+      backToOsBtn.addEventListener('click', () => setMode('os'));
+    }
+
+    const pingBtn = document.getElementById('homelab-ping-btn');
+    if (pingBtn) {
+      pingBtn.addEventListener('click', () => {
+        window.retroAudio?.confirm();
+        window.meshBg?.pulse(undefined, undefined, 1.25);
+        const out = document.getElementById('homelab-ping-out');
+        if (out) {
+          const rtt = (1.4 + Math.random() * 2.8).toFixed(1);
+          out.textContent = `ping pi-hub (100.x.x.1): pong in ${rtt} ms`;
+        }
+      });
+    }
+
+    const copyEmailBtn = document.getElementById('copy-email-btn');
+    if (copyEmailBtn) {
+      copyEmailBtn.addEventListener('click', () => {
+        navigator.clipboard?.writeText('rayhan.irfan@gmail.com').then(() => {
+          window.retroAudio?.confirm();
+          copyEmailBtn.textContent = 'copied';
+          setTimeout(() => { copyEmailBtn.textContent = 'copy email'; }, 1400);
+        }).catch(() => {
+          copyEmailBtn.textContent = 'rayhan.irfan@gmail.com';
+        });
+      });
+    }
+
+    // Restore persisted view mode before boot check
+    let savedMode = 'os';
+    try {
+      const val = localStorage.getItem(MODE_KEY);
+      if (val === 'plain' || val === 'os') savedMode = val;
+    } catch (_) {}
+
+    resetDesktop();
+    setMode(savedMode);
+    initExperienceTabs();
+    initProjectPreviews();
+    updateClock();
+    setInterval(updateClock, 1000);
+    runBoot(false);
+  });
+
+  window.rayhanOS = {
+    openWindow,
+    closeWindow,
+    minimizeWindow,
+    focusWindow,
+    resetDesktop,
+    setMode,
+    toggleMode,
+    setAccent: (name) => applyAccentFn(name, true),
+    getOpenCount: () => Object.values(windowsMap).filter((w) => !w.classList.contains('is-closed')).length,
+    getWindowCount: () => Object.keys(windowsMap).length,
+    reboot: () => {
+      setMode('os');
+      runBoot(true);
+    },
+  };
+})();
