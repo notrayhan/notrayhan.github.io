@@ -1,5 +1,15 @@
 [
   {
+    "id": "disk-audit",
+    "title": "disk-audit",
+    "date": "dec 2026",
+    "link": "https://github.com/notrayhan/disk-audit",
+    "linkLabel": "github",
+    "description": "built a read-only rust cli that scans drives across windows, linux, and macos, checks live os state, and outputs json findings with risk labels (safe, check_first, keep) so cleanup decisions never rely on guessing.",
+    "tags": ["rust", "cli", "json", "cross-platform"],
+    "visual": "disk-audit"
+  },
+  {
     "id": "reverie",
     "title": "reverie",
     "date": "sept 2026",

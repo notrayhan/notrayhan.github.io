@@ -4,7 +4,7 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
-    <meta name="theme-color" content="#0b0406">
+    <meta name="theme-color" content="#111010">
     <link rel="stylesheet" href="/style.css">
     <title>{{ title }}</title>
 </head>
@@ -142,7 +142,7 @@
                                                 <circle cx="164" cy="95" r="40" class="vinyl-groove"/>
                                                 <circle cx="164" cy="95" r="30" class="vinyl-groove"/>
                                                 <circle cx="164" cy="95" r="18" class="vinyl-label"/>
-                                                <path d="M164 77 A18 18 0 0 1 182 95" fill="none" stroke="#f5ecee" stroke-width="2" opacity="0.55"/>
+                                                <path d="M164 77 A18 18 0 0 1 182 95" fill="none" stroke="#efecec" stroke-width="2" opacity="0.55"/>
                                                 <circle cx="164" cy="95" r="4.5" class="vinyl-spindle"/>
                                             </g>
                                             <g class="tonearm">
@@ -151,6 +151,26 @@
                                                 <circle cx="256" cy="144" r="5" class="tonearm-led"/>
                                             </g>
                                         </g>
+                                    </svg>
+                                {% elif project.visual == 'disk-audit' %}
+                                    <svg class="project-svg" viewBox="0 0 360 190" aria-hidden="true">
+                                        <rect x="44" y="34" width="272" height="122" rx="14" class="disk-frame"/>
+                                        <rect x="64" y="58" width="232" height="18" rx="6" class="disk-track"/>
+                                        <rect x="64" y="58" width="84" height="18" rx="6" class="disk-seg-keep"/>
+                                        <rect x="152" y="58" width="76" height="18" rx="6" class="disk-seg-check"/>
+                                        <rect x="232" y="58" width="44" height="18" rx="6" class="disk-seg-safe"/>
+
+                                        <circle cx="71" cy="99" r="4" class="disk-dot-keep"/>
+                                        <rect x="82" y="95" width="76" height="8" rx="4" class="disk-bar"/>
+                                        <rect x="252" y="95" width="44" height="8" rx="4" class="disk-bar-dim"/>
+
+                                        <circle cx="71" cy="119" r="4" class="disk-dot-check"/>
+                                        <rect x="82" y="115" width="102" height="8" rx="4" class="disk-bar"/>
+                                        <rect x="238" y="115" width="58" height="8" rx="4" class="disk-bar-dim"/>
+
+                                        <circle cx="71" cy="139" r="4" class="disk-dot-safe"/>
+                                        <rect x="82" y="135" width="60" height="8" rx="4" class="disk-bar"/>
+                                        <rect x="262" y="135" width="34" height="8" rx="4" class="disk-bar-dim"/>
                                     </svg>
                                 {% endif %}
                             </div>

@@ -314,7 +314,7 @@ document.addEventListener('DOMContentLoaded', () => {
           minWidth: 900,
           stars: [
             { id: 'vega', ra: 18.6156, dec: 38.7836, mag: 0.03, color: '#cfe0ff' },
-            { id: 'zeta', ra: 18.7462, dec: 37.6050, mag: 4.37, color: '#f5ecee' },
+            { id: 'zeta', ra: 18.7462, dec: 37.6050, mag: 4.37, color: '#efecec' },
             { id: 'delta2', ra: 18.9084, dec: 36.8986, mag: 4.22, color: '#ffd0b3' },
             { id: 'sulafat', ra: 18.9824, dec: 32.6894, mag: 3.25, color: '#dceaff' },
             { id: 'sheliak', ra: 18.8347, dec: 33.3628, mag: 3.52, color: '#e6eeff' },
@@ -433,14 +433,14 @@ document.addEventListener('DOMContentLoaded', () => {
             ctx.beginPath();
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(143, 22, 50, ${(life * 0.52).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(153, 53, 53, ${(life * 0.5).toFixed(3)})`;
             ctx.lineWidth = life * 6.5;
             ctx.stroke();
 
             ctx.beginPath();
             ctx.moveTo(p0.x, p0.y);
             ctx.lineTo(p1.x, p1.y);
-            ctx.strokeStyle = `rgba(244, 218, 224, ${(life * 0.68).toFixed(3)})`;
+            ctx.strokeStyle = `rgba(242, 232, 232, ${(life * 0.68).toFixed(3)})`;
             ctx.lineWidth = life * 2.1;
             ctx.stroke();
           }
@@ -450,7 +450,7 @@ document.addEventListener('DOMContentLoaded', () => {
           if (headLife > 0.12) {
             ctx.beginPath();
             ctx.arc(head.x, head.y, 2.2 * headLife, 0, Math.PI * 2);
-            ctx.fillStyle = `rgba(255, 246, 248, ${(headLife * 0.92).toFixed(3)})`;
+            ctx.fillStyle = `rgba(255, 248, 248, ${(headLife * 0.92).toFixed(3)})`;
             ctx.fill();
           }
         }
@@ -466,7 +466,7 @@ document.addEventListener('DOMContentLoaded', () => {
           }
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.size * s.life, 0, Math.PI * 2);
-          ctx.fillStyle = `rgba(182, 48, 76, ${(s.life * 0.7).toFixed(3)})`;
+          ctx.fillStyle = `rgba(201, 107, 107, ${(s.life * 0.65).toFixed(3)})`;
           ctx.fill();
         }
       }
@@ -499,9 +499,9 @@ document.addEventListener('DOMContentLoaded', () => {
         const tailX = m.x - m.vx * 14;
         const tailY = m.y - m.vy * 14;
         const grad = ctx.createLinearGradient(m.x, m.y, tailX, tailY);
-        grad.addColorStop(0, `rgba(255, 244, 247, ${(m.life * 0.85).toFixed(3)})`);
-        grad.addColorStop(0.35, `rgba(168, 30, 62, ${(m.life * 0.52).toFixed(3)})`);
-        grad.addColorStop(1, 'rgba(56, 7, 19, 0)');
+        grad.addColorStop(0, `rgba(255, 248, 248, ${(m.life * 0.85).toFixed(3)})`);
+        grad.addColorStop(0.35, `rgba(153, 53, 53, ${(m.life * 0.52).toFixed(3)})`);
+        grad.addColorStop(1, 'rgba(71, 25, 25, 0)');
 
         ctx.strokeStyle = grad;
         ctx.lineWidth = 1.6;
@@ -513,7 +513,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         ctx.beginPath();
         ctx.arc(m.x, m.y, 1.8, 0, Math.PI * 2);
-        ctx.fillStyle = `rgba(255, 248, 250, ${(m.life * 0.9).toFixed(3)})`;
+        ctx.fillStyle = `rgba(255, 250, 250, ${(m.life * 0.9).toFixed(3)})`;
         ctx.fill();
       }
 
@@ -524,7 +524,7 @@ document.addEventListener('DOMContentLoaded', () => {
         // Background field stars
         for (const s of fieldStars) {
           const twinkle = 0.78 + Math.sin(t * s.speed + s.phase) * 0.22;
-          ctx.fillStyle = `rgba(245, 232, 236, ${(s.base * twinkle).toFixed(3)})`;
+          ctx.fillStyle = `rgba(239, 236, 236, ${(s.base * twinkle).toFixed(3)})`;
           ctx.beginPath();
           ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
           ctx.fill();
@@ -532,7 +532,7 @@ document.addEventListener('DOMContentLoaded', () => {
 
         // Accurate constellation linework, stars, and labels
         for (const c of projected) {
-          ctx.strokeStyle = 'rgba(196, 69, 93, 0.22)';
+          ctx.strokeStyle = 'rgba(214, 195, 195, 0.2)';
           ctx.lineWidth = 0.9;
           ctx.beginPath();
           for (const [a, b] of c.edges) {
