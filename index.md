@@ -33,9 +33,4 @@ layout: base.njk
       </svg>
     </a>
   </div>
-
-  <div class="hero-actions">
-    <a href="#page-2" class="btn-primary">see experience</a>
-    <a href="#page-3" class="btn-ghost">browse projects</a>
-  </div>
 </div>

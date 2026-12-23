@@ -1,6 +1,7 @@
 document.addEventListener('DOMContentLoaded', () => {
   const prefersReducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
   const header = document.getElementById('main-header');
+  const scrollCue = document.querySelector('.scroll-cue');
   const navLinks = Array.from(document.querySelectorAll('.nav-link'));
   const sections = Array.from(document.querySelectorAll('.full-page'));
 
@@ -13,6 +14,9 @@ document.addEventListener('DOMContentLoaded', () => {
     document.documentElement.style.setProperty('--scroll-progress', progress.toFixed(4));
     if (header) {
       header.classList.toggle('scrolled', scrollTop > 24);
+    }
+    if (scrollCue) {
+      scrollCue.classList.toggle('is-hidden', scrollTop > 40);
     }
 
     const probeY = scrollTop + window.innerHeight * 0.36;
