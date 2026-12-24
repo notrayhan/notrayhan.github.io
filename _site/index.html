@@ -218,15 +218,15 @@
                             </p>
                             <ul class="exp-bullets">
                                 
-                                    <li>found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)</li>
+                                    <li>remediated 46+ security vulnerabilities (cves) upstream across 18 merged pull requests in major open-source infrastructure</li>
                                 
-                                    <li>checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases</li>
+                                    <li>backported targeted security fixes to older active releases of rabbitmq and spring framework by reproducing and verifying vulnerability blast radius</li>
                                 
-                                    <li>built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort</li>
+                                    <li>built repo-auditor (python) to scan 150+ open-source repositories and score which ones are active and open to external contributions</li>
                                 
-                                    <li>moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start</li>
+                                    <li>modernized legacy test pipelines to github actions with docker layer caching, cutting cold-start runtimes by over 60%</li>
                                 
-                                    <li>reviewed teammates&#39; security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
+                                    <li>reviewed peer security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
                                 
                             </ul>
                         </article>
@@ -256,11 +256,11 @@
                             </p>
                             <ul class="exp-bullets">
                                 
-                                    <li>tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)</li>
+                                    <li>tutor 30+ students weekly across coursework, focusing on structured problem-solving, debugging habits, and building adaptability when getting stuck</li>
                                 
-                                    <li>lead pair-programming discussions in classes of up to 30 students alongside professors</li>
+                                    <li>lead pair-programming sessions in classes up to 30 students alongside faculty, creating an environment where students learn through trial and error</li>
                                 
-                                    <li>mentor new peer tutors on teaching habits and structured debugging</li>
+                                    <li>mentor new peer tutors on pedagogy and teaching students how to think rather than just handing them answers</li>
                                 
                             </ul>
                         </article>
@@ -320,7 +320,7 @@
                                     <span class="proj-date">dec 2026</span>
                                 </div>
                                 <p class="proj-desc">minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.</p>
-                                <p class="proj-human">built this to stretch out my free google ai pro student trial by handing small tasks off to local models. my gpu isn&#39;t strong enough to host anything heavy yet, so it&#39;s mostly a stepping stone toward running my own models and ssh&#39;ing in whenever i need them.</p>
+                                <p class="proj-human">built to stretch my student ai credits by offloading grunt work to local models—a stepping stone to running my own self-hosted models before opencode made it native.</p>
                                 <p class="proj-stack">python · mcp · ollama · uv · <a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -329,8 +329,8 @@
                                     <h3 class="proj-name">disk-audit</h3>
                                     <span class="proj-date">dec 2026</span>
                                 </div>
-                                <p class="proj-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
-                                <p class="proj-human">needed to clean a drive and was too lazy to sift through windirstat googling what was safe to delete, so i hooked it up as a skill for agent cli&#39;s. long term i want it to sort through and reorganize a whole workspace on its own.</p>
+                                <p class="proj-desc">read-only rust cli that scans drives across platforms, checks live os state, and classifies files as safe, check_first, or keep.</p>
+                                <p class="proj-human">built because sorting drives in windirstat and researching if folders are safe to delete sucks—made a cli skill to automate triage with plans to auto-reorganize workspaces.</p>
                                 <p class="proj-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -339,8 +339,8 @@
                                     <h3 class="proj-name">reverie</h3>
                                     <span class="proj-date">sept 2026</span>
                                 </div>
-                                <p class="proj-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
-                                <p class="proj-human">wanted this to be like internetbedroom, just actually useful enough to bring people back. spotify&#39;s oauth kind of ruins that, and i don&#39;t really want to pay for hosting anyway.</p>
+                                <p class="proj-desc">full-stack spotify player in an interactive room interface with playback controls, search, and a sqlite tracker that logs real listening time.</p>
+                                <p class="proj-human">wanted an internetbedroom-style space people actually use daily, though spotify oauth friction and hosting costs kept it a personal experiment.</p>
                                 <p class="proj-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -369,8 +369,8 @@
                 </div>
             </div>
             <div class="win-body">
-                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.</p>
-                <p class="homelab-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready, then went down a rabbit hole. i only have my pc and pi for now, but linking windows, linux, macos, and ios with open-source tools gives me that connected apple ecosystem feel without being locked into it.</p>
+                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">self-hosted ai agent server &amp; 4-node tailscale mesh linking windows, mac, linux, and ios into an open personal ecosystem with zero open ports.</p>
+                <p class="homelab-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me that seamless apple-style connected feel without being trapped in their walled garden.</p>
                 <table class="mesh-table">
                     <thead>
                         <tr>
@@ -387,23 +387,23 @@
                                 <td>pi-hub</td>
                                 <td>100.x.x.1</td>
                                 <td>raspberry pi 3</td>
-                                <td>wol jump host + pi-hole v6 dnssec</td>
+                                <td>wol trigger + pi-hole v6 dnssec</td>
                                 <td class="status-up">active</td>
                             </tr>
                         
                             <tr>
                                 <td>win-pc</td>
                                 <td>100.x.x.2</td>
-                                <td>windows 11</td>
-                                <td>rx 9060 xt (16 gb) · ollama + sunshine</td>
+                                <td>win 11 / wsl2 ubuntu</td>
+                                <td>rx 9060 xt (16 gb) · opencode v2 + ollama + sunshine</td>
                                 <td class="status-idle">idle</td>
                             </tr>
                         
                             <tr>
                                 <td>macbook</td>
                                 <td>100.x.x.3</td>
-                                <td>macbook air</td>
-                                <td>mobile dev machine</td>
+                                <td>macbook air (m1)</td>
+                                <td>remote opencode + dev client</td>
                                 <td class="status-up">active</td>
                             </tr>
                         
@@ -411,7 +411,7 @@
                                 <td>iphone</td>
                                 <td>100.x.x.4</td>
                                 <td>iphone</td>
-                                <td>remote ssh + dns client</td>
+                                <td>remote opencode web + dns client</td>
                                 <td class="status-up">active</td>
                             </tr>
                         
@@ -419,15 +419,15 @@
                 </table>
                 <ul class="exp-bullets">
                     
-                        <li>custom shell helpers for wake-on-lan, health checks, and sunshine game streaming</li>
+                        <li>workstation (ryzen 7 3800x, 32 gb ram, rx 9060 xt) migrated to nvme for snappy headless wsl2, with wake-on-lan and sunshine game streaming</li>
                     
-                        <li>pi runs pi-hole v6 with cloudflare dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with no data loss</li>
+                        <li>pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss</li>
                     
-                        <li>windows ollama serves qwen3.5:9b and gemma4:12b, starts pre-login, frees vram after 2 minutes idle, and restricts access to tailscale</li>
+                        <li>centralized opencode v2 on headless wsl2 so desktop, web, and phone share one session store, per-repo agents.md, and real logged-in browser automation via opencode browse</li>
                     
-                        <li>built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally</li>
+                        <li>swaps between local models (qwen/gemma via ollama) and cloud apis (deepseek, gemini) on the fly to dodge single-provider lock-in and quota walls</li>
                     
-                        <li>registered across agy and grok with one shared routing rule</li>
+                        <li>retired my custom ollama-mcp bridge once opencode added native ollama discovery and routing</li>
                     
                 </ul>
                 <div class="os-actions">
@@ -597,15 +597,15 @@
                             </p>
                             <ul class="plain-job-bullets">
                                 
-                                    <li>found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)</li>
+                                    <li>remediated 46+ security vulnerabilities (cves) upstream across 18 merged pull requests in major open-source infrastructure</li>
                                 
-                                    <li>checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases</li>
+                                    <li>backported targeted security fixes to older active releases of rabbitmq and spring framework by reproducing and verifying vulnerability blast radius</li>
                                 
-                                    <li>built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort</li>
+                                    <li>built repo-auditor (python) to scan 150+ open-source repositories and score which ones are active and open to external contributions</li>
                                 
-                                    <li>moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start</li>
+                                    <li>modernized legacy test pipelines to github actions with docker layer caching, cutting cold-start runtimes by over 60%</li>
                                 
-                                    <li>reviewed teammates&#39; security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
+                                    <li>reviewed peer security fixes and mentored high school interns through ericsson&#39;s infuse program</li>
                                 
                             </ul>
                         </article>
@@ -629,11 +629,11 @@
                             </p>
                             <ul class="plain-job-bullets">
                                 
-                                    <li>tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)</li>
+                                    <li>tutor 30+ students weekly across coursework, focusing on structured problem-solving, debugging habits, and building adaptability when getting stuck</li>
                                 
-                                    <li>lead pair-programming discussions in classes of up to 30 students alongside professors</li>
+                                    <li>lead pair-programming sessions in classes up to 30 students alongside faculty, creating an environment where students learn through trial and error</li>
                                 
-                                    <li>mentor new peer tutors on teaching habits and structured debugging</li>
+                                    <li>mentor new peer tutors on pedagogy and teaching students how to think rather than just handing them answers</li>
                                 
                             </ul>
                         </article>
@@ -676,7 +676,7 @@
                                     <span class="plain-entry-date">dec 2026</span>
                                 </div>
                                 <p class="plain-entry-desc">minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.</p>
-                                <p class="plain-entry-human">built this to stretch out my free google ai pro student trial by handing small tasks off to local models. my gpu isn&#39;t strong enough to host anything heavy yet, so it&#39;s mostly a stepping stone toward running my own models and ssh&#39;ing in whenever i need them.</p>
+                                <p class="plain-entry-human">built to stretch my student ai credits by offloading grunt work to local models—a stepping stone to running my own self-hosted models before opencode made it native.</p>
                                 <p class="plain-entry-stack">python · mcp · ollama · uv · <a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -685,8 +685,8 @@
                                     <h3 class="plain-entry-title"><a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">disk-audit</a></h3>
                                     <span class="plain-entry-date">dec 2026</span>
                                 </div>
-                                <p class="plain-entry-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
-                                <p class="plain-entry-human">needed to clean a drive and was too lazy to sift through windirstat googling what was safe to delete, so i hooked it up as a skill for agent cli&#39;s. long term i want it to sort through and reorganize a whole workspace on its own.</p>
+                                <p class="plain-entry-desc">read-only rust cli that scans drives across platforms, checks live os state, and classifies files as safe, check_first, or keep.</p>
+                                <p class="plain-entry-human">built because sorting drives in windirstat and researching if folders are safe to delete sucks—made a cli skill to automate triage with plans to auto-reorganize workspaces.</p>
                                 <p class="plain-entry-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -695,8 +695,8 @@
                                     <h3 class="plain-entry-title"><a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">reverie</a></h3>
                                     <span class="plain-entry-date">sept 2026</span>
                                 </div>
-                                <p class="plain-entry-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
-                                <p class="plain-entry-human">wanted this to be like internetbedroom, just actually useful enough to bring people back. spotify&#39;s oauth kind of ruins that, and i don&#39;t really want to pay for hosting anyway.</p>
+                                <p class="plain-entry-desc">full-stack spotify player in an interactive room interface with playback controls, search, and a sqlite tracker that logs real listening time.</p>
+                                <p class="plain-entry-human">wanted an internetbedroom-style space people actually use daily, though spotify oauth friction and hosting costs kept it a personal experiment.</p>
                                 <p class="plain-entry-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -718,8 +718,8 @@
 
                 <section id="plain-homelab" class="plain-section">
                     <h2 class="plain-title">homelab</h2>
-                    <p class="plain-entry-desc" style="margin-top: 0;">4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.</p>
-                    <p class="plain-entry-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready, then went down a rabbit hole. i only have my pc and pi for now, but linking windows, linux, macos, and ios with open-source tools gives me that connected apple ecosystem feel without being locked into it.</p>
+                    <p class="plain-entry-desc" style="margin-top: 0;">self-hosted ai agent server &amp; 4-node tailscale mesh linking windows, mac, linux, and ios into an open personal ecosystem with zero open ports.</p>
+                    <p class="plain-entry-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me that seamless apple-style connected feel without being trapped in their walled garden.</p>
                     <div class="plain-table-wrap">
                         <table class="plain-mesh-table">
                             <thead>
@@ -736,28 +736,28 @@
                                         <td>pi-hub</td>
                                         <td>100.x.x.1</td>
                                         <td>raspberry pi 3</td>
-                                        <td>wol jump host + pi-hole v6 dnssec</td>
+                                        <td>wol trigger + pi-hole v6 dnssec</td>
                                     </tr>
                                 
                                     <tr>
                                         <td>win-pc</td>
                                         <td>100.x.x.2</td>
-                                        <td>windows 11</td>
-                                        <td>rx 9060 xt (16 gb) · ollama + sunshine</td>
+                                        <td>win 11 / wsl2 ubuntu</td>
+                                        <td>rx 9060 xt (16 gb) · opencode v2 + ollama + sunshine</td>
                                     </tr>
                                 
                                     <tr>
                                         <td>macbook</td>
                                         <td>100.x.x.3</td>
-                                        <td>macbook air</td>
-                                        <td>mobile dev machine</td>
+                                        <td>macbook air (m1)</td>
+                                        <td>remote opencode + dev client</td>
                                     </tr>
                                 
                                     <tr>
                                         <td>iphone</td>
                                         <td>100.x.x.4</td>
                                         <td>iphone</td>
-                                        <td>remote ssh + dns client</td>
+                                        <td>remote opencode web + dns client</td>
                                     </tr>
                                 
                             </tbody>
@@ -765,15 +765,15 @@
                     </div>
                     <ul class="plain-job-bullets">
                         
-                            <li>custom shell helpers for wake-on-lan, health checks, and sunshine game streaming</li>
+                            <li>workstation (ryzen 7 3800x, 32 gb ram, rx 9060 xt) migrated to nvme for snappy headless wsl2, with wake-on-lan and sunshine game streaming</li>
                         
-                            <li>pi runs pi-hole v6 with cloudflare dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with no data loss</li>
+                            <li>pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss</li>
                         
-                            <li>windows ollama serves qwen3.5:9b and gemma4:12b, starts pre-login, frees vram after 2 minutes idle, and restricts access to tailscale</li>
+                            <li>centralized opencode v2 on headless wsl2 so desktop, web, and phone share one session store, per-repo agents.md, and real logged-in browser automation via opencode browse</li>
                         
-                            <li>built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally</li>
+                            <li>swaps between local models (qwen/gemma via ollama) and cloud apis (deepseek, gemini) on the fly to dodge single-provider lock-in and quota walls</li>
                         
-                            <li>registered across agy and grok with one shared routing rule</li>
+                            <li>retired my custom ollama-mcp bridge once opencode added native ollama discovery and routing</li>
                         
                     </ul>
                 </section>
@@ -794,7 +794,7 @@
 
     <script src="/assets/js/audio.js?v=9"></script>
     <script src="/assets/js/mesh-bg.js?v=21"></script>
-    <script src="/assets/js/desktop.js?v=12"></script>
-    <script src="/assets/js/terminal.js?v=9"></script>
+    <script src="/assets/js/desktop.js?v=13"></script>
+    <script src="/assets/js/terminal.js?v=11"></script>
 </body>
 </html>

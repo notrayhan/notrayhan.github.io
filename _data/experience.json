@@ -18,11 +18,11 @@
       "url": "https://github.com/rayhanest"
     },
     "description": [
-      "found and fixed known security vulnerabilities (cves) in open-source software, getting 18 pull requests merged upstream (46+ cves resolved)",
-      "checked older versions of rabbitmq and spring framework to see which bugs actually affected them, then backported fixes to those releases",
-      "built a python tool (repo-auditor) that scans 150+ open-source repos to triage which ones are most likely to accept outside help and where to focus effort",
-      "moved old automated test pipelines to github actions and added docker layer caching, cutting run times by over 60% after cold start",
-      "reviewed teammates' security fixes and mentored high school interns through ericsson's infuse program"
+      "remediated 46+ security vulnerabilities (cves) upstream across 18 merged pull requests in major open-source infrastructure",
+      "backported targeted security fixes to older active releases of rabbitmq and spring framework by reproducing and verifying vulnerability blast radius",
+      "built repo-auditor (python) to scan 150+ open-source repositories and score which ones are active and open to external contributions",
+      "modernized legacy test pipelines to github actions with docker layer caching, cutting cold-start runtimes by over 60%",
+      "reviewed peer security fixes and mentored high school interns through ericsson's infuse program"
     ]
   },
   {
@@ -40,9 +40,9 @@
     "accentGlow": "rgba(128, 92, 230, 0.24)",
     "accentBorder": "rgba(179, 148, 255, 0.36)",
     "description": [
-      "tutor 30+ students each week in data structures, algorithms, and object-oriented programming (java and c++)",
-      "lead pair-programming discussions in classes of up to 30 students alongside professors",
-      "mentor new peer tutors on teaching habits and structured debugging"
+      "tutor 30+ students weekly across coursework, focusing on structured problem-solving, debugging habits, and building adaptability when getting stuck",
+      "lead pair-programming sessions in classes up to 30 students alongside faculty, creating an environment where students learn through trial and error",
+      "mentor new peer tutors on pedagogy and teaching students how to think rather than just handing them answers"
     ]
   },
   {

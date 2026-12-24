@@ -20,7 +20,7 @@
   const PREVIEWS = {
     'ollama-mcp': {
       title: 'ollama-mcp · preview',
-      caption: 'lets cli coding agents offload tasks to local ollama over stdio mcp',
+      caption: 'stdio mcp bridge for local ollama (retired after moving to opencode v2)',
       ascii: [
         'agy / grok',
         '  --(stdio mcp)--> server.py',

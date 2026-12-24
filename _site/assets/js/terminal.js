@@ -22,12 +22,12 @@
       '- reverie (sept 2026): full-stack spotify room player -> https://github.com/notrayhan/reverie',
     ].join('\n'),
     'homelab.conf': [
-      '# sanitized mesh config (no real ips, macs, or credentials)',
-      'pi-hub    100.x.x.1  pi 3         wol jump host + pi-hole v6 dnssec',
-      'win-pc    100.x.x.2  windows 11   rx 9060 xt · ollama + sunshine',
-      'macbook   100.x.x.3  macbook air  mobile dev machine',
-      'iphone    100.x.x.4  iphone       remote ssh + dns client',
-      '# local ai: ollama (qwen3.5:9b, gemma4:12b) + ollama-mcp (agy, grok)',
+      '# sanitized mesh config (tailscale serve https, zero open router ports)',
+      'pi-hub    100.x.x.1  pi 3          wol trigger + pi-hole v6 dnssec',
+      'win-pc    100.x.x.2  win11 / wsl2  r7 3800x · rx 9060 xt · opencode v2 + ollama + sunshine',
+      'macbook   100.x.x.3  macbook m1    remote opencode + dev client',
+      'iphone    100.x.x.4  iphone        remote opencode web + dns client',
+      '# ai: opencode v2 (sqlite, agents.md, browse) -> local ollama (gemma4:12b, qwen3.5:9b) + byok (deepseek, gemini)',
     ].join('\n'),
     'contact.txt': [
       'email:     rayhan.irfan@gmail.com',

@@ -3,8 +3,8 @@
     "id": "homelab",
     "title": "tailscale mesh & linux homelab",
     "date": "dec 2026",
-    "description": "4-node tailscale mesh linking windows 11 (rx 9060 xt), raspberry pi 3 (pi-hole v6 + cloudflare dnssec), macbook air, and iphone with shell helpers for wake-on-lan and sunshine streaming. also self-hosts ollama (qwen3.5:9b, gemma4:12b) locked to tailscale with a custom python mcp server so cloud agents offload logs, diffs, regex, and boilerplate locally.",
-    "stack": "tailscale · pi-hole v6 · ollama · python mcp · sunshine"
+    "description": "4-node tailscale mesh linking windows 11 / wsl2 ubuntu (ryzen 7 3800x, rx 9060 xt 16 gb, 32 gb ram), raspberry pi 3 (pi-hole v6 + cloudflare dnssec), macbook air (m1), and iphone over tailscale serve https with zero open router ports. runs a headless opencode v2 background service with shared sqlite sessions, opencode browse for logged-in browser tasks, local ollama (gemma4:12b, qwen3.5:9b), and byok cloud routing (deepseek, gemini).",
+    "stack": "tailscale serve · wsl2 · opencode v2 · pi-hole v6 · ollama · sunshine"
   },
   {
     "id": "whatnow",
