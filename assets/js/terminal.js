@@ -121,7 +121,7 @@
           '  whoami            short intro',
           '  open <window>     open: ' + WINDOWS.join(', '),
           '  tailscale status  show sanitized ascii mesh map',
-          '  tailscale ping    pulse the mesh canvas + measure simulated rtt',
+          '  tailscale ping    simulate a loose ping to a mesh node',
           '  accent <name>     switch palette: ' + ACCENTS.join(', '),
           '  plain             switch to static plain mode',
           '  neofetch          live browser + session info',
@@ -185,7 +185,6 @@
           ].join('\n'), 'is-ok');
         } else if (sub === 'ping') {
           const target = parts[2] || 'pi-hub';
-          window.meshBg?.pingNode?.(target, 1.35);
           const r1 = (1.3 + Math.random() * 1.4).toFixed(1);
           const r2 = (1.1 + Math.random() * 1.5).toFixed(1);
           appendLine(output, [
@@ -313,7 +312,6 @@
     if (badgeHost) badgeHost.textContent = HOST_NAME;
 
     appendLine(output, 'welcome to rayhanOS. type "help" or click icons on the left.', 'is-ok');
-    appendLine(output, 'tip: click anywhere on the background to pulse the mesh.', 'term-line');
 
     input.addEventListener('keydown', (event) => {
       if (event.key === 'Enter') {

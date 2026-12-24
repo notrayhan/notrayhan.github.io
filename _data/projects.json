@@ -5,6 +5,7 @@
     "date": "dec 2026",
     "link": "https://github.com/notrayhan/ollama-mcp",
     "description": "minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.",
+    "human": "built this to stretch out my free google ai pro student trial by handing small tasks off to local models. my gpu isn't strong enough to host anything heavy yet, so it's mostly a stepping stone toward running my own models and ssh'ing in whenever i need them.",
     "stack": "python · mcp · ollama · uv"
   },
   {
@@ -13,6 +14,7 @@
     "date": "dec 2026",
     "link": "https://github.com/notrayhan/disk-audit",
     "description": "read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.",
+    "human": "needed to clean a drive and was too lazy to sift through windirstat googling what was safe to delete, so i hooked it up as a skill for agent cli's. long term i want it to sort through and reorganize a whole workspace on its own.",
     "stack": "rust · cli · json · cross-platform"
   },
   {
@@ -21,6 +23,7 @@
     "date": "sept 2026",
     "link": "https://github.com/notrayhan/reverie",
     "description": "full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.",
+    "human": "wanted this to be like internetbedroom, just actually useful enough to bring people back. spotify's oauth kind of ruins that, and i don't really want to pay for hosting anyway.",
     "stack": "next.js · typescript · sqlite · spotify sdk"
   }
 ]

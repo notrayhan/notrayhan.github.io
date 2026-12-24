@@ -70,6 +70,15 @@ body.mode-plain ::selection {
   color: #efecec;
 }
 
+.plain-nav a.plain-resume-link {
+  color: #c96b6b;
+  font-weight: 700;
+}
+
+.plain-nav a.plain-resume-link:hover {
+  color: #efecec;
+}
+
 .plain-mode-switch {
   border: 1px solid rgba(239, 236, 236, 0.24);
   background: #1a1818;
@@ -324,6 +333,15 @@ body.mode-plain ::selection {
   font-size: 0.95rem;
   color: #cfcbcb;
   max-width: 62ch;
+}
+
+.plain-entry-human {
+  margin: 8px 0 0;
+  padding-left: 10px;
+  border-left: 2px solid rgba(201, 107, 107, 0.45);
+  font-size: 0.9rem;
+  color: #b8b2b2;
+  max-width: 60ch;
 }
 
 .plain-entry-stack {

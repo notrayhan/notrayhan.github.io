@@ -161,8 +161,7 @@ body.mode-plain #mesh-canvas,
 body.mode-plain #desktop,
 body.mode-plain #tape-deck,
 body.mode-plain #taskbar,
-body.mode-plain #accent-menu,
-body.mode-plain #space-planets {
+body.mode-plain #accent-menu {
   display: none !important;
 }
 
@@ -179,7 +178,7 @@ body.mode-plain #space-planets {
   padding: 24px;
   cursor: pointer;
   opacity: 1;
-  transition: opacity 0.22s ease;
+  transition: opacity 0.12s ease;
 }
 
 #boot-overlay.is-fading {
@@ -283,7 +282,7 @@ body.mode-plain #space-planets {
   height: 100%;
   width: 0%;
   background: var(--green);
-  transition: width 0.16s linear;
+  transition: width 0.08s linear;
 }
 
 .boot-progress-pct {
@@ -331,173 +330,38 @@ body.mode-plain #space-planets {
   opacity: 0.5;
 }
 
-/* Fullscreen Interactive Mesh Canvas */
+/* Static Quiet Background: Dot-Matrix Grid + Fine Film Grain */
+body.mode-os::before,
+body.mode-os::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 0;
+}
+
+body.mode-os::before {
+  background-image: radial-gradient(circle, rgba(var(--mesh-bright-rgb), 0.055) 1px, transparent 1.35px);
+  background-size: 22px 22px;
+  background-position: 0 0;
+}
+
+body.mode-os::after {
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160' viewBox='0 0 160 160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix type='saturate' values='0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23n)'/%3E%3C/svg%3E");
+  background-size: 160px 160px;
+  opacity: 0.035;
+}
+
+/* Fullscreen Black-Hole Audio Visualizer Canvas */
 #mesh-canvas {
   position: fixed;
   inset: 0;
   width: 100%;
   height: calc(100vh - var(--taskbar-h));
   height: calc(100dvh - var(--taskbar-h));
-  z-index: 0;
-  display: block;
-}
-
-/* Minimal SVG Planets in Outer Starfield */
-.space-planets {
-  position: fixed;
-  inset: 0 0 var(--taskbar-h) 0;
-  pointer-events: none;
   z-index: 1;
-  overflow: hidden;
-  --star-glow: 0;
-  --planet-lit: 0.34;
-}
-
-.space-planet {
-  position: absolute;
-  color: var(--green);
-  opacity: var(--planet-lit);
-  transform: scale(calc(1 + var(--star-glow) * 0.14));
-  filter: drop-shadow(0 0 calc(var(--star-glow) * 20px) rgba(var(--mesh-bright-rgb), min(0.32, calc(var(--star-glow) * 0.65))));
-  transition: color 0.25s ease;
-  will-change: transform, opacity;
-}
-
-.planet-ringed {
-  width: 96px;
-  right: 12%;
-  bottom: 24%;
-  animation: planetDriftRinged 14s ease-in-out infinite alternate;
-}
-
-.planet-ring-spin {
-  animation: ringDashCrawl 8s linear infinite;
-}
-
-.planet-moon {
-  animation: moonOrbitRinged 14s linear infinite;
-}
-
-.planet-banded {
-  width: 66px;
-  right: 18%;
-  top: 14%;
-  animation: planetDriftBanded 18s ease-in-out infinite alternate;
-}
-
-.planet-orbit-spin {
-  transform-origin: 32px 32px;
-  animation: slowSpin 26s linear infinite;
-}
-
-.planet-bands {
-  animation: bandSway 9s ease-in-out infinite alternate;
-}
-
-.planet-crescent {
-  width: 56px;
-  left: 11%;
-  top: 50%;
-  animation: planetDriftCrescent 16s ease-in-out infinite alternate;
-}
-
-.planet-meridian-spin {
-  animation: meridianDashCrawl 10s linear infinite;
-}
-
-.planet-rocky {
-  width: 46px;
-  left: 16%;
-  bottom: 18%;
-  animation: planetDriftRocky 11s ease-in-out infinite alternate;
-}
-
-.planet-rocky-spin {
-  transform-origin: 24px 24px;
-  animation: slowSpin 38s linear infinite reverse;
-}
-
-@keyframes planetDriftRinged {
-  0%   { translate: 0 0; rotate: -2deg; }
-  50%  { translate: -6px -10px; rotate: 2deg; }
-  100% { translate: 4px -4px; rotate: -1deg; }
-}
-
-@keyframes planetDriftBanded {
-  0%   { translate: 0 0; rotate: 0deg; }
-  50%  { translate: 8px 9px; rotate: 4deg; }
-  100% { translate: -5px 12px; rotate: -3deg; }
-}
-
-@keyframes planetDriftCrescent {
-  0%   { translate: 0 0; rotate: -2deg; }
-  50%  { translate: 5px -8px; rotate: 3deg; }
-  100% { translate: -3px 6px; rotate: -1deg; }
-}
-
-@keyframes meridianDashCrawl {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -36; }
-}
-
-@keyframes planetDriftRocky {
-  0%   { translate: 0 0; rotate: 0deg; }
-  50%  { translate: 7px -9px; rotate: 3deg; }
-  100% { translate: -4px -5px; rotate: -2deg; }
-}
-
-@keyframes ringDashCrawl {
-  from { stroke-dashoffset: 0; }
-  to   { stroke-dashoffset: -28; }
-}
-
-@keyframes slowSpin {
-  from { transform: rotate(0deg); }
-  to   { transform: rotate(360deg); }
-}
-
-@keyframes bandSway {
-  from { translate: -1px 0; }
-  to   { translate: 1px 0; }
-}
-
-@keyframes moonOrbitRinged {
-  0%     { transform: translate(38.8px, -9.7px); opacity: 0.9; }
-  12.5%  { transform: translate(29.1px, 0px); opacity: 0.95; }
-  25%    { transform: translate(2.4px, 9.7px); opacity: 1; }
-  37.5%  { transform: translate(-25.7px, 13.7px); opacity: 0.95; }
-  50%    { transform: translate(-38.8px, 9.7px); opacity: 0.85; }
-  62.5%  { transform: translate(-29.1px, 0px); opacity: 0.55; }
-  70.5%  { transform: translate(-12.4px, -6.9px); opacity: 0; }
-  80.5%  { transform: translate(11px, -12.4px); opacity: 0; }
-  87.5%  { transform: translate(25.7px, -13.7px); opacity: 0.6; }
-  100%   { transform: translate(38.8px, -9.7px); opacity: 0.9; }
-}
-
-@media (max-width: 820px) {
-  .planet-ringed {
-    width: 72px;
-    right: 6%;
-    bottom: 22%;
-  }
-
-  .planet-banded {
-    width: 48px;
-    right: 8%;
-    top: 10%;
-  }
-
-  .planet-crescent {
-    width: 44px;
-    left: 9%;
-    top: 14%;
-  }
-
-  .planet-rocky {
-    width: 34px;
-    left: 6%;
-    bottom: 24%;
-  }
+  display: block;
+  pointer-events: none;
 }
 
 /* Desktop Workspace */
@@ -574,6 +438,18 @@ body.mode-plain #space-planets {
 
 .desktop-icon:hover svg {
   color: #f7e0e0;
+}
+
+body.mode-os a.desktop-icon {
+  color: var(--text);
+  text-decoration: none;
+}
+
+body.mode-os a.desktop-icon:hover {
+  background: var(--purple-tint);
+  border-color: var(--purple-border);
+  color: #fff;
+  text-decoration: none;
 }
 
 /* Mobile Quick Window Switcher */
@@ -762,6 +638,20 @@ body.mode-plain #space-planets {
   color: #fff;
 }
 
+body.mode-os a.os-cmd-btn {
+  display: inline-flex;
+  align-items: center;
+  text-decoration: none;
+  color: var(--green-bright);
+}
+
+body.mode-os a.os-cmd-btn:hover {
+  background: var(--purple);
+  border-color: var(--purple-border);
+  color: #fff;
+  text-decoration: none;
+}
+
 /* Experience Tabs inside CRT Window */
 .exp-tabs {
   display: flex;
@@ -917,6 +807,15 @@ body.mode-os .exp-company a:hover {
   color: var(--text-soft);
 }
 
+.proj-human,
+.homelab-human {
+  margin: 6px 0 8px;
+  padding-left: 8px;
+  border-left: 2px solid var(--green-dim);
+  font-size: 11.5px;
+  color: var(--text);
+}
+
 .proj-stack {
   margin: 0;
   font-size: 11px;
@@ -924,6 +823,7 @@ body.mode-os .exp-company a:hover {
 }
 
 .proj-preview {
+  min-width: 0;
   border: 1px solid var(--border);
   background: #0d0d0d;
   padding: 10px;
@@ -958,7 +858,9 @@ body.mode-os .exp-company a:hover {
   color: var(--green);
   font-size: 10px;
   line-height: 1.35;
-  overflow-x: auto;
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+  overflow-x: hidden;
 }
 
 /* Homelab Window */

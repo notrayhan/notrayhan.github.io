@@ -6,8 +6,8 @@
     <meta name="description" content="rayhan irfan - computer science and software engineering student at university of washington, bothell.">
     <meta name="theme-color" content="#111111">
     <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' fill='%23111111'/%3E%3Cpath d='M7 10l6 6-6 6M15 22h10' stroke='%23e06c6c' stroke-width='2.5' fill='none' stroke-linecap='square'/%3E%3C/svg%3E">
-    <link rel="stylesheet" href="/assets/css/theme.css?v=14">
-    <link rel="stylesheet" href="/assets/css/plain.css?v=10">
+    <link rel="stylesheet" href="/assets/css/theme.css?v=17">
+    <link rel="stylesheet" href="/assets/css/plain.css?v=12">
     <title>rayhan irfan</title>
 </head>
 <body class="mode-os">
@@ -41,43 +41,9 @@
         </div>
     </div>
 
-    <!-- Subtle CRT Scanlines + Interactive Node Mesh + SVG Planets -->
+    <!-- Subtle CRT Scanlines + Static Dot-Matrix/Film-Grain Background + Black Hole Visualizer Canvas -->
     <div id="scanlines" aria-hidden="true"></div>
     <canvas id="mesh-canvas" aria-hidden="true"></canvas>
-    <div id="space-planets" class="space-planets" aria-hidden="true">
-        <!-- win-pc: ringed powerhouse world (lower right) -->
-        <svg class="space-planet planet-ringed" data-node="win-pc" viewBox="0 0 96 64" fill="none">
-            <ellipse class="planet-ring-spin" cx="48" cy="34" rx="40" ry="10" transform="rotate(-14 48 34)" stroke="currentColor" stroke-width="1" stroke-dasharray="3 4" opacity="0.55"/>
-            <circle cx="48" cy="32" r="15" fill="#121212" stroke="currentColor" stroke-width="1.2"/>
-            <path d="M35 28h26M34 36h28" stroke="currentColor" stroke-width="0.9" opacity="0.35"/>
-            <path d="M10 43.5a40 10 -14 0 0 76 -19" stroke="currentColor" stroke-width="1.3" opacity="0.9"/>
-            <circle class="planet-moon" cx="48" cy="34" r="2.2" fill="currentColor" opacity="0.9"/>
-        </svg>
-        <!-- pi-hub: banded always-on hub (upper right) -->
-        <svg class="space-planet planet-banded" data-node="pi-hub" viewBox="0 0 64 64" fill="none">
-            <g class="planet-orbit-spin">
-                <circle cx="32" cy="32" r="25" stroke="currentColor" stroke-width="0.7" stroke-dasharray="2 6" opacity="0.35"/>
-                <circle cx="32" cy="7" r="1.6" fill="currentColor" opacity="0.8"/>
-            </g>
-            <circle cx="32" cy="32" r="18" fill="#121212" stroke="currentColor" stroke-width="1.2"/>
-            <path class="planet-bands" d="M16 24h32M14 31h36M16 39h32M21 45h22" stroke="currentColor" stroke-width="1.1" opacity="0.4"/>
-        </svg>
-        <!-- macbook: sleek crescent orb (mid left) -->
-        <svg class="space-planet planet-crescent" data-node="macbook" viewBox="0 0 56 56" fill="none">
-            <circle cx="28" cy="28" r="14" fill="#121212" stroke="currentColor" stroke-width="1.1"/>
-            <path d="M28 14a14 14 0 0 1 0 28a8 14 0 0 1 0-28Z" fill="currentColor" opacity="0.18"/>
-            <ellipse class="planet-meridian-spin" cx="28" cy="28" rx="22" ry="7" transform="rotate(32 28 28)" stroke="currentColor" stroke-width="0.9" stroke-dasharray="4 5" opacity="0.45"/>
-        </svg>
-        <!-- iphone: compact rocky moon (lower left) -->
-        <svg class="space-planet planet-rocky" data-node="iphone" viewBox="0 0 48 48" fill="none">
-            <g class="planet-rocky-spin">
-                <circle cx="24" cy="24" r="11" fill="#121212" stroke="currentColor" stroke-width="1.1"/>
-                <circle cx="20" cy="20" r="2.2" stroke="currentColor" stroke-width="0.9" opacity="0.55"/>
-                <circle cx="28" cy="27" r="1.7" stroke="currentColor" stroke-width="0.9" opacity="0.5"/>
-                <circle cx="25" cy="18" r="1.1" fill="currentColor" opacity="0.45"/>
-            </g>
-        </svg>
-    </div>
 
     <!-- Desktop OS Workspace -->
     <div id="desktop">
@@ -119,6 +85,10 @@
                 <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><rect x="3" y="5" width="18" height="14"/><path d="m3 6 9 7 9-7"/></svg>
                 <span>contact</span>
             </button>
+            <a class="desktop-icon" href="/resume.pdf" target="_blank" rel="noopener noreferrer">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.6" aria-hidden="true"><path d="M6 3h8l4 4v14H6z"/><path d="M14 3v4h4M9 12h6M9 16h6"/></svg>
+                <span>resume</span>
+            </a>
         </div>
 
         <!-- Window: About -->
@@ -143,6 +113,9 @@
                     <span class="os-v">swe intern @ <a href="https://www.est.tech/" target="_blank" rel="noopener noreferrer">ericsson software technology</a></span>
                     <span class="os-k">current</span>
                     <span class="os-v">lead peer tutor @ <a href="https://www.uwb.edu/learning-commons/" target="_blank" rel="noopener noreferrer">uw bothell</a></span>
+                </div>
+                <div class="os-actions">
+                    <a class="os-cmd-btn os-resume-link" href="/resume.pdf" target="_blank" rel="noopener noreferrer">resume.pdf ↗</a>
                 </div>
             </div>
         </section>
@@ -347,6 +320,7 @@
                                     <span class="proj-date">dec 2026</span>
                                 </div>
                                 <p class="proj-desc">minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.</p>
+                                <p class="proj-human">built this to stretch out my free google ai pro student trial by handing small tasks off to local models. my gpu isn&#39;t strong enough to host anything heavy yet, so it&#39;s mostly a stepping stone toward running my own models and ssh&#39;ing in whenever i need them.</p>
                                 <p class="proj-stack">python · mcp · ollama · uv · <a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -356,6 +330,7 @@
                                     <span class="proj-date">dec 2026</span>
                                 </div>
                                 <p class="proj-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
+                                <p class="proj-human">needed to clean a drive and was too lazy to sift through windirstat googling what was safe to delete, so i hooked it up as a skill for agent cli&#39;s. long term i want it to sort through and reorganize a whole workspace on its own.</p>
                                 <p class="proj-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -365,6 +340,7 @@
                                     <span class="proj-date">sept 2026</span>
                                 </div>
                                 <p class="proj-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
+                                <p class="proj-human">wanted this to be like internetbedroom, just actually useful enough to bring people back. spotify&#39;s oauth kind of ruins that, and i don&#39;t really want to pay for hosting anyway.</p>
                                 <p class="proj-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -394,6 +370,7 @@
             </div>
             <div class="win-body">
                 <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.</p>
+                <p class="homelab-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready, then went down a rabbit hole. i only have my pc and pi for now, but linking windows, linux, macos, and ios with open-source tools gives me that connected apple ecosystem feel without being locked into it.</p>
                 <table class="mesh-table">
                     <thead>
                         <tr>
@@ -450,7 +427,7 @@
                     
                         <li>built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally</li>
                     
-                        <li>registered across agy and grok with one shared routing rule (public view uses sanitized hostnames and masked addresses only)</li>
+                        <li>registered across agy and grok with one shared routing rule</li>
                     
                 </ul>
                 <div class="os-actions">
@@ -568,6 +545,7 @@
                     <a href="#plain-projects">projects</a>
                     <a href="#plain-homelab">homelab</a>
                     <a href="#plain-contact">contact</a>
+                    <a href="/resume.pdf" target="_blank" rel="noopener noreferrer" class="plain-resume-link">resume</a>
                 </nav>
                 <button type="button" id="back-to-os" class="plain-mode-switch">Terminal Mode</button>
             </header>
@@ -698,6 +676,7 @@
                                     <span class="plain-entry-date">dec 2026</span>
                                 </div>
                                 <p class="plain-entry-desc">minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.</p>
+                                <p class="plain-entry-human">built this to stretch out my free google ai pro student trial by handing small tasks off to local models. my gpu isn&#39;t strong enough to host anything heavy yet, so it&#39;s mostly a stepping stone toward running my own models and ssh&#39;ing in whenever i need them.</p>
                                 <p class="plain-entry-stack">python · mcp · ollama · uv · <a href="https://github.com/notrayhan/ollama-mcp" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -707,6 +686,7 @@
                                     <span class="plain-entry-date">dec 2026</span>
                                 </div>
                                 <p class="plain-entry-desc">read-only rust cli that scans drives across windows, linux, and macos, reads live os state, and outputs json findings labeled safe, check_first, or keep.</p>
+                                <p class="plain-entry-human">needed to clean a drive and was too lazy to sift through windirstat googling what was safe to delete, so i hooked it up as a skill for agent cli&#39;s. long term i want it to sort through and reorganize a whole workspace on its own.</p>
                                 <p class="plain-entry-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -716,6 +696,7 @@
                                     <span class="plain-entry-date">sept 2026</span>
                                 </div>
                                 <p class="plain-entry-desc">full-stack spotify web player inside an explorable room interface with playback controls, search, and a sqlite tracker that logs listening time every second while ignoring seeks.</p>
+                                <p class="plain-entry-human">wanted this to be like internetbedroom, just actually useful enough to bring people back. spotify&#39;s oauth kind of ruins that, and i don&#39;t really want to pay for hosting anyway.</p>
                                 <p class="plain-entry-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -738,6 +719,7 @@
                 <section id="plain-homelab" class="plain-section">
                     <h2 class="plain-title">homelab</h2>
                     <p class="plain-entry-desc" style="margin-top: 0;">4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.</p>
+                    <p class="plain-entry-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready, then went down a rabbit hole. i only have my pc and pi for now, but linking windows, linux, macos, and ios with open-source tools gives me that connected apple ecosystem feel without being locked into it.</p>
                     <div class="plain-table-wrap">
                         <table class="plain-mesh-table">
                             <thead>
@@ -791,7 +773,7 @@
                         
                             <li>built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally</li>
                         
-                            <li>registered across agy and grok with one shared routing rule (public view uses sanitized hostnames and masked addresses only)</li>
+                            <li>registered across agy and grok with one shared routing rule</li>
                         
                     </ul>
                 </section>
@@ -810,9 +792,9 @@
         </div>
     </div>
 
-    <script src="/assets/js/audio.js?v=8"></script>
-    <script src="/assets/js/mesh-bg.js?v=20"></script>
-    <script src="/assets/js/desktop.js?v=10"></script>
-    <script src="/assets/js/terminal.js?v=8"></script>
+    <script src="/assets/js/audio.js?v=9"></script>
+    <script src="/assets/js/mesh-bg.js?v=21"></script>
+    <script src="/assets/js/desktop.js?v=12"></script>
+    <script src="/assets/js/terminal.js?v=9"></script>
 </body>
 </html>

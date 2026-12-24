@@ -1,11 +1,12 @@
 {
   "summary": "4-node tailscale mesh and self-hosted local ai setup linking windows 11, raspberry pi 3, macbook air, and iphone with no router port forwarding.",
+  "human": "started out wanting a dev workspace i can reach from anywhere with all my agents and context ready, then went down a rabbit hole. i only have my pc and pi for now, but linking windows, linux, macos, and ios with open-source tools gives me that connected apple ecosystem feel without being locked into it.",
   "notes": [
     "custom shell helpers for wake-on-lan, health checks, and sunshine game streaming",
     "pi runs pi-hole v6 with cloudflare dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with no data loss",
     "windows ollama serves qwen3.5:9b and gemma4:12b, starts pre-login, frees vram after 2 minutes idle, and restricts access to tailscale",
     "built ollama-mcp (python) so cloud agents can read local files directly and offload logs, diffs, regex, and boilerplate locally",
-    "registered across agy and grok with one shared routing rule (public view uses sanitized hostnames and masked addresses only)"
+    "registered across agy and grok with one shared routing rule"
   ],
   "nodes": [
     {

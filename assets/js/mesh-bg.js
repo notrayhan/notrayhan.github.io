@@ -4,10 +4,8 @@
   let ctx = null;
   let width = 0;
   let height = 0;
-  let nodes = [];
   let warpStars = [];
   let diskParticles = [];
-  let ripples = [];
   let vizFade = 0;
   let smoothBass = 0;
   let smoothMid = 0;
@@ -16,7 +14,6 @@
   const ringDraw = new Float32Array(RING_PTS);
   const ptsX = new Float32Array(RING_PTS);
   const ptsY = new Float32Array(RING_PTS);
-  let planetItems = [];
   let rafId = 0;
   let meshRgb = '224, 108, 108';
   let meshBrightRgb = '240, 144, 144';
@@ -36,16 +33,6 @@
     canvas.width = Math.floor(width * dpr);
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
-
-    const targetCount = Math.min(Math.max(Math.floor((width * height) / 26000), 18), 44);
-    nodes = Array.from({ length: targetCount }, (_, i) => ({
-      x: Math.random() * width,
-      y: Math.random() * height,
-      vx: (Math.random() - 0.5) * 0.34,
-      vy: (Math.random() - 0.5) * 0.34,
-      r: i % 7 === 0 ? 3 : 2,
-      energy: 0,
-    }));
 
     warpStars = Array.from({ length: 14 }, () => ({
       angle: Math.random() * Math.PI * 2,
@@ -68,80 +55,9 @@
     }
   }
 
-  function pulse(x, y, strength = 1) {
-    if (!canvas) return;
-    const px = typeof x === 'number' ? x : width * (0.28 + Math.random() * 0.44);
-    const py = typeof y === 'number' ? y : height * (0.24 + Math.random() * 0.48);
-
-    ripples.push({
-      x: px,
-      y: py,
-      radius: 8,
-      maxRadius: Math.min(Math.max(width, height) * 0.32, 340) * Math.max(0.7, strength),
-      life: 1,
-    });
-
-    if (prefersReducedMotion) {
-      draw(0, true);
-    }
-  }
-
   function draw(now, staticPass = false) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
-
-    if (!staticPass) {
-      for (const n of nodes) {
-        n.x += n.vx;
-        n.y += n.vy;
-        if (n.x < 10 || n.x > width - 10) n.vx *= -1;
-        if (n.y < 10 || n.y > height - 10) n.vy *= -1;
-        n.energy = Math.max(0, n.energy - 0.018);
-      }
-
-      for (const p of planetItems) {
-        p.energy = Math.max(0, p.energy - 0.018);
-      }
-
-      const centers = ripples.length > 0 && planetItems.length > 0 && canvas
-        ? (() => {
-            const cr = canvas.getBoundingClientRect();
-            return planetItems.map((p) => {
-              const r = p.el.getBoundingClientRect();
-              return {
-                p,
-                x: r.left - cr.left + r.width * 0.5,
-                y: r.top - cr.top + r.height * 0.5,
-                hitBand: Math.max(26, Math.max(r.width, r.height) * 0.45),
-              };
-            });
-          })()
-        : [];
-
-      for (let i = ripples.length - 1; i >= 0; i--) {
-        const rp = ripples[i];
-        rp.radius += 5.4;
-        rp.life = Math.max(0, 1 - rp.radius / rp.maxRadius);
-
-        for (const n of nodes) {
-          const dist = Math.hypot(n.x - rp.x, n.y - rp.y);
-          if (Math.abs(dist - rp.radius) < 26) {
-            n.energy = Math.min(1, n.energy + 0.55);
-          }
-        }
-
-        for (const c of centers) {
-          const dist = Math.hypot(c.x - rp.x, c.y - rp.y);
-          if (Math.abs(dist - rp.radius) < c.hitBand) {
-            c.p.energy = Math.min(1, c.p.energy + 0.55);
-          }
-        }
-
-        if (rp.life <= 0) {
-          ripples.splice(i, 1);
-        }
-      }
-    }
 
     const energy = window.retroAudio?.getEnergy?.() || { active: false, bass: 0, mid: 0, bins: null };
     const targetFade = energy.active && !staticPass ? 1 : 0;
@@ -150,27 +66,13 @@
     smoothBass += (energy.bass * vizFade - smoothBass) * 0.15;
     smoothMid += (energy.mid * vizFade - smoothMid) * 0.15;
 
-    const beatBass = energy.bass * vizFade;
-    const beatMid = energy.mid * vizFade;
-    const starAudioGlow = (beatBass * 0.34 + beatMid * 0.14) * vizFade;
-
-    // Drive SVG planets with the same soft glow behavior as the stars (audio + click ripple)
-    for (const p of planetItems) {
-      const pGlow = starAudioGlow + p.energy * 0.4;
-      const pLit = p.energy + beatBass * 0.42;
-      p.el.style.setProperty('--star-glow', pGlow.toFixed(3));
-      p.el.style.setProperty('--planet-lit', Math.min(0.92, 0.34 + pLit * 0.58).toFixed(3));
-    }
-
-    // Space-theme background audio visualizers with natural fade in/out
-    const bhR = Math.min(width, height) * 0.22 + smoothBass * 16;
+    // Slow gravitational infall: distant stars gently spiral inward toward the event horizon
     if (vizFade > 0.01 && !staticPass) {
       const cx = width * 0.5;
       const cy = height * 0.5;
+      const bhR = Math.min(width, height) * 0.22 + smoothBass * 16;
       const maxR = Math.hypot(width, height) * 0.52;
       const horizonNorm = bhR / maxR;
-
-      // 1) Slow gravitational infall: distant stars gently spiral inward toward the event horizon
       const speedBoost = 1 + smoothBass * 1.1;
       for (const s of warpStars) {
         const pull = 0.55 + 0.55 / Math.max(0.22, s.dist);
@@ -211,57 +113,11 @@
       }
     }
 
-    // Network edges
-    for (let i = 0; i < nodes.length; i++) {
-      const a = nodes[i];
-      for (let j = i + 1; j < nodes.length; j++) {
-        const b = nodes[j];
-        const dist = Math.hypot(a.x - b.x, a.y - b.y);
-        if (dist < 155) {
-          const baseAlpha = (1 - dist / 155) * (0.16 + beatMid * 0.24);
-          const boost = Math.max(a.energy, b.energy);
-          if (boost > 0.08) {
-            ctx.strokeStyle = `rgba(${meshBrightRgb}, ${(baseAlpha + boost * 0.55).toFixed(3)})`;
-            ctx.lineWidth = 1.3;
-          } else {
-            ctx.strokeStyle = `rgba(${meshRgb}, ${baseAlpha.toFixed(3)})`;
-            ctx.lineWidth = 1;
-          }
-          ctx.beginPath();
-          ctx.moveTo(a.x, a.y);
-          ctx.lineTo(b.x, b.y);
-          ctx.stroke();
-        }
-      }
-    }
-
-    // Nodes (stars glow subtly with the beat when music plays, and light up on click)
-    for (const n of nodes) {
-      const size = n.r + n.energy * 2.2 + beatBass * 1.2;
-      const lit = n.energy + beatBass * 0.42;
-      const starGlow = starAudioGlow + n.energy * 0.4;
-      if (starGlow > 0.05 && !staticPass) {
-        const glowR = size * (2.2 + beatBass * 1.3);
-        const sg = ctx.createRadialGradient(n.x, n.y, size * 0.3, n.x, n.y, glowR);
-        sg.addColorStop(0, `rgba(${meshBrightRgb}, ${Math.min(0.32, starGlow * 0.42).toFixed(3)})`);
-        sg.addColorStop(1, `rgba(${meshRgb}, 0)`);
-        ctx.fillStyle = sg;
-        ctx.beginPath();
-        ctx.arc(n.x, n.y, glowR, 0, Math.PI * 2);
-        ctx.fill();
-      }
-      ctx.fillStyle = lit > 0.15
-        ? `rgba(${meshBrightRgb}, ${(Math.min(0.88, 0.38 + lit * 0.5)).toFixed(3)})`
-        : `rgba(${meshRgb}, 0.34)`;
-      ctx.beginPath();
-      ctx.arc(n.x, n.y, size, 0, Math.PI * 2);
-      ctx.fill();
-    }
-
-    // 2) Black hole audio visualizer (drawn above background stars so the shadow swallows light)
+    // Black hole audio visualizer (drawn above the static dot-matrix background)
     if (vizFade > 0.01 && !staticPass) {
       const cx = width * 0.5;
       const cy = height * 0.5;
+      const bhR = Math.min(width, height) * 0.22 + smoothBass * 16;
       const bins = energy.bins;
       const usable = bins ? Math.min(bins.length, 32) : 0;
       const half = RING_PTS / 2;
@@ -383,7 +239,7 @@
       const shadow = ctx.createRadialGradient(cx, cy, bhR * 0.72, cx, cy, bhR * 1.02);
       shadow.addColorStop(0, `rgba(7, 7, 7, ${(0.95 * vizFade).toFixed(3)})`);
       shadow.addColorStop(0.9, `rgba(9, 9, 9, ${(0.92 * vizFade).toFixed(3)})`);
-      shadow.addColorStop(1, `rgba(17, 17, 17, 0)`);
+      shadow.addColorStop(1, 'rgba(17, 17, 17, 0)');
       ctx.fillStyle = shadow;
       ctx.beginPath();
       ctx.arc(cx, cy, bhR * 1.02, 0, Math.PI * 2);
@@ -401,23 +257,8 @@
     }
   }
 
-  function pingNode(nodeName) {
-    const match = planetItems.find((p) => p.node === nodeName);
-    if (!match) return;
-    match.energy = 1;
-    if (prefersReducedMotion) draw(0, true);
-  }
-
   document.addEventListener('DOMContentLoaded', () => {
     canvas = document.getElementById('mesh-canvas');
-    const planetsEl = document.getElementById('space-planets');
-    planetItems = planetsEl
-      ? Array.from(planetsEl.querySelectorAll('.space-planet'), (el) => ({
-          el,
-          node: el.getAttribute('data-node') || '',
-          energy: 0,
-        }))
-      : [];
     if (!canvas) return;
     ctx = canvas.getContext('2d');
     if (!ctx) return;
@@ -437,18 +278,9 @@
         rafId = requestAnimationFrame(draw);
       }
     });
-
-    canvas.addEventListener('pointerdown', (event) => {
-      if (document.body.classList.contains('mode-plain')) return;
-      const rect = canvas.getBoundingClientRect();
-      pulse(event.clientX - rect.left, event.clientY - rect.top, 1);
-      window.retroAudio?.blip(360, 0.04, 0.02);
-    });
   });
 
   window.meshBg = {
-    pulse,
-    pingNode,
     refreshColor,
   };
 })();

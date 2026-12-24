@@ -22,10 +22,11 @@
       title: 'ollama-mcp · preview',
       caption: 'lets cli coding agents offload tasks to local ollama over stdio mcp',
       ascii: [
-        'agy / grok  --(stdio mcp)-->  server.py',
-        '  ask_local(input_path, model="qwen")',
+        'agy / grok',
+        '  --(stdio mcp)--> server.py',
+        '  ask_local(path, model="qwen")',
         '    reads file straight off disk',
-        '  qwen3.5:9b  fast logs / diffs / regex',
+        '  qwen3.5:9b  logs / diffs / regex',
         '  gemma4:12b  single-file reasoning',
       ].join('\n'),
     },
@@ -64,7 +65,7 @@
   let bootTimers = [];
   let bootFinishCleanup = null;
   let windowsMap = {};
-  let activeMobileId = 'about';
+  let activeMobileId = 'experience';
   let applyAccentFn = () => {};
 
   function isMobile() {
@@ -78,19 +79,22 @@
     const rightMargin = 20;
     const availW = Math.max(vw - leftOffset - rightMargin, 320);
 
+    const gap = 16;
     const aboutW = Math.min(460, Math.floor(availW * 0.44));
-    const termW = Math.min(620, Math.max(availW - aboutW - 24, 340));
+    const expW = Math.min(620, Math.max(420, Math.floor(availW * 0.52)));
+    const termW = Math.min(560, Math.max(340, availW - expW - gap));
+    const termX = Math.min(leftOffset + expW + gap, Math.max(vw - termW - 18, leftOffset));
 
     return {
-      about: { x: leftOffset, y: 26, w: aboutW, h: Math.min(282, vh - 90), open: true },
+      about: { x: leftOffset, y: 26, w: aboutW, h: Math.min(282, vh - 90), open: false },
       terminal: {
-        x: Math.min(leftOffset + aboutW + 22, Math.max(vw - termW - 18, leftOffset)),
-        y: 64,
+        x: termX,
+        y: 68,
         w: termW,
-        h: Math.min(440, vh - 120),
+        h: Math.min(430, vh - 140),
         open: true,
       },
-      experience: { x: Math.min(180, Math.max(vw - 620, 114)), y: 54, w: Math.min(600, availW), h: Math.min(470, vh - 90), open: false },
+      experience: { x: leftOffset, y: 48, w: expW, h: Math.min(520, vh - 80), open: true },
       projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 54, w: Math.min(680, availW), h: Math.min(540, vh - 84), open: false },
       homelab: { x: Math.min(220, Math.max(vw - 680, 114)), y: 52, w: Math.min(660, availW), h: Math.min(540, vh - 76), open: false },
       contact: { x: Math.min(260, Math.max(vw - 420, 114)), y: 112, w: Math.min(400, availW), h: Math.min(320, vh - 140), open: false },
@@ -196,7 +200,7 @@
         win.classList.remove('is-minimized', 'is-focused');
       }
     }
-    focusWindow(isMobile() ? 'about' : 'terminal');
+    focusWindow('experience');
   }
 
   function makeDraggable(win) {
@@ -325,7 +329,7 @@
         bootTimers.push(setTimeout(() => {
           overlay.classList.add('is-hidden');
           overlay.classList.remove('is-fading');
-        }, 230));
+        }, 100));
       }
     };
 
@@ -335,14 +339,14 @@
       if (finished) return;
       overlay.addEventListener('click', skipHandler);
       document.addEventListener('keydown', skipHandler);
-    }, 120);
+    }, 90);
     bootTimers.push(attachTimer);
     bootFinishCleanup = () => {
       overlay.removeEventListener('click', skipHandler);
       document.removeEventListener('keydown', skipHandler);
     };
 
-    // Phase 1: BIOS POST memory counter + hardware checks (~0.85s)
+    // Phase 1: BIOS POST memory counter + hardware checks
     const memTarget = 16384;
     let mem = 0;
     const memLine = document.createElement('div');
@@ -359,7 +363,7 @@
     const busVal = busLine.querySelector('.boot-post-val');
 
     const memTimer = setInterval(() => {
-      mem = Math.min(memTarget, mem + 2048);
+      mem = Math.min(memTarget, mem + 4096);
       if (memVal) memVal.textContent = `${mem}M ${mem >= memTarget ? 'OK' : ''}`.trim();
       setProgress((mem / memTarget) * 24);
       if (mem >= memTarget) {
@@ -368,15 +372,15 @@
         if (stageEl) stageEl.textContent = 'INIT 2/2';
         startInitLines();
       }
-    }, 95);
+    }, 18);
     bootTimers.push(memTimer);
 
-    // Phase 2: Staggered OS init stream (~2.1s)
+    // Phase 2: Staggered OS init stream
     function startInitLines() {
       let index = 0;
       const pushLine = () => {
         if (index >= BOOT_LINES.length) {
-          bootTimers.push(setTimeout(() => finish(false), 380));
+          bootTimers.push(setTimeout(() => finish(false), 80));
           return;
         }
         const line = BOOT_LINES[index++];
@@ -388,7 +392,7 @@
         li.appendChild(document.createTextNode(line.text));
         log.appendChild(li);
         setProgress(24 + (index / BOOT_LINES.length) * 76);
-        const delay = index === BOOT_LINES.length ? 220 : 190 + (index % 3) * 45;
+        const delay = index === BOOT_LINES.length ? 60 : 28 + (index % 3) * 10;
         bootTimers.push(setTimeout(pushLine, delay));
       };
       pushLine();
@@ -567,7 +571,7 @@
     const accentMenu = document.getElementById('accent-menu');
     const accentOpts = accentMenu ? Array.from(accentMenu.querySelectorAll('[data-set-accent]')) : [];
 
-    function applyAccent(name, firePulse = true) {
+    function applyAccent(name) {
       const next = ACCENTS.includes(name) ? name : 'red';
       if (next === 'red') {
         document.documentElement.removeAttribute('data-accent');
@@ -582,20 +586,40 @@
       }
       try { localStorage.setItem(ACCENT_KEY, next); } catch (_) {}
       window.meshBg?.refreshColor?.();
-      if (firePulse) window.meshBg?.pulse(undefined, undefined, 0.7);
     }
 
     function positionAccentMenu() {
       if (!accentBtn || !accentMenu) return;
       const rect = accentBtn.getBoundingClientRect();
-      const rightOffset = Math.max(8, window.innerWidth - rect.right);
-      accentMenu.style.right = `${rightOffset}px`;
+      const menuW = accentMenu.offsetWidth || 148;
+      const menuH = accentMenu.offsetHeight || 200;
+      const taskbarH = 38;
+      const margin = 10;
+      accentMenu.style.bottom = '';
+      let right = Math.max(8, window.innerWidth - rect.right);
+      const menuBottomY = window.innerHeight - (taskbarH + 6);
+      const menuTopY = menuBottomY - menuH;
+      const deck = document.getElementById('tape-deck');
+      if (deck && !document.body.classList.contains('mode-plain')) {
+        const deckRect = deck.getBoundingClientRect();
+        const overlapsVertically = menuBottomY > deckRect.top && menuTopY < deckRect.bottom;
+        const menuLeft = window.innerWidth - right - menuW;
+        const overlapsHorizontally = menuLeft < deckRect.right && menuLeft + menuW > deckRect.left;
+        if (overlapsVertically && overlapsHorizontally) {
+          if (deckRect.left - margin - menuW >= 8) {
+            right = window.innerWidth - (deckRect.left - margin);
+          } else {
+            accentMenu.style.bottom = `${Math.max(8, window.innerHeight - deckRect.top + margin)}px`;
+          }
+        }
+      }
+      accentMenu.style.right = `${right}px`;
     }
 
     function setAccentMenuOpen(open) {
       if (!accentBtn || !accentMenu) return;
-      if (open) positionAccentMenu();
       accentMenu.hidden = !open;
+      if (open) positionAccentMenu();
       accentBtn.setAttribute('aria-expanded', open ? 'true' : 'false');
     }
 
@@ -605,7 +629,7 @@
       const val = localStorage.getItem(ACCENT_KEY);
       if (ACCENTS.includes(val)) savedAccent = val;
     } catch (_) {}
-    applyAccent(savedAccent, false);
+    applyAccent(savedAccent);
 
     if (accentBtn && accentMenu) {
       accentBtn.addEventListener('click', (event) => {
@@ -618,7 +642,7 @@
         const opt = event.target.closest('[data-set-accent]');
         if (!opt) return;
         window.retroAudio?.confirm();
-        applyAccent(opt.dataset.setAccent, true);
+        applyAccent(opt.dataset.setAccent);
         setAccentMenuOpen(false);
       });
 
@@ -660,7 +684,6 @@
 
         if (prefersReducedMotion || rows.length === 0) {
           window.retroAudio?.confirm();
-          window.meshBg?.pulse(undefined, undefined, 1.25);
           if (out) {
             const avg = (1.6 + Math.random() * 2.4).toFixed(1);
             out.textContent = `4/4 pong · avg ${avg} ms (sim)`;
@@ -714,7 +737,6 @@
             cell.className = 'is-pong';
           }
           if (out) out.textContent = `${PING_FRAMES[frame]} ${nodeName} -> pong ${rtt.toFixed(1)}ms`;
-          window.meshBg?.pingNode?.(nodeName, 1.05);
           window.retroAudio?.blip(480 + step * 70, 0.03, 0.015);
           step += 1;
           setTimeout(sweepNext, 260);
@@ -761,7 +783,7 @@
     resetDesktop,
     setMode,
     toggleMode,
-    setAccent: (name) => applyAccentFn(name, true),
+    setAccent: (name) => applyAccentFn(name),
     getOpenCount: () => Object.values(windowsMap).filter((w) => !w.classList.contains('is-closed')).length,
     getWindowCount: () => Object.keys(windowsMap).length,
     reboot: () => {
