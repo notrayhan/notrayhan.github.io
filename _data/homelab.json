@@ -6,7 +6,7 @@
     "pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss",
     "centralized opencode v2 on headless wsl2 so desktop, web, and phone share one session store, per-repo agents.md, and real logged-in browser automation via opencode browse",
     "swaps between local models (qwen/gemma via ollama) and cloud apis (deepseek, gemini) on the fly to dodge single-provider lock-in and quota walls",
-    "retired my custom ollama-mcp bridge once opencode added native ollama discovery and routing"
+    "retired my custom ollama-mcp bridge after realizing opencode handles local ollama discovery and routing natively"
   ],
   "nodes": [
     {

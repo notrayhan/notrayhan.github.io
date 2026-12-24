@@ -5,7 +5,7 @@
     "date": "dec 2026",
     "link": "https://github.com/notrayhan/ollama-mcp",
     "description": "minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.",
-    "human": "built to stretch my student ai credits by offloading grunt work to local models—a stepping stone to running my own self-hosted models before opencode made it native.",
+    "human": "built to stretch my student ai credits by offloading grunt work to local models—a stepping stone to running my own self-hosted models before realizing opencode could route to ollama natively.",
     "stack": "python · mcp · ollama · uv"
   },
   {
