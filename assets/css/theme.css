@@ -833,6 +833,8 @@ body.mode-os .exp-company a:hover {
   display: flex;
   flex-direction: column;
   gap: 8px;
+  position: sticky;
+  top: 0;
 }
 
 .proj-preview-bar {

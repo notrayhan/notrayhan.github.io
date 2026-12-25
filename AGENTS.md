@@ -20,7 +20,7 @@ Dual-mode single-page architecture backed by one shared set of `_data/*.json` fi
   - Added `/resume.pdf` links in Plain Mode nav, OS Mode left dock, and `about.txt`.
   - Added authentic human-voice notes (`human` field) to `_data/projects.json` and `_data/homelab.json`.
   - Fixed accent popover overlap with `deck://what-now` and `ollama-mcp` ASCII preview horizontal overflow.
-- **Open check**: Confirm `expected march 2027` in `about.txt` / `index.md` with the user before changing it. (`_data/interests.json` is currently unused leftover data; verify before deleting.)
+- **Open check**: Confirm `expected march 2027` in `about.txt` / `index.md` with the user before changing it.
 
 ## Architecture & Key Files
 - `.eleventy.js` — Passthrough copies `assets`, `img`, `fonts`, and `resume.pdf`. (`.eleventyignore` excludes `README.md` and `AGENTS.md` from `_site/`.)
@@ -30,7 +30,7 @@ Dual-mode single-page architecture backed by one shared set of `_data/*.json` fi
   - `university of washington, bothell` (`#b394ff`, `https://www.uwb.edu/learning-commons/`).
   - `coding with kids` (`#ff914d`).
   - TrickFire Robotics was intentionally omitted.
-- `_data/projects.json` — `ollama-mcp`, `disk-audit`, `reverie` (each with `human` voice line). Deadlock Item-Counter Recommender was intentionally removed.
+- `_data/projects.json` — `chesticles`, `ollama-mcp`, `disk-audit`, `reverie` (each with `human` voice line). Deadlock Item-Counter Recommender was intentionally removed.
 - `_data/homelab.json` — Sanitized 4-node Tailscale mesh (`pi-hub`, `win-pc`, `macbook`, `iphone` with masked `100.x.x.x` placeholders), 5 concise notes, and `human` line.
 - `assets/css/{theme,plain}.css` — OS Mode and Plain Mode styles.
 - `assets/js/{audio,desktop,mesh-bg,terminal}.js` — Audio/FFT/GainNode, window manager/BIOS/taskbar/ping animation, black-hole canvas visualizer, and mini-terminal.
@@ -58,7 +58,7 @@ node --check assets/js/*.js    # JS syntax check
 Verify in a browser at desktop (`1280x937` and `1920x917`) and mobile (`390x844`): zero console errors, zero horizontal overflow, clean popover positioning, mobile `×` close & active-tab toggle, black-hole visualizer on play, and Plain Mode parity.
 
 ## Workflow & Guardrails
-- **Git & pushing**: Wait for user confirmation before committing/pushing unless explicitly asked. Commit author: `rayhan <54970814+notrayhan@users.noreply.github.io>`. Because `blur.mp3` sits in both `assets/audio/` and `_site/assets/audio/`, use `git -c http.postBuffer=52428800 push` if Git hits a chunked HTTP 401.
+- **Git & pushing**: Wait for user confirmation before committing/pushing unless explicitly asked. Commit author: `notrayhan <rayhan.irfan@gmail.com>`. Because `blur.mp3` sits in both `assets/audio/` and `_site/assets/audio/`, use `git -c http.postBuffer=52428800 push` if Git hits a chunked HTTP 401.
 - **Preferred skills**: `ponytail`, `simple-english`, `grilling` / `grill-me`, `impeccable`, `design-taste-frontend`, `taste-copywriting`.
 - **Local Ollama MCP delegation**:
   - Delegate high-input/low-output mechanical chores (log summaries, diff summaries, regex, boilerplate, commit messages) to the local `ollama` MCP tool `ask_local`.

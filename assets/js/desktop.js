@@ -18,6 +18,17 @@
   ];
 
   const PREVIEWS = {
+    chesticles: {
+      title: 'chesticles · preview',
+      caption: 'chess coach cli and agent skill with stockfish pattern analysis',
+      ascii: [
+        ' ./chesticles run --user rayhan',
+        ' [blunder] move 14: e5 hung (-3.2)',
+        '   best: 14... Nf6 (+0.4)',
+        ' [pattern] 4 hung bishops in nov',
+        ' [report ] reports/rayhan.html',
+      ].join('\n'),
+    },
     'ollama-mcp': {
       title: 'ollama-mcp · preview',
       caption: 'stdio mcp bridge for local ollama (retired after moving to opencode v2)',
