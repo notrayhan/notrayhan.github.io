@@ -59,7 +59,7 @@ Verify in a browser at desktop (`1280x937` and `1920x917`) and mobile (`390x844`
 
 ## Workflow & Guardrails
 - **Git & pushing**: Wait for user confirmation before committing/pushing unless explicitly asked. Commit author: `notrayhan <rayhan.irfan@gmail.com>`. Because `blur.mp3` sits in both `assets/audio/` and `_site/assets/audio/`, use `git -c http.postBuffer=52428800 push` if Git hits a chunked HTTP 401.
-- **Preferred skills**: `ponytail`, `simple-english`, `grilling` / `grill-me`, `impeccable`, `design-taste-frontend`, `taste-copywriting`.
+- **Preferred skills**: `ponytail`, `simple-english`, `grilling` / `grill-me`, `impeccable`, `design-taste-frontend`, `anti-slop-writing`.
 - **Local Ollama MCP delegation**:
   - Delegate high-input/low-output mechanical chores (log summaries, diff summaries, regex, boilerplate, commit messages) to the local `ollama` MCP tool `ask_local`.
   - When analyzing a local file or log, pass `input_path` so the raw file never enters cloud context.
