@@ -1,15 +1,15 @@
 (() => {
   let sfxEnabled = true;
-  let audioCtx = null;
 
   function ensureContext() {
-    if (!audioCtx && typeof window.AudioContext === 'function') {
-      audioCtx = new window.AudioContext();
+    if (!window.__globalAudioCtx && typeof window.AudioContext === 'function') {
+      window.__globalAudioCtx = new window.AudioContext();
     }
-    if (audioCtx && audioCtx.state === 'suspended') {
-      audioCtx.resume().catch(() => {});
+    const ctx = window.__globalAudioCtx;
+    if (ctx && ctx.state === 'suspended') {
+      ctx.resume().catch(() => {});
     }
-    return audioCtx;
+    return ctx;
   }
 
   function blip(freq = 520, duration = 0.04, gainValue = 0.035) {
@@ -94,9 +94,12 @@
     function ensureGainNode() {
       if (gainNode) return gainNode;
       const ctx = ensureContext();
-      if (!ctx || typeof ctx.createMediaElementSource !== 'function') return null;
+      if (!ctx) return null;
       try {
-        mediaSource = ctx.createMediaElementSource(audioEl);
+        if (!audioEl.__mediaSource) {
+          audioEl.__mediaSource = ctx.createMediaElementSource(audioEl);
+        }
+        mediaSource = audioEl.__mediaSource;
         analyser = ctx.createAnalyser();
         analyser.fftSize = 128;
         analyser.smoothingTimeConstant = 0.78;
@@ -104,12 +107,14 @@
         gainNode = ctx.createGain();
         gainNode.gain.setValueAtTime(isMuted ? 0 : toGain(currentVol), ctx.currentTime);
         // Tap analyser before gain so visualizers stay accurate even at low volume
+        mediaSource.disconnect();
         mediaSource.connect(analyser);
         analyser.connect(gainNode);
         gainNode.connect(ctx.destination);
         audioEl.volume = 1;
         return gainNode;
-      } catch (_) {
+      } catch (err) {
+        console.warn('ensureGainNode error:', err);
         return null;
       }
     }
@@ -170,11 +175,12 @@
     function applyGainSmooth(target) {
       const gain = toGain(target);
       const node = gainNode;
-      if (node && audioCtx) {
-        if (audioCtx.state === 'suspended') audioCtx.resume().catch(() => {});
+      const ctx = ensureContext();
+      if (node && ctx) {
+        if (ctx.state === 'suspended') ctx.resume().catch(() => {});
         // Exponential ramp eliminates zipper/scratchy clicks when dragging volume
-        node.gain.cancelScheduledValues(audioCtx.currentTime);
-        node.gain.setTargetAtTime(gain, audioCtx.currentTime, 0.02);
+        node.gain.cancelScheduledValues(ctx.currentTime);
+        node.gain.setTargetAtTime(gain, ctx.currentTime, 0.02);
       } else {
         audioEl.volume = gain;
       }
@@ -279,6 +285,8 @@
 
     playBtn.addEventListener('click', () => {
       blip(440, 0.04, 0.025);
+      const ctx = ensureContext();
+      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
       if (audioEl.paused) {
         ensureGainNode();
         applyGainSmooth(isMuted ? 0 : currentVol);
