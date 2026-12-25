@@ -9,6 +9,15 @@
     "stack": "python · stockfish · chess.com api · cli"
   },
   {
+    "id": "ditto",
+    "title": "ditto",
+    "date": "dec 2026",
+    "link": "https://github.com/notrayhan/ditto",
+    "description": "lightweight agent skill that drafts emails, messages, and posts in your authentic voice using measured stylometry, exact openers, and zero corporate filler.",
+    "human": "built because ai email drafts sound like generic marketing slop. wanted a single markdown file with length bands and real sent examples so agents actually sound like me.",
+    "stack": "markdown · agent skill · stylometry · cross-agent"
+  },
+  {
     "id": "ollama-mcp",
     "title": "ollama-mcp",
     "date": "dec 2026",

@@ -1,6 +1,6 @@
 {
   "summary": "self-hosted ai agent server & 4-node tailscale mesh linking windows, mac, linux, and ios into an open personal ecosystem with zero open ports.",
-  "human": "started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me that seamless apple-style connected feel without being trapped in their walled garden.",
+  "human": "started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me an apple-style connected setup without buying into one ecosystem.",
   "notes": [
     "workstation (ryzen 7 3800x, 32 gb ram, rx 9060 xt) migrated to nvme for snappy headless wsl2, with wake-on-lan and sunshine game streaming",
     "pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss",

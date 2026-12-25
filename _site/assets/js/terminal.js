@@ -18,6 +18,7 @@
     ].join('\n'),
     'projects.md': [
       '- chesticles (dec 2026): chess coach cli and agent skill -> https://github.com/notrayhan/chesticles',
+      '- ditto (dec 2026): authentic voice correspondence skill -> https://github.com/notrayhan/ditto',
       '- ollama-mcp (dec 2026): python stdio mcp server for local ollama -> https://github.com/notrayhan/ollama-mcp',
       '- disk-audit (dec 2026): read-only rust cli -> https://github.com/notrayhan/disk-audit',
       '- reverie (sept 2026): full-stack spotify room player -> https://github.com/notrayhan/reverie',

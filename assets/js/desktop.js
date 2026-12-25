@@ -29,6 +29,17 @@
         ' [report ] reports/rayhan.html',
       ].join('\n'),
     },
+    ditto: {
+      title: 'ditto · preview',
+      caption: 'agent skill that drafts email and outreach in your measured voice',
+      ascii: [
+        ' ditto run --check draft.txt',
+        ' [stylometry] length: 64w (inquiry: 35-65w)',
+        ' [opener    ] "I wanted to send a quick note"',
+        ' [filler    ] 0 banned pleasantries',
+        ' [status    ] copy-ready Turn 1',
+      ].join('\n'),
+    },
     'ollama-mcp': {
       title: 'ollama-mcp · preview',
       caption: 'stdio mcp bridge for local ollama (retired after moving to opencode v2)',
