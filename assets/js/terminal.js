@@ -5,7 +5,7 @@
     'about.txt': [
       'rayhan irfan',
       'csse student @ university of washington, bothell (expected march 2027)',
-      'seattle, wa | originally from indonesia',
+      'bellevue, wa | originally from indonesia',
       'focus: software engineering, security remediation, linux homelabbing',
     ].join('\n'),
     'experience.log': [
