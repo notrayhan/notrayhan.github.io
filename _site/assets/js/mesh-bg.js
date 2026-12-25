@@ -18,6 +18,46 @@
   let meshRgb = '224, 108, 108';
   let meshBrightRgb = '240, 144, 144';
 
+  // Accurately proportioned 118-column Miller projection ASCII dot-matrix world map
+  const WORLD_ASCII = [
+    "                  :++..:. ::#:+++:.     :##########+.                       :+.      .:+#######::: :.   :: .          ",
+    ".     .:+::..   ..:::####:.:+.+####+:    +#########+             .:::      .+.  .#++#################+++####:::      .",
+    "++.  :###############+++++:+##+#: ++#+.  .######+:.            .+######+.:.++++#+#++#################################+",
+    ".:+:.++#######################++..:+#+.  .###+.    :++.      .+##+:###++#############################################.",
+    "     +#####++###############:  . :#+..    .++               :###+ ++#########################################+:++++:. ",
+    "       ::.    .:#############:.  .#####                  #.  ::#. +#####################################:    .++      ",
+    "     .         ..###############:+######+              .++#.:+++#######################################++:   :+.      ",
+    "                 .+##################+::++               :+#############################################++            ",
+    "                  :#################++:.                ::+##+#:####:..+##+.###########################:.+.           ",
+    "                  .###############+:.                   ###: . ::++++##++## +####################+:++   +             ",
+    "                   :+############+.                     :#+++#+.  ..::+####+######################. +.++:             ",
+    "                     ++#####+++++                      .########++#+++#####+######################+  .                ",
+    "                      ::###:    :                    .+###############:+###+++:+:################+.                   ",
+    "        .               .##+:::  +::..               :#################.#####+.  .+###+: +###++.  .                   ",
+    "                           ::+++                     :##################:#+:       +#.   .:###:   :.                  ",
+    "                               :.:+##++:              :##################+#:       .+:     :.:.  ..:                  ",
+    "                                 :########:             ::: .:############:               .++  :+:  .                 ",
+    "                                .##########+::.               ##########:                  :+.:++.: . +::.  .         ",
+    "                                .##############+               +#######+                     .:.   .    +++:. .       ",
+    "                                 .############+                +########. ..                       ..++. +            ",
+    "                                   .##########.               .#######+: +#.                     .:#####+#+          .",
+    "                                    #######+:.                 :######:  +:                     ############.    .    ",
+    "                                   .#######.                    +####:                          +###########+         ",
+    "                                   :####++                       ++:.                           :++:. .+####:      .  ",
+    "                                   ####+.                                                               .::.       .: ",
+    "                                  .###                                                                    +.     .+.  ",
+    "                                  :##.                                           .                               ..   ",
+    "                                  .#+  .                                                                              "
+  ];
+
+  // Exact coordinates of places lived (steady illuminated dots, no lines, no text, no beeping)
+  // WA: Seattle / Bellevue | IE: Athlone | ID: Jakarta / Indonesia
+  const LIVED_PINS = [
+    { col: 19, row: 7 },   // Washington
+    { col: 56, row: 6 },   // Ireland
+    { col: 93, row: 18 },  // Indonesia (Jakarta / Java)
+  ];
+
   function refreshColor() {
     const rootStyle = getComputedStyle(document.documentElement);
     meshRgb = rootStyle.getPropertyValue('--mesh-rgb').trim() || '224, 108, 108';
@@ -55,9 +95,68 @@
     }
   }
 
+  function drawWorldMap() {
+    if (!ctx || width < 260) return;
+
+    // Recede map brightness smoothly when black hole audio visualizer plays
+    const mapFade = Math.max(0.18, 1 - vizFade * 0.82);
+
+    const cols = 118;
+    const rows = 28;
+
+    // Determine font size so each character fits precisely into the grid
+    const targetW = Math.min(width - 24, 1340);
+    const approxCharW = targetW / cols;
+    const fontSize = Math.max(8, Math.min(16, Math.floor(approxCharW / 0.60)));
+    const fontStr = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
+
+    ctx.save();
+    ctx.textBaseline = 'top';
+    ctx.font = fontStr;
+
+    const sampleMetrics = ctx.measureText('M');
+    const actualCharW = sampleMetrics.width || (fontSize * 0.6);
+    const cellW = actualCharW;
+    const cellH = Math.round(fontSize * 1.32);
+
+    const mapW = cols * cellW;
+    const mapH = rows * cellH;
+
+    const startX = Math.round((width - mapW) * 0.5);
+    const startY = Math.round(Math.max(16, (height - mapH) * 0.44));
+
+    // 1. Draw base ASCII world map (solid characters: #, +, :, .)
+    ctx.fillStyle = `rgba(${meshRgb}, ${(0.30 * mapFade).toFixed(3)})`;
+    for (let r = 0; r < rows; r++) {
+      const line = WORLD_ASCII[r];
+      if (!line) continue;
+      ctx.fillText(line, startX, startY + r * cellH);
+    }
+
+    // 2. Draw ASCII character markers for places lived (exact monospace glyphs: @)
+    ctx.fillStyle = `rgba(${meshBrightRgb}, ${(0.98 * mapFade).toFixed(3)})`;
+    for (const pin of LIVED_PINS) {
+      const px = startX + pin.col * cellW;
+      const py = startY + pin.row * cellH;
+
+      // Draw subtle backing clearing block so the ASCII marker is crisp
+      ctx.fillStyle = 'rgba(17, 17, 17, 0.85)';
+      ctx.fillRect(px - 1, py - 1, cellW + 2, cellH + 2);
+
+      // Render canonical ASCII location marker (@) in bright accent color
+      ctx.fillStyle = `rgba(${meshBrightRgb}, ${(0.98 * mapFade).toFixed(3)})`;
+      ctx.fillText('@', px, py);
+    }
+
+    ctx.restore();
+  }
+
   function draw(now, staticPass = false) {
     if (!ctx) return;
     ctx.clearRect(0, 0, width, height);
+
+    // 1. Static quiet ASCII dot-matrix world map layer
+    drawWorldMap();
 
     const energy = window.retroAudio?.getEnergy?.() || { active: false, bass: 0, mid: 0, bins: null };
     const targetFade = energy.active && !staticPass ? 1 : 0;
@@ -122,30 +221,19 @@
       const usable = bins ? Math.min(bins.length, 32) : 0;
       const half = RING_PTS / 2;
       for (let i = 0; i < RING_PTS; i++) {
-        // Mirror around 0 and PI so the closed loop has zero discontinuity
-        const mirrorIdx = i < half ? i : RING_PTS - 1 - i;
-        let target = 0;
-        if (energy.active && usable > 0) {
-          const pos = (mirrorIdx / Math.max(1, half - 1)) * (usable - 1);
-          const lo = Math.floor(pos);
-          const hi = Math.min(usable - 1, lo + 1);
-          const frac = pos - lo;
-          target = ((bins[lo] * (1 - frac) + bins[hi] * frac) / 255) * vizFade;
-        }
-        const rate = target > smoothRing[i] ? 0.22 : 0.1;
-        smoothRing[i] += (target - smoothRing[i]) * rate;
+        const binIdx = i < half ? i : RING_PTS - 1 - i;
+        const mapped = usable > 0 ? (binIdx / half) * (usable - 1) : 0;
+        const i0 = Math.floor(mapped);
+        const i1 = Math.min(usable - 1, i0 + 1);
+        const f = mapped - i0;
+        const val = usable > 0 ? (bins[i0] * (1 - f) + bins[i1] * f) / 255 : 0;
+        smoothRing[i] += (val - smoothRing[i]) * 0.32;
+        ringDraw[i] = smoothRing[i] * smoothRing[i];
       }
 
-      // Single circular blur pass keeps contours responsive while staying smooth
-      for (let i = 0; i < RING_PTS; i++) {
-        const prev = smoothRing[(i - 1 + RING_PTS) % RING_PTS];
-        const curr = smoothRing[i];
-        const next = smoothRing[(i + 1) % RING_PTS];
-        ringDraw[i] = prev * 0.25 + curr * 0.5 + next * 0.25;
-      }
-
-      const tilt = -0.22; // ~ -12.6 deg
-      const diskSquash = 0.21;
+      // Tilted accretion disk geometry
+      const diskTilt = -0.32;
+      const diskSquash = 0.24;
       const diskSpeed = 1 + smoothBass * 1.9;
 
       // Advance orbiting accretion particles
@@ -156,25 +244,26 @@
       const drawAccretionHalf = (isFront) => {
         ctx.save();
         ctx.translate(cx, cy);
-        ctx.rotate(tilt);
+        ctx.rotate(diskTilt);
+        ctx.beginPath();
+        if (isFront) {
+          ctx.rect(-width, 0, width * 2, height);
+        } else {
+          ctx.rect(-width, -height, width * 2, height);
+        }
+        ctx.clip();
 
-        const startA = isFront ? 0 : Math.PI;
-        const endA = isFront ? Math.PI : Math.PI * 2;
-        const rings = [
-          { mult: 1.28, alpha: isFront ? 0.34 : 0.22, lw: isFront ? 1.5 : 1.0, dash: [14, 10], drift: -now * 0.025 },
-          { mult: 1.56, alpha: isFront ? 0.24 : 0.15, lw: isFront ? 1.1 : 0.85, dash: [24, 16], drift: -now * 0.018 },
-          { mult: 1.9, alpha: isFront ? 0.15 : 0.09, lw: 0.8, dash: [8, 14], drift: -now * 0.012 },
-        ];
-
-        for (const ring of rings) {
-          const rx = bhR * ring.mult + smoothMid * 16;
+        // 3 concentric faint accretion bands
+        for (let b = 0; b < 3; b++) {
+          const rx = bhR * (1.35 + b * 0.38) + smoothBass * (18 + b * 8);
           const ry = rx * diskSquash;
-          ctx.strokeStyle = `rgba(${meshBrightRgb}, ${(ring.alpha * (0.78 + smoothMid * 0.85) * vizFade).toFixed(3)})`;
-          ctx.lineWidth = ring.lw;
-          ctx.setLineDash(ring.dash);
-          ctx.lineDashOffset = ring.drift;
+          const bandAlpha = (0.13 - b * 0.03 + smoothBass * 0.12) * vizFade * (isFront ? 1.0 : 0.65);
+          ctx.strokeStyle = `rgba(${meshBrightRgb}, ${Math.max(0, bandAlpha).toFixed(3)})`;
+          ctx.lineWidth = 1.0 + b * 0.4;
+          ctx.setLineDash([8 + b * 4, 10 + b * 6]);
+          ctx.lineDashOffset = (b % 2 === 0 ? 1 : -1) * now * 0.015;
           ctx.beginPath();
-          ctx.ellipse(0, 0, rx, ry, 0, startA, endA);
+          ctx.ellipse(0, 0, rx, ry, 0, 0, Math.PI * 2);
           ctx.stroke();
         }
         ctx.setLineDash([]);
@@ -257,7 +346,7 @@
     }
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
+  function initMeshBg() {
     canvas = document.getElementById('mesh-canvas');
     if (!canvas) return;
     ctx = canvas.getContext('2d');
@@ -278,7 +367,13 @@
         rafId = requestAnimationFrame(draw);
       }
     });
-  });
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', initMeshBg);
+  } else {
+    initMeshBg();
+  }
 
   window.meshBg = {
     refreshColor,

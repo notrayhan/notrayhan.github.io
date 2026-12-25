@@ -2,7 +2,6 @@
   {
     "id": "chesticles",
     "title": "chesticles",
-    "date": "dec 2026",
     "link": "https://github.com/notrayhan/chesticles",
     "description": "chess coach cli and agent skill that analyzes public chess.com games with stockfish, spots recurring tactical mistakes, and generates interactive reports.",
     "human": "built from an indomitable will to beat my girlfriend in chess. it catches hung pieces, missed mates, and opening slips across months of games instead of one-off reviews.",
@@ -11,7 +10,6 @@
   {
     "id": "ditto",
     "title": "ditto",
-    "date": "dec 2026",
     "link": "https://github.com/notrayhan/ditto",
     "description": "lightweight agent skill that drafts emails, messages, and posts in your authentic voice using measured stylometry, exact openers, and zero corporate filler.",
     "human": "built because ai email drafts sound like generic marketing slop. wanted a single markdown file with length bands and real sent examples so agents actually sound like me.",
@@ -20,7 +18,6 @@
   {
     "id": "ollama-mcp",
     "title": "ollama-mcp",
-    "date": "dec 2026",
     "link": "https://github.com/notrayhan/ollama-mcp",
     "description": "minimal stdio mcp server that lets cli coding agents offload tasks to local ollama models.",
     "human": "built to stretch student ai credits by offloading grunt work to local models. it was a stepping stone to self-hosting before realizing opencode routes to ollama natively.",
@@ -29,7 +26,6 @@
   {
     "id": "disk-audit",
     "title": "disk-audit",
-    "date": "dec 2026",
     "link": "https://github.com/notrayhan/disk-audit",
     "description": "read-only rust cli that scans drives across platforms, checks live os state, and classifies files as safe, check_first, or keep.",
     "human": "built because sorting drives in windirstat and researching folder safety is tedious. this cli automates triage, with plans to auto-reorganize workspaces.",
@@ -38,7 +34,6 @@
   {
     "id": "reverie",
     "title": "reverie",
-    "date": "sept 2026",
     "link": "https://github.com/notrayhan/reverie",
     "description": "full-stack spotify player in an interactive room interface with playback controls, search, and a sqlite tracker that logs real listening time.",
     "human": "wanted an internetbedroom-style space people actually use daily, though spotify oauth friction and hosting costs kept it a personal experiment.",

@@ -108,7 +108,7 @@
     const termX = Math.min(leftOffset + expW + gap, Math.max(vw - termW - 18, leftOffset));
 
     return {
-      about: { x: leftOffset, y: 26, w: aboutW, h: Math.min(282, vh - 90), open: false },
+      about: { x: leftOffset, y: 26, w: aboutW, h: Math.min(310, vh - 80), open: false },
       terminal: {
         x: termX,
         y: 68,
