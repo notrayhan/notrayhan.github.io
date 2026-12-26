@@ -4,7 +4,7 @@ Personal portfolio for Rayhan Irfan, deployed on GitHub Pages.
 Built with Eleventy (`@11ty/eleventy` v3) + Nunjucks + modular vanilla CSS/JS without frontend frameworks or bundlers.
 
 Dual-mode architecture driven by `_data/*.json`:
-1. OS Mode (default): Retro CRT desktop workspace with draggable windows, taskbar, terminal, docked audio player, and black-hole canvas visualizer.
+1. OS Mode (default): Retro CRT desktop workspace with draggable windows, taskbar, terminal, docked audio player, interactive ASCII world map, and Joy Division pulsar wave visualizer.
 2. Plain Mode: Clean editorial layout for recruiters (`assets/css/plain.css`, Inter font) with visible `/resume.pdf` link.
 
 ## Architecture

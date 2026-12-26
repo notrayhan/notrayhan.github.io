@@ -260,14 +260,20 @@
         const halfCols = Math.floor(PULSAR_COLS / 2);
         const gaussian = (x, s) => Math.exp(-(x * x) / (2 * s * s));
 
-        // Visualizer dimensions: framed to take up maximum screen space without clipping
-        const waveWidth = Math.max(300, width - 96);
-        const colW = waveWidth / PULSAR_COLS;
-        // Keep ridges comfortably framed between the header and bottom taskbar
-        const availableHeight = Math.max(260, height - 160);
-        const rowSpacing = Math.min(15, Math.max(7, availableHeight / PULSAR_ROWS));
+        // Visualizer dimensions: responsive to mobile and desktop
+        const isMobileScreen = width < 640;
+        const activeCols = isMobileScreen ? 44 : 88;
+        const activeRows = isMobileScreen ? 22 : 36;
+        const waveWidth = isMobileScreen ? Math.max(260, width - 24) : Math.max(300, width - 96);
+        const colW = waveWidth / activeCols;
+
+        // Keep ridges comfortably framed between the header/mobile-bar and bottom taskbar/deck
+        const topBound = isMobileScreen ? 56 : 92;
+        const bottomOffset = isMobileScreen ? 180 : 160;
+        const availableHeight = Math.max(220, height - bottomOffset);
+        const rowSpacing = Math.min(15, Math.max(7, availableHeight / activeRows));
         const startX = Math.round((width - waveWidth) * 0.5);
-        const startY = Math.round(92 + (availableHeight - (PULSAR_ROWS * rowSpacing)) * 0.5);
+        const startY = Math.round(topBound + (availableHeight - (activeRows * rowSpacing)) * 0.5);
 
         const fontSize = Math.max(8, Math.min(13, Math.round(colW * 1.15)));
         ctx.save();
@@ -275,14 +281,14 @@
         ctx.textAlign = 'center';
         ctx.textBaseline = 'middle';
 
-        // Draw ridges back-to-front (r = PULSAR_ROWS - 1 down to 0) for 3D occlusion
-        for (let r = PULSAR_ROWS - 1; r >= 0; r--) {
+        // Draw ridges back-to-front (r = activeRows - 1 down to 0) for 3D occlusion
+        for (let r = activeRows - 1; r >= 0; r--) {
           const baseY = startY + r * rowSpacing;
-          const rowNorm = 1 - r / PULSAR_ROWS;
+          const rowNorm = 1 - r / activeRows;
           const rowAlpha = (0.35 + rowNorm * 0.62) * vizFade;
 
           // Band assignment: front rows = bass, middle rows = mids/melody, top rows = highs
-          const bandFrac = r / (PULSAR_ROWS - 1);
+          const bandFrac = r / (activeRows - 1);
           const binStart = Math.floor(Math.pow(bandFrac, 1.4) * Math.max(0, usable - 6));
           const binEnd = Math.min(usable - 1, binStart + 5);
 
@@ -295,8 +301,8 @@
 
           // Path coordinates for this ridge
           const ridgePts = [];
-          for (let j = 0; j < PULSAR_COLS; j++) {
-            const normX = (j / (PULSAR_COLS - 1)) * 2 - 1;
+          for (let j = 0; j < activeCols; j++) {
+            const normX = (j / (activeCols - 1)) * 2 - 1;
             const envelope = gaussian(normX, 0.32);
 
             // Organic telemetry harmonics across each column
@@ -304,7 +310,8 @@
                            + Math.cos(j * 0.64 - (now || 0) * 0.0018 + r * 0.55) * 0.18;
             const peakActivity = Math.max(0, bandEnergy * 1.4 + harmonic * bandEnergy);
             // Calibrate peak amplitude so peaks never get cut off at the top
-            const amp = peakActivity * 68 * (0.85 + smoothBass * 0.8) * envelope * vizFade;
+            const maxAmp = isMobileScreen ? 44 : 68;
+            const amp = peakActivity * maxAmp * (0.85 + smoothBass * 0.8) * envelope * vizFade;
 
             const px = startX + j * colW;
             const py = baseY - amp;
