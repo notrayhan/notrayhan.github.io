@@ -5,8 +5,8 @@
   let width = 0;
   let height = 0;
   let mapParticles = [];
-  const PULSAR_ROWS = 24;
-  const PULSAR_COLS = 54;
+  const PULSAR_ROWS = 36;
+  const PULSAR_COLS = 88;
   let pulsarWaves = Array.from({ length: PULSAR_ROWS }, () => new Float32Array(PULSAR_COLS));
   let pulsarSmooth = new Float32Array(PULSAR_COLS);
   let vizFade = 0;
@@ -260,14 +260,16 @@
         const halfCols = Math.floor(PULSAR_COLS / 2);
         const gaussian = (x, s) => Math.exp(-(x * x) / (2 * s * s));
 
-        // Visualizer dimensions (centered horizontally and vertically)
-        const waveWidth = Math.min(width * 0.58, 620);
+        // Visualizer dimensions: framed to take up maximum screen space without clipping
+        const waveWidth = Math.max(300, width - 96);
         const colW = waveWidth / PULSAR_COLS;
-        const rowSpacing = Math.min(13, Math.max(7, (height * 0.38) / PULSAR_ROWS));
+        // Keep ridges comfortably framed between the header and bottom taskbar
+        const availableHeight = Math.max(260, height - 160);
+        const rowSpacing = Math.min(15, Math.max(7, availableHeight / PULSAR_ROWS));
         const startX = Math.round((width - waveWidth) * 0.5);
-        const startY = Math.round((height - (PULSAR_ROWS * rowSpacing)) * 0.48);
+        const startY = Math.round(92 + (availableHeight - (PULSAR_ROWS * rowSpacing)) * 0.5);
 
-        const fontSize = Math.max(9, Math.min(13, Math.round(colW * 1.1)));
+        const fontSize = Math.max(8, Math.min(13, Math.round(colW * 1.15)));
         ctx.save();
         ctx.font = `${fontSize}px ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace`;
         ctx.textAlign = 'center';
@@ -295,31 +297,21 @@
           const ridgePts = [];
           for (let j = 0; j < PULSAR_COLS; j++) {
             const normX = (j / (PULSAR_COLS - 1)) * 2 - 1;
-            const envelope = gaussian(normX, 0.30);
+            const envelope = gaussian(normX, 0.32);
 
             // Organic telemetry harmonics across each column
-            const harmonic = Math.sin(j * 0.38 + (now || 0) * 0.0025 + r * 0.42) * 0.28
-                           + Math.cos(j * 0.72 - (now || 0) * 0.0018 + r * 0.6) * 0.18;
+            const harmonic = Math.sin(j * 0.32 + (now || 0) * 0.0025 + r * 0.38) * 0.28
+                           + Math.cos(j * 0.64 - (now || 0) * 0.0018 + r * 0.55) * 0.18;
             const peakActivity = Math.max(0, bandEnergy * 1.4 + harmonic * bandEnergy);
-            const amp = peakActivity * 84 * (0.85 + smoothBass * 0.9) * envelope * vizFade;
+            // Calibrate peak amplitude so peaks never get cut off at the top
+            const amp = peakActivity * 68 * (0.85 + smoothBass * 0.8) * envelope * vizFade;
 
             const px = startX + j * colW;
             const py = baseY - amp;
             ridgePts.push({ px, py, amp, normX });
           }
 
-          // Occlusion mask: solid dark fill under this ridge to block characters behind it
-          ctx.beginPath();
-          ctx.moveTo(ridgePts[0].px, baseY + 6);
-          for (let j = 0; j < ridgePts.length; j++) {
-            ctx.lineTo(ridgePts[j].px, ridgePts[j].py);
-          }
-          ctx.lineTo(ridgePts[ridgePts.length - 1].px, baseY + 6);
-          ctx.closePath();
-          ctx.fillStyle = `rgba(17, 17, 17, ${(0.94 * vizFade).toFixed(3)})`;
-          ctx.fill();
-
-          // Render ASCII characters along the ridge contour
+          // Render ASCII characters along the ridge contour directly on the canvas without artificial occlusion boxes
           for (let j = 0; j < ridgePts.length; j++) {
             const pt = ridgePts[j];
             // Fade the flat outer wings so the ridge edges dissolve organically into the canvas
