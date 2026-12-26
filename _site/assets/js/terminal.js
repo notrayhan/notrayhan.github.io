@@ -19,6 +19,7 @@
     'projects.md': [
       '- chesticles: chess coach cli and agent skill -> https://github.com/notrayhan/chesticles',
       '- ditto: authentic voice correspondence skill -> https://github.com/notrayhan/ditto',
+      '- deadlock recommender: match classifier and counter-item engine -> https://github.com/notrayhan/Deadlock-Item-Counter-Recommender',
       '- ollama-mcp: python stdio mcp server for local ollama -> https://github.com/notrayhan/ollama-mcp',
       '- disk-audit: read-only rust cli -> https://github.com/notrayhan/disk-audit',
       '- reverie: full-stack spotify room player -> https://github.com/notrayhan/reverie',

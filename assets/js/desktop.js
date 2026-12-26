@@ -40,6 +40,17 @@
         ' [status    ] copy-ready Turn 1',
       ].join('\n'),
     },
+    'deadlock-recommender': {
+      title: 'deadlock recommender · preview',
+      caption: 'match data pipeline and classifier for situational counter-items',
+      ascii: [
+        ' python -m recommender --hero haze --vs pocket',
+        ' [dataset ] 1,200 match records (valve api)',
+        ' [model   ] random forest classifier (acc: 81%)',
+        ' [counters] knockdown (46%), curse (32%)',
+        ' [build   ] active re-rank: completed',
+      ].join('\n'),
+    },
     'ollama-mcp': {
       title: 'ollama-mcp · preview',
       caption: 'stdio mcp bridge for local ollama (retired after moving to opencode v2)',

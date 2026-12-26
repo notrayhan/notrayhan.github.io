@@ -16,6 +16,14 @@
     "stack": "markdown · agent skill · stylometry · cross-agent"
   },
   {
+    "id": "deadlock-recommender",
+    "title": "deadlock recommender",
+    "link": "https://github.com/notrayhan/Deadlock-Item-Counter-Recommender",
+    "description": "match data pipeline and classifier that ingests live match history and recommends situational counter-item builds for deadlock heroes.",
+    "human": "built while grinding deadlock and needing a final project for intro to ai. it parses match data to help beginners learn what counter-items people actually buy for their matchup.",
+    "stack": "python · pandas · scikit-learn · deadlock api"
+  },
+  {
     "id": "ollama-mcp",
     "title": "ollama-mcp",
     "link": "https://github.com/notrayhan/ollama-mcp",
