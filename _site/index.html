@@ -360,7 +360,7 @@
                                     
                                 </div>
                                 <p class="proj-desc">read-only rust cli that scans drives across platforms, checks live os state, and classifies files as safe, check_first, or keep.</p>
-                                <p class="proj-human">built because sorting drives in windirstat and researching folder safety is tedious. this cli automates triage, with plans to auto-reorganize workspaces.</p>
+                                <p class="proj-human">built because clicking around windirstat and looking up unknown folders by hand is slow. this classifies junk and cache directories in one terminal scan.</p>
                                 <p class="proj-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -370,7 +370,7 @@
                                     
                                 </div>
                                 <p class="proj-desc">full-stack spotify player in an interactive room interface with playback controls, search, and a sqlite tracker that logs real listening time.</p>
-                                <p class="proj-human">wanted an internetbedroom-style space people actually use daily, though spotify oauth friction and hosting costs kept it a personal experiment.</p>
+                                <p class="proj-human">built as an explorable music room with friends in mind. keeping up with spotify auth shifts and hosting costs turned it into a fun weekend experiment.</p>
                                 <p class="proj-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </div>
                         
@@ -399,8 +399,8 @@
                 </div>
             </div>
             <div class="win-body">
-                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">self-hosted ai agent server &amp; 4-node tailscale mesh linking windows, mac, linux, and ios into an open personal ecosystem with zero open ports.</p>
-                <p class="homelab-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me an apple-style connected setup without buying into one ecosystem.</p>
+                <p style="margin-top: 0; font-size: 12px; color: var(--text-soft);">4-node private tailscale network connecting my desktop, macbook, pi, and phone so i can code with agents from anywhere.</p>
+                <p class="homelab-human">built because i wanted to pick up the exact same terminal sessions, browser automation, and local models whether i&#39;m on my desktop at home or on my laptop in a coffee shop.</p>
                 <table class="mesh-table">
                     <thead>
                         <tr>
@@ -449,13 +449,13 @@
                 </table>
                 <ul class="exp-bullets">
                     
-                        <li>workstation (ryzen 7 3800x, 32 gb ram, rx 9060 xt) migrated to nvme for snappy headless wsl2, with wake-on-lan and sunshine game streaming</li>
+                        <li>desktop (ryzen 7 3800x, rx 9060 xt) runs headless wsl2 as the primary dev box, with wake-on-lan via the pi and sunshine for remote streaming</li>
                     
-                        <li>pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss</li>
+                        <li>raspberry pi 3 runs network-wide pi-hole dns and sends wake-on-lan magic packets to turn on the main desktop</li>
                     
-                        <li>centralized opencode v2 on headless wsl2 so desktop, web, and phone share one session store, per-repo agents.md, and real logged-in browser automation via opencode browse</li>
+                        <li>opencode runs centrally on the desktop so phone, laptop, and web client all share the same sessions and history</li>
                     
-                        <li>swaps between local models (qwen/gemma via ollama) and cloud apis (deepseek, gemini) on the fly to dodge single-provider lock-in and quota walls</li>
+                        <li>runs small jobs on local ollama models (qwen, gemma) and routes larger tasks to cloud apis to balance speed and api costs</li>
                     
                         <li>retired my custom ollama-mcp bridge after realizing opencode handles local ollama discovery and routing natively</li>
                     
@@ -746,7 +746,7 @@
                                     
                                 </div>
                                 <p class="plain-entry-desc">read-only rust cli that scans drives across platforms, checks live os state, and classifies files as safe, check_first, or keep.</p>
-                                <p class="plain-entry-human">built because sorting drives in windirstat and researching folder safety is tedious. this cli automates triage, with plans to auto-reorganize workspaces.</p>
+                                <p class="plain-entry-human">built because clicking around windirstat and looking up unknown folders by hand is slow. this classifies junk and cache directories in one terminal scan.</p>
                                 <p class="plain-entry-stack">rust · cli · json · cross-platform · <a href="https://github.com/notrayhan/disk-audit" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -756,7 +756,7 @@
                                     
                                 </div>
                                 <p class="plain-entry-desc">full-stack spotify player in an interactive room interface with playback controls, search, and a sqlite tracker that logs real listening time.</p>
-                                <p class="plain-entry-human">wanted an internetbedroom-style space people actually use daily, though spotify oauth friction and hosting costs kept it a personal experiment.</p>
+                                <p class="plain-entry-human">built as an explorable music room with friends in mind. keeping up with spotify auth shifts and hosting costs turned it into a fun weekend experiment.</p>
                                 <p class="plain-entry-stack">next.js · typescript · sqlite · spotify sdk · <a href="https://github.com/notrayhan/reverie" target="_blank" rel="noopener noreferrer">github</a></p>
                             </li>
                         
@@ -778,8 +778,8 @@
 
                 <section id="plain-homelab" class="plain-section">
                     <h2 class="plain-title">homelab</h2>
-                    <p class="plain-entry-desc" style="margin-top: 0;">self-hosted ai agent server &amp; 4-node tailscale mesh linking windows, mac, linux, and ios into an open personal ecosystem with zero open ports.</p>
-                    <p class="plain-entry-human">started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me an apple-style connected setup without buying into one ecosystem.</p>
+                    <p class="plain-entry-desc" style="margin-top: 0;">4-node private tailscale network connecting my desktop, macbook, pi, and phone so i can code with agents from anywhere.</p>
+                    <p class="plain-entry-human">built because i wanted to pick up the exact same terminal sessions, browser automation, and local models whether i&#39;m on my desktop at home or on my laptop in a coffee shop.</p>
                     <div class="plain-table-wrap">
                         <table class="plain-mesh-table">
                             <thead>
@@ -825,13 +825,13 @@
                     </div>
                     <ul class="plain-job-bullets">
                         
-                            <li>workstation (ryzen 7 3800x, 32 gb ram, rx 9060 xt) migrated to nvme for snappy headless wsl2, with wake-on-lan and sunshine game streaming</li>
+                            <li>desktop (ryzen 7 3800x, rx 9060 xt) runs headless wsl2 as the primary dev box, with wake-on-lan via the pi and sunshine for remote streaming</li>
                         
-                            <li>pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss</li>
+                            <li>raspberry pi 3 runs network-wide pi-hole dns and sends wake-on-lan magic packets to turn on the main desktop</li>
                         
-                            <li>centralized opencode v2 on headless wsl2 so desktop, web, and phone share one session store, per-repo agents.md, and real logged-in browser automation via opencode browse</li>
+                            <li>opencode runs centrally on the desktop so phone, laptop, and web client all share the same sessions and history</li>
                         
-                            <li>swaps between local models (qwen/gemma via ollama) and cloud apis (deepseek, gemini) on the fly to dodge single-provider lock-in and quota walls</li>
+                            <li>runs small jobs on local ollama models (qwen, gemma) and routes larger tasks to cloud apis to balance speed and api costs</li>
                         
                             <li>retired my custom ollama-mcp bridge after realizing opencode handles local ollama discovery and routing natively</li>
                         
@@ -855,6 +855,6 @@
     <script src="/assets/js/audio.js?v=13"></script>
     <script src="/assets/js/mesh-bg.js?v=39"></script>
     <script src="/assets/js/desktop.js?v=17"></script>
-    <script src="/assets/js/terminal.js?v=16"></script>
+    <script src="/assets/js/terminal.js?v=17"></script>
 </body>
 </html>

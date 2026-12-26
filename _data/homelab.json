@@ -1,11 +1,11 @@
 {
-  "summary": "self-hosted ai agent server & 4-node tailscale mesh linking windows, mac, linux, and ios into an open personal ecosystem with zero open ports.",
-  "human": "started out wanting a dev workspace i can reach from anywhere with all my agents and context ready. linking windows, macos, linux, and ios with open-source tools gives me an apple-style connected setup without buying into one ecosystem.",
+  "summary": "4-node private tailscale network connecting my desktop, macbook, pi, and phone so i can code with agents from anywhere.",
+  "human": "built because i wanted to pick up the exact same terminal sessions, browser automation, and local models whether i'm on my desktop at home or on my laptop in a coffee shop.",
   "notes": [
-    "workstation (ryzen 7 3800x, 32 gb ram, rx 9060 xt) migrated to nvme for snappy headless wsl2, with wake-on-lan and sunshine game streaming",
-    "pi 3 jump host runs pi-hole v6 dnssec; recovered a corrupted debian boot kernel (kernel8.img) in place with zero data loss",
-    "centralized opencode v2 on headless wsl2 so desktop, web, and phone share one session store, per-repo agents.md, and real logged-in browser automation via opencode browse",
-    "swaps between local models (qwen/gemma via ollama) and cloud apis (deepseek, gemini) on the fly to dodge single-provider lock-in and quota walls",
+    "desktop (ryzen 7 3800x, rx 9060 xt) runs headless wsl2 as the primary dev box, with wake-on-lan via the pi and sunshine for remote streaming",
+    "raspberry pi 3 runs network-wide pi-hole dns and sends wake-on-lan magic packets to turn on the main desktop",
+    "opencode runs centrally on the desktop so phone, laptop, and web client all share the same sessions and history",
+    "runs small jobs on local ollama models (qwen, gemma) and routes larger tasks to cloud apis to balance speed and api costs",
     "retired my custom ollama-mcp bridge after realizing opencode handles local ollama discovery and routing natively"
   ],
   "nodes": [
