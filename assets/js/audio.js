@@ -137,7 +137,7 @@
         audioEnergy.mid = midSum / 14;
         audioEnergy.bins = freqData;
 
-        // Logarithmic-ish frequency spread across the 10 deck bars
+        // Animate the 10 segmented LED bars
         for (let i = 0; i < bars.length; i++) {
           const start = Math.floor(Math.pow(i / bars.length, 1.55) * usable);
           const end = Math.max(start + 1, Math.floor(Math.pow((i + 1) / bars.length, 1.55) * usable));

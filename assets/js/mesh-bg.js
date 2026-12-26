@@ -141,7 +141,10 @@
     const glitchStep = Math.floor(now / 110);
 
     const isMobile = width < 640;
-    const maxAmp = isMobile ? 12 : 20;
+    // Dynamic headroom: calm base for verses, explosive surge when the track drops hard
+    const baseAmp = isMobile ? 8 : 12;
+    const bassPunch = Math.pow(Math.max(0, smoothBass), 1.8) * (isMobile ? 12 : 20);
+    const dynamicMaxAmp = baseAmp + bassPunch;
 
     for (let i = 0; i < mapParticles.length; i++) {
       const p = mapParticles[i];
@@ -152,17 +155,20 @@
       let isExcited = false;
       let amp = 0;
 
-      // 1. Audio-reactive Joy Division topography modulation (smooth analog elevation)
+      // 1. Audio-reactive Joy Division topography modulation (explosive dynamic response)
       if (!prefersReducedMotion && vizFade > 0.001) {
-        // Frequency mapping: spread smoothed FFT bins across longitudes
+        // Musical frequency mapping across longitudes
         const normC = p.c / 117;
-        const binIdx = Math.min(47, Math.floor(normC * 48));
-        const bandEnergy = SMOOTH_BINS[binIdx];
+        const binIdx = Math.min(24, Math.floor(Math.sin(normC * Math.PI) * 14 + normC * 10));
+        const bandEnergy = SMOOTH_BINS[Math.max(0, binIdx)];
 
-        // Telemetry harmonics across rows and columns
-        const harmonic = Math.sin(p.c * 0.22 + now * 0.0022 + p.r * 0.35) * 0.18;
-        const activity = Math.max(0, bandEnergy * 1.35 + harmonic * bandEnergy + smoothBass * 0.22);
-        amp = activity * maxAmp * vizFade;
+        // Traveling wave across continents
+        const wave = Math.sin(p.c * 0.22 + now * 0.0016 + p.r * 0.35);
+        const crestFactor = Math.pow(Math.max(0, (wave + 1) * 0.5), 2.0);
+
+        // Dynamic activity: punchy response to bass drops & guitar swells
+        const activity = bandEnergy * 0.25 + (bandEnergy * crestFactor * 0.85) + (smoothBass * crestFactor * 0.65);
+        amp = Math.max(0, activity * dynamicMaxAmp * vizFade);
 
         // Concentric sonar pulse from the 3 lived station pins (Seattle, Athlone, Jakarta)
         let minPinDist = 999;
@@ -173,14 +179,23 @@
           const d = Math.hypot(dc, dr);
           if (d < minPinDist) minPinDist = d;
         }
-        const pulse = Math.sin(minPinDist * 0.52 - now * 0.0038);
-        const pulseGlow = Math.max(0, pulse) * smoothBass * 0.22 * vizFade;
+        const pulse = Math.sin(minPinDist * 0.50 - now * 0.0035);
+        const pulseGlow = Math.max(0, pulse) * Math.pow(smoothBass, 1.5) * 0.38 * vizFade;
 
         py = p.oy - amp;
+
+        // Joy Division peak crests: erupt into '^' when the track surges
+        if (!p.isPin && amp > 3.0) {
+          if (amp > dynamicMaxAmp * 0.70) {
+            ch = '^';
+          } else if (amp > dynamicMaxAmp * 0.42 && p.ch !== '#') {
+            ch = '+';
+          }
+        }
       }
 
-      // Base opacity + elevation boost
-      const elevationBoost = (amp / maxAmp) * 0.32;
+      // Base opacity + dynamic elevation boost
+      const elevationBoost = (amp / dynamicMaxAmp) * 0.28;
       let alpha = 0.24 + elevationBoost;
 
       // 2. Retro CRT mouse interaction: gentle phosphor beam excitation & stepped glyph decode
@@ -202,7 +217,7 @@
       }
 
       // 3. Smooth continuous color cross-fade (0 = base phosphor, 1 = bright phosphor)
-      const colorFactor = Math.min(1, Math.max(0, (amp / maxAmp) * 0.55 + (isExcited ? 0.70 : 0) + vizFade * 0.45));
+      const colorFactor = Math.min(1, Math.max(0, (amp / dynamicMaxAmp) * 0.55 + (isExcited ? 0.70 : 0) + vizFade * 0.45));
       const r = Math.round(baseR + (brightR - baseR) * colorFactor);
       const g = Math.round(baseG + (brightG - baseG) * colorFactor);
       const b = Math.round(baseB + (brightB - baseB) * colorFactor);
@@ -236,18 +251,21 @@
     const energy = window.retroAudio?.getEnergy?.() || { active: false, bass: 0, mid: 0, bins: null };
     const targetFade = energy.active && !staticPass ? 1 : 0;
     // Gentle analog fade rate (smooth ~400ms decay when paused)
-    const fadeRate = energy.active ? 4.0 : 2.4;
+    const fadeRate = energy.active ? 4.5 : 2.4;
     vizFade += (targetFade - vizFade) * Math.min(1, fadeRate * dt);
     if (vizFade < 0.002) vizFade = 0;
-    smoothBass += (energy.bass * vizFade - smoothBass) * Math.min(1, 8 * dt);
-    smoothMid += (energy.mid * vizFade - smoothMid) * Math.min(1, 8 * dt);
 
-    // Smooth FFT bin tracking with fast attack and gentle analog decay
+    // Punchy bass attack, smooth musical decay
+    const bassSpeed = (energy.bass * vizFade > smoothBass) ? 22 : 6;
+    smoothBass += (energy.bass * vizFade - smoothBass) * Math.min(1, bassSpeed * dt);
+    smoothMid += (energy.mid * vizFade - smoothMid) * Math.min(1, 10 * dt);
+
+    // Smooth FFT bin tracking with fast punchy attack (24) and analog decay (4.8)
     const bins = energy.bins;
     const usable = bins ? Math.min(bins.length, 48) : 0;
     for (let b = 0; b < 48; b++) {
       const target = (energy.active && b < usable) ? (bins[b] / 255) : 0;
-      const speed = target > SMOOTH_BINS[b] ? 14 : 4.5;
+      const speed = target > SMOOTH_BINS[b] ? 24 : 4.8;
       SMOOTH_BINS[b] += (target - SMOOTH_BINS[b]) * Math.min(1, speed * dt);
     }
 
