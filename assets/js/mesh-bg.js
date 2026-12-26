@@ -267,13 +267,11 @@
         const waveWidth = isMobileScreen ? Math.max(260, width - 24) : Math.max(300, width - 96);
         const colW = waveWidth / activeCols;
 
-        // Keep ridges comfortably framed between the header/mobile-bar and bottom taskbar/deck
-        const topBound = isMobileScreen ? 56 : 92;
-        const bottomOffset = isMobileScreen ? 180 : 160;
-        const availableHeight = Math.max(220, height - bottomOffset);
-        const rowSpacing = Math.min(15, Math.max(7, availableHeight / activeRows));
+        // Center visualizer vertically across the viewport taking peak amplitude into account
+        const maxPeak = isMobileScreen ? 44 : 68;
+        const totalBlockH = (activeRows * rowSpacing) + maxPeak * 0.7;
         const startX = Math.round((width - waveWidth) * 0.5);
-        const startY = Math.round(topBound + (availableHeight - (activeRows * rowSpacing)) * 0.5);
+        const startY = Math.round((height - totalBlockH) * 0.5 + maxPeak * 0.7);
 
         const fontSize = Math.max(8, Math.min(13, Math.round(colW * 1.15)));
         ctx.save();
