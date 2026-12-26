@@ -40,6 +40,7 @@
       'instagram: https://www.instagram.com/notrayhan/',
       'music:     https://linktr.ee/whatnowaudio',
     ].join('\n'),
+    'resume.pdf': '[binary file: application/pdf] -> type "resume" to open in a new tab',
   };
 
   const COMMANDS = [
@@ -48,6 +49,7 @@
     'cat',
     'whoami',
     'open',
+    'resume',
     'tailscale',
     'accent',
     'plain',
@@ -123,6 +125,7 @@
           '  cat <file>        print a file',
           '  whoami            short intro',
           '  open <window>     open: ' + WINDOWS.join(', '),
+          '  resume            open candidate resume (/resume.pdf)',
           '  tailscale status  show sanitized ascii mesh map',
           '  tailscale ping    simulate a loose ping to a mesh node',
           '  accent <name>     switch palette: ' + ACCENTS.join(', '),
@@ -158,6 +161,16 @@
       case 'whoami':
         appendLine(output, 'rayhan — csse student @ uw bothell, prev. swe intern @ ericsson (est), homelab tinkerer.');
         break;
+
+      case 'resume': {
+        appendLine(output, 'fetching /resume.pdf... [opened in new tab]', 'is-ok');
+        window.retroAudio?.confirm();
+        const win = window.open('/resume.pdf', '_blank');
+        if (!win) {
+          appendLine(output, 'popup blocked. direct link: /resume.pdf', 'is-warn');
+        }
+        break;
+      }
 
       case 'open': {
         const winId = arg.toLowerCase();

@@ -21,70 +21,170 @@
     chesticles: {
       title: 'chesticles · preview',
       caption: 'chess coach cli and agent skill with stockfish pattern analysis',
-      ascii: [
-        ' ./chesticles run --user rayhan',
-        ' [blunder] move 14: e5 hung (-3.2)',
-        '   best: 14... Nf6 (+0.4)',
-        ' [pattern] 4 hung bishops in nov',
-        ' [report ] reports/rayhan.html',
-      ].join('\n'),
+      frames: [
+        [
+          ' > chesticles run --user rayhan',
+          ' connecting to chess.com api...',
+          ' fetching recent rated blitz games...',
+        ].join('\n'),
+        [
+          ' > chesticles run --user rayhan',
+          ' [fetch   ] 142 rated blitz games found',
+          ' [analysis] depth 18: 4,820 ply [========  ] 68%',
+        ].join('\n'),
+        [
+          ' > chesticles run --user rayhan',
+          ' [blunder ] move 14: e5 hung (-3.2)',
+          '   best: 14... Nf6 (+0.4)',
+          ' [pattern ] 4 hung bishops in nov',
+        ].join('\n'),
+        [
+          ' > chesticles run --user rayhan',
+          ' [blunder ] move 14: e5 hung (-3.2)',
+          '   best: 14... Nf6 (+0.4)',
+          ' [pattern ] 4 hung bishops in nov',
+          ' [report  ] reports/rayhan.html (ready)',
+        ].join('\n'),
+      ],
     },
     ditto: {
       title: 'ditto · preview',
       caption: 'agent skill that drafts email and outreach in your measured voice',
-      ascii: [
-        ' ditto run --check draft.txt',
-        ' [stylometry] length: 64w (inquiry: 35-65w)',
-        ' [opener    ] "I wanted to send a quick note"',
-        ' [filler    ] 0 banned pleasantries',
-        ' [status    ] copy-ready Turn 1',
-      ].join('\n'),
+      frames: [
+        [
+          ' > ditto check draft.txt',
+          ' scanning outreach draft...',
+        ].join('\n'),
+        [
+          ' > ditto check draft.txt',
+          ' [stylometry] length: 52w (inquiry: 35-65w)',
+          ' [opener    ] "I wanted to send a quick note"',
+        ].join('\n'),
+        [
+          ' > ditto check draft.txt',
+          ' [stylometry] length: 52w (inquiry: 35-65w)',
+          ' [opener    ] "I wanted to send a quick note"',
+          ' [filler    ] 0 banned pleasantries',
+          ' [sign-off  ] "Rayhan" (verified)',
+        ].join('\n'),
+        [
+          ' > ditto check draft.txt',
+          ' [stylometry] length: 52w (inquiry: 35-65w)',
+          ' [opener    ] "I wanted to send a quick note"',
+          ' [filler    ] 0 banned pleasantries',
+          ' [status    ] copy-ready Turn 1',
+        ].join('\n'),
+      ],
     },
     'deadlock-recommender': {
       title: 'deadlock recommender · preview',
       caption: 'match data pipeline and classifier for situational counter-items',
-      ascii: [
-        ' python -m recommender --hero haze --vs pocket',
-        ' [dataset ] 1,200 match records (valve api)',
-        ' [model   ] random forest classifier (acc: 81%)',
-        ' [counters] knockdown (46%), curse (32%)',
-        ' [build   ] active re-rank: completed',
-      ].join('\n'),
+      frames: [
+        [
+          ' > python -m recommender --hero haze --vs pocket',
+          ' querying valve match telemetry api...',
+        ].join('\n'),
+        [
+          ' > python -m recommender --hero haze --vs pocket',
+          ' [dataset ] 1,200 match records loaded',
+          ' [features] grouped 150+ items by role & type',
+        ].join('\n'),
+        [
+          ' > python -m recommender --hero haze --vs pocket',
+          ' [dataset ] 1,200 match records loaded',
+          ' [model   ] random forest classifier (acc: 81%)',
+          ' [counters] knockdown (46%), curse (32%)',
+        ].join('\n'),
+        [
+          ' > python -m recommender --hero haze --vs pocket',
+          ' [dataset ] 1,200 match records loaded',
+          ' [model   ] random forest classifier (acc: 81%)',
+          ' [counters] knockdown (46%), curse (32%)',
+          ' [build   ] active counter re-rank: completed',
+        ].join('\n'),
+      ],
     },
     'ollama-mcp': {
       title: 'ollama-mcp · preview',
-      caption: 'stdio mcp bridge for local ollama (retired after moving to opencode v2)',
-      ascii: [
-        'agy / grok',
-        '  --(stdio mcp)--> server.py',
-        '  ask_local(path, model="qwen")',
-        '    reads file straight off disk',
-        '  qwen3.5:9b  logs / diffs / regex',
-        '  gemma4:12b  single-file reasoning',
-      ].join('\n'),
+      caption: 'stdio mcp bridge for local ollama models',
+      frames: [
+        [
+          ' > python -m ollama_mcp --transport stdio',
+          ' initializing stdio json-rpc 2.0 handshake...',
+        ].join('\n'),
+        [
+          ' > python -m ollama_mcp --transport stdio',
+          ' [mcp    ] connected via stdio',
+          ' [ollama ] ping localhost:11434 -> 200 OK',
+        ].join('\n'),
+        [
+          ' > python -m ollama_mcp --transport stdio',
+          ' [ollama ] models found: qwen2.5:7b, gemma2:9b',
+          ' [tools  ] registered: ask_local, list_models',
+        ].join('\n'),
+        [
+          ' > python -m ollama_mcp --transport stdio',
+          ' [ollama ] models found: qwen2.5:7b, gemma2:9b',
+          ' [tools  ] registered: ask_local, list_models',
+          ' [bridge ] ready for opencode & claude code sessions',
+        ].join('\n'),
+      ],
     },
     'disk-audit': {
       title: 'disk-audit · preview',
       caption: 'read-only rust cli with risk labels: safe, check_first, keep',
-      ascii: [
-        'disk-audit scan /home --top 3',
-        '[keep       ] cache/models   4.2 GB',
-        '[check_first] Downloads/iso  2.8 GB',
-        '[safe       ] .cache/pip     640 MB',
-        'read_only: true | checks: ok',
-      ].join('\n'),
+      frames: [
+        [
+          ' > disk-audit scan /home --fast',
+          ' traversing mounted directory nodes...',
+        ].join('\n'),
+        [
+          ' > disk-audit scan /home --fast',
+          ' [scanner ] parsed 48,200 directories in 34ms',
+          ' [triage  ] evaluating heuristics...',
+        ].join('\n'),
+        [
+          ' > disk-audit scan /home --fast',
+          ' [keep       ] cache/models   4.2 GB',
+          ' [check_first] Downloads/iso  2.8 GB',
+          ' [safe       ] .cache/pip     640 MB',
+        ].join('\n'),
+        [
+          ' > disk-audit scan /home --fast',
+          ' [keep       ] cache/models   4.2 GB',
+          ' [check_first] Downloads/iso  2.8 GB',
+          ' [safe       ] .cache/pip     640 MB',
+          ' [status     ] read_only: true | zero mutation',
+        ].join('\n'),
+      ],
     },
     reverie: {
       title: 'reverie · preview',
       caption: 'explorable room spotify player with sqlite listening-time tracker',
-      ascii: [
-        ' +-------------------------+',
-        ' |  (o) turntable  [shelf] |',
-        ' |                         |',
-        ' |  [pc: stats]  sqlite db |',
-        ' +-------------------------+',
-        ' sampling: 1Hz (seeks ignored)',
-      ].join('\n'),
+      frames: [
+        [
+          ' > reverie dev',
+          ' mounting 3d interactive room scene...',
+        ].join('\n'),
+        [
+          ' > reverie dev',
+          ' [room   ] 3d canvas scene mounted (three.js)',
+          ' [auth   ] authenticating spotify sdk session...',
+        ].join('\n'),
+        [
+          ' > reverie dev',
+          ' [spotify] stream connected: "Dirty Laundry" - What Now',
+          ' [sqlite ] logging active listening time (1Hz)',
+        ].join('\n'),
+        [
+          ' > reverie dev',
+          '  +-------------------------+',
+          '  |  (o) turntable  [shelf] |',
+          '  |  [pc: stats]  sqlite db |',
+          '  +-------------------------+',
+          ' [ready  ] localhost:3000 online',
+        ].join('\n'),
+      ],
     },
     whatnow: {
       title: 'what now · band photo',
@@ -98,7 +198,8 @@
   let bootTimers = [];
   let bootFinishCleanup = null;
   let windowsMap = {};
-  let activeMobileId = 'experience';
+  let activeMobileId = 'about';
+  let activePreviewTimer = null;
   let applyAccentFn = () => {};
 
   function isMobile() {
@@ -113,21 +214,22 @@
     const availW = Math.max(vw - leftOffset - rightMargin, 320);
 
     const gap = 16;
-    const aboutW = Math.min(460, Math.floor(availW * 0.44));
+    // About on left, Terminal on right side-by-side
+    const aboutW = Math.min(420, Math.max(320, Math.floor(availW * 0.42)));
+    const termW = Math.min(560, Math.max(340, availW - aboutW - gap));
+    const termX = Math.min(leftOffset + aboutW + gap, Math.max(vw - termW - 18, leftOffset));
     const expW = Math.min(620, Math.max(420, Math.floor(availW * 0.52)));
-    const termW = Math.min(560, Math.max(340, availW - expW - gap));
-    const termX = Math.min(leftOffset + expW + gap, Math.max(vw - termW - 18, leftOffset));
 
     return {
-      about: { x: leftOffset, y: 26, w: aboutW, h: Math.min(310, vh - 80), open: false },
+      about: { x: leftOffset, y: 32, w: aboutW, h: Math.min(350, vh - 90), open: true },
       terminal: {
         x: termX,
-        y: 68,
+        y: 32,
         w: termW,
-        h: Math.min(430, vh - 140),
+        h: Math.min(440, vh - 120),
         open: true,
       },
-      experience: { x: leftOffset, y: 48, w: expW, h: Math.min(520, vh - 80), open: true },
+      experience: { x: leftOffset, y: 48, w: expW, h: Math.min(520, vh - 80), open: false },
       projects: { x: Math.min(200, Math.max(vw - 680, 114)), y: 54, w: Math.min(680, availW), h: Math.min(540, vh - 84), open: false },
       homelab: { x: Math.min(220, Math.max(vw - 680, 114)), y: 52, w: Math.min(660, availW), h: Math.min(540, vh - 76), open: false },
       contact: { x: Math.min(260, Math.max(vw - 420, 114)), y: 112, w: Math.min(400, availW), h: Math.min(320, vh - 140), open: false },
@@ -217,6 +319,7 @@
     target.classList.add('is-closed');
     target.classList.remove('is-focused', 'is-minimized', 'is-mobile-active');
     if (activeMobileId === id) activeMobileId = null;
+    if (id === 'projects') clearActivePreviewTimer();
     syncTaskbar();
   }
 
@@ -233,7 +336,7 @@
         win.classList.remove('is-minimized', 'is-focused');
       }
     }
-    focusWindow('experience');
+    focusWindow('about');
   }
 
   function makeDraggable(win) {
@@ -281,6 +384,10 @@
     try {
       localStorage.setItem(MODE_KEY, next);
     } catch (_) {}
+
+    if (next === 'plain') {
+      clearActivePreviewTimer();
+    }
 
     const plainBtn = document.getElementById('plain-toggle');
     if (plainBtn) {
@@ -487,12 +594,20 @@
     });
   }
 
+  function clearActivePreviewTimer() {
+    if (activePreviewTimer) {
+      clearInterval(activePreviewTimer);
+      activePreviewTimer = null;
+    }
+  }
+
   function initProjectPreviews() {
     const items = Array.from(document.querySelectorAll('.proj-item[data-preview]'));
     const slot = document.getElementById('proj-preview-slot');
     if (!items.length || !slot) return;
 
     function showPreview(key, activeItem) {
+      clearActivePreviewTimer();
       const data = PREVIEWS[key];
       if (!data) return;
       for (const item of items) {
@@ -511,6 +626,32 @@
         img.alt = data.alt || data.title;
         img.className = 'proj-preview-art';
         slot.appendChild(img);
+      } else if (data.frames && data.frames.length) {
+        const pre = document.createElement('pre');
+        pre.className = 'proj-preview-ascii';
+        slot.appendChild(pre);
+
+        if (prefersReducedMotion) {
+          pre.textContent = data.frames[data.frames.length - 1];
+        } else {
+          let frameIdx = 0;
+          let holdCount = 0;
+          pre.textContent = data.frames[0];
+          activePreviewTimer = setInterval(() => {
+            if (frameIdx < data.frames.length - 1) {
+              frameIdx++;
+              pre.textContent = data.frames[frameIdx];
+            } else {
+              holdCount++;
+              // Hold completed terminal report for 5 ticks (~1.7s) before looping
+              if (holdCount > 5) {
+                holdCount = 0;
+                frameIdx = 0;
+                pre.textContent = data.frames[0];
+              }
+            }
+          }, 340);
+        }
       } else if (data.ascii) {
         const pre = document.createElement('pre');
         pre.className = 'proj-preview-ascii';
@@ -793,12 +934,18 @@
       });
     }
 
+    // Check URL parameters and hash for direct plain mode routing
+    const urlParams = new URLSearchParams(window.location.search);
+    const directPlain = urlParams.has('plain') || urlParams.get('mode') === 'plain' || window.location.hash === '#plain';
+
     // Restore persisted view mode before boot check
-    let savedMode = 'os';
-    try {
-      const val = localStorage.getItem(MODE_KEY);
-      if (val === 'plain' || val === 'os') savedMode = val;
-    } catch (_) {}
+    let savedMode = directPlain ? 'plain' : 'os';
+    if (!directPlain) {
+      try {
+        const val = localStorage.getItem(MODE_KEY);
+        if (val === 'plain' || val === 'os') savedMode = val;
+      } catch (_) {}
+    }
 
     resetDesktop();
     setMode(savedMode);

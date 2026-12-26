@@ -48,9 +48,9 @@
     <!-- Desktop OS Workspace -->
     <div id="desktop">
         <nav class="mobile-bar" aria-label="Windows">
-            <button type="button" class="mobile-tab" data-mobile-win="about">about</button>
+            <button type="button" class="mobile-tab is-active" data-mobile-win="about">about</button>
             <button type="button" class="mobile-tab" data-mobile-win="terminal">terminal</button>
-            <button type="button" class="mobile-tab is-active" data-mobile-win="experience">experience</button>
+            <button type="button" class="mobile-tab" data-mobile-win="experience">experience</button>
             <button type="button" class="mobile-tab" data-mobile-win="projects">projects</button>
             <button type="button" class="mobile-tab" data-mobile-win="homelab">homelab</button>
             <button type="button" class="mobile-tab" data-mobile-win="contact">contact</button>
@@ -92,7 +92,7 @@
         </div>
 
         <!-- Window: About -->
-        <section class="os-window is-closed" data-window="about" aria-label="About">
+        <section class="os-window is-mobile-active is-focused" data-window="about" aria-label="About">
             <div class="win-titlebar">
                 <span class="win-title"><span class="win-prompt-tag">~/</span>about.txt</span>
                 <div class="win-controls">
@@ -140,7 +140,7 @@
 
         <!-- Window: Experience -->
         {% set firstJob = experience[0] %}
-        <section class="os-window is-mobile-active" data-window="experience" aria-label="Experience">
+        <section class="os-window is-closed" data-window="experience" aria-label="Experience">
             <div class="win-titlebar">
                 <span class="win-title"><span class="win-prompt-tag">~/</span>experience.log</span>
                 <div class="win-controls">
@@ -533,7 +533,7 @@
 
     <script src="/assets/js/audio.js?v=20"></script>
     <script src="/assets/js/mesh-bg.js?v=51"></script>
-    <script src="/assets/js/desktop.js?v=18"></script>
-    <script src="/assets/js/terminal.js?v=17"></script>
+    <script src="/assets/js/desktop.js?v=19"></script>
+    <script src="/assets/js/terminal.js?v=18"></script>
 </body>
 </html>
