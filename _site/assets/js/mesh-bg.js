@@ -12,9 +12,6 @@
   let vizFade = 0;
   let smoothBass = 0;
   let smoothMid = 0;
-  const RING_PTS = 96;
-  const smoothRing = new Float32Array(RING_PTS);
-  const ringDraw = new Float32Array(RING_PTS);
   let rafId = 0;
   let meshRgb = '224, 108, 108';
   let meshBrightRgb = '240, 144, 144';
@@ -79,25 +76,6 @@
     canvas.height = Math.floor(height * dpr);
     ctx.setTransform(dpr, 0, 0, dpr, 0, 0);
 
-    // Infall stars for visualizer (26 stars spiraling into the black hole)
-    warpStars = Array.from({ length: 26 }, () => ({
-      angle: Math.random() * Math.PI * 2,
-      dist: 0.22 + Math.random() * 0.86,
-      speed: 0.0005 + Math.random() * 0.0008,
-      swirl: 0.0007 + Math.random() * 0.0011,
-      char: ['*', '+', ':', '.'][Math.floor(Math.random() * 4)],
-    }));
-
-    // Accretion disk particles (64 orbiting ASCII characters across 3 radii bands)
-    const DISK_GLYPHS = ['#', '%', '=', '*', '+', '~', '-', ':'];
-    diskParticles = Array.from({ length: 64 }, (_, idx) => ({
-      angle: (idx / 64) * Math.PI * 2 + Math.random() * 0.2,
-      radiusMult: 1.08 + Math.random() * 1.05,
-      speed: (0.0024 + Math.random() * 0.0028) * (Math.random() > 0.08 ? 1 : 1),
-      char: DISK_GLYPHS[idx % DISK_GLYPHS.length],
-      alpha: 0.35 + Math.random() * 0.55,
-    }));
-
     // Build interactive map character particle grid
     const cols = 118;
     const rows = 28;
@@ -158,7 +136,6 @@
 
     const cx = width * 0.5;
     const cy = height * 0.5;
-    const bhR = Math.min(width, height) * 0.20 + smoothBass * 18;
     const mouseRadius = 46;
     const mouseRadiusSq = mouseRadius * mouseRadius;
 
@@ -183,19 +160,6 @@
             const force = (1 - dist / mouseRadius) * 1.1;
             p.vx += (dxM / dist) * force;
             p.vy += (dyM / dist) * force;
-          }
-        }
-
-        // 3. Gravitational lensing pull toward black hole when music plays
-        if (vizFade > 0.05) {
-          const dxBH = cx - p.x;
-          const dyBH = cy - p.y;
-          const distBHSq = dxBH * dxBH + dyBH * dyBH;
-          if (distBHSq < (bhR * 2.2) * (bhR * 2.2) && distBHSq > 100) {
-            const distBH = Math.sqrt(distBHSq);
-            const grav = (1 - distBH / (bhR * 2.2)) * 0.9 * vizFade;
-            p.vx += (dxBH / distBH) * grav;
-            p.vy += (dyBH / distBH) * grav;
           }
         }
 
@@ -267,11 +231,14 @@
         const waveWidth = isMobileScreen ? Math.max(260, width - 24) : Math.max(300, width - 96);
         const colW = waveWidth / activeCols;
 
-        // Center visualizer vertically across the viewport taking peak amplitude into account
+        // Center visualizer vertically across the viewport taking peak amplitude into account with downward optical bias
         const maxPeak = isMobileScreen ? 44 : 68;
+        const availableHeight = Math.max(220, height - (isMobileScreen ? 180 : 160));
+        const rowSpacing = Math.min(15, Math.max(7, availableHeight / activeRows));
         const totalBlockH = (activeRows * rowSpacing) + maxPeak * 0.7;
+        const downwardBias = isMobileScreen ? 18 : 34;
         const startX = Math.round((width - waveWidth) * 0.5);
-        const startY = Math.round((height - totalBlockH) * 0.5 + maxPeak * 0.7);
+        const startY = Math.round((height - totalBlockH) * 0.5 + maxPeak * 0.7 + downwardBias);
 
         const fontSize = Math.max(8, Math.min(13, Math.round(colW * 1.15)));
         ctx.save();

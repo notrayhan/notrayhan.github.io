@@ -413,8 +413,8 @@ body.mode-os::after {
   display: flex;
   flex-direction: column;
   align-items: center;
-  gap: 5px;
-  padding: 8px 4px;
+  gap: 6px;
+  padding: 8px 4px 7px;
   background: rgba(17, 17, 17, 0.78);
   border: 1px solid transparent;
   color: var(--text);
@@ -422,12 +422,27 @@ body.mode-os::after {
   font-size: 11px;
   cursor: pointer;
   text-align: center;
+  user-select: none;
+  transition: background 0.1s ease, border-color 0.1s ease, color 0.1s ease;
 }
 
-.desktop-icon svg {
-  width: 22px;
-  height: 22px;
+.desktop-icon-badge {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-family: var(--font-mono);
+  font-size: 11px;
+  font-weight: 600;
+  letter-spacing: 0.5px;
   color: var(--green);
+  padding: 4px 6px;
+  background: rgba(10, 10, 10, 0.65);
+  border: 1px solid rgba(224, 108, 108, 0.35);
+  border-radius: 2px;
+  min-width: 52px;
+  height: 26px;
+  box-sizing: border-box;
+  text-shadow: 0 0 6px rgba(224, 108, 108, 0.4);
 }
 
 .desktop-icon:hover {
@@ -436,8 +451,14 @@ body.mode-os::after {
   color: #fff;
 }
 
-.desktop-icon:hover svg {
-  color: #f7e0e0;
+.desktop-icon:hover .desktop-icon-badge {
+  border-color: var(--purple-border);
+  color: #fff;
+  background: rgba(0, 0, 0, 0.75);
+}
+
+.desktop-icon:active {
+  transform: translateY(1px);
 }
 
 body.mode-os a.desktop-icon {

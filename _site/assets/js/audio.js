@@ -283,10 +283,12 @@
       });
     }
 
-    playBtn.addEventListener('click', () => {
+    playBtn.addEventListener('click', async () => {
       blip(440, 0.04, 0.025);
       const ctx = ensureContext();
-      if (ctx && ctx.state === 'suspended') ctx.resume().catch(() => {});
+      if (ctx && ctx.state === 'suspended') {
+        try { await ctx.resume(); } catch (_) {}
+      }
       if (audioEl.paused) {
         ensureGainNode();
         applyGainSmooth(isMuted ? 0 : currentVol);
@@ -303,15 +305,6 @@
     renderDeck();
   }
 
-  document.addEventListener('DOMContentLoaded', () => {
-    const sfxBtn = document.getElementById('sfx-toggle');
-    if (sfxBtn) {
-      sfxBtn.addEventListener('click', toggleSfx);
-      updateSfxButton();
-    }
-    initTapeDeck();
-  });
-
   window.retroAudio = {
     isSfxEnabled: () => sfxEnabled,
     toggleSfx,
@@ -321,4 +314,13 @@
     getEnergy: () => ({ active: false, bass: 0, mid: 0, bins: null }),
     blip,
   };
+
+  document.addEventListener('DOMContentLoaded', () => {
+    const sfxBtn = document.getElementById('sfx-toggle');
+    if (sfxBtn) {
+      sfxBtn.addEventListener('click', toggleSfx);
+      updateSfxButton();
+    }
+    initTapeDeck();
+  });
 })();
