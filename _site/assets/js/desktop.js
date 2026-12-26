@@ -619,6 +619,7 @@
       }
       try { localStorage.setItem(ACCENT_KEY, next); } catch (_) {}
       window.meshBg?.refreshColor?.();
+      window.dispatchEvent(new CustomEvent('accent-changed'));
     }
 
     function positionAccentMenu() {

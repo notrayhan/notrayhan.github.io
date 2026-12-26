@@ -305,6 +305,147 @@
     renderDeck();
   }
 
+  // 1-Bit Bayer Dither with animated matrix dissolve & ambient phosphor shimmer
+  function initDeckDither() {
+    const img = document.querySelector('#tape-deck .deck-cover');
+    if (!img) return;
+
+    const size = 38;
+    const canvas = document.createElement('canvas');
+    canvas.className = 'deck-cover deck-dither';
+    canvas.width = size;
+    canvas.height = size;
+    canvas.style.cursor = 'pointer';
+    canvas.title = 'click to play / hover to reveal';
+
+    const bayer4 = [
+       0,  8,  2, 10,
+      12,  4, 14,  6,
+       3, 11,  1,  9,
+      15,  7, 13,  5
+    ];
+
+    const ctx = canvas.getContext('2d', { willReadFrequently: true });
+    if (!ctx) return;
+
+    let imgData = null;
+    let targetProgress = 0; // 0 = 1-bit dither, 1 = full color
+    let currentProgress = 0;
+    let animId = 0;
+    let lastRenderTime = 0;
+
+    function extractPixels() {
+      const off = document.createElement('canvas');
+      off.width = size;
+      off.height = size;
+      const offCtx = off.getContext('2d');
+      if (!offCtx) return;
+      offCtx.drawImage(img, 0, 0, size, size);
+      imgData = offCtx.getImageData(0, 0, size, size);
+      render(currentProgress);
+    }
+
+    if (img.complete && img.naturalWidth > 0) {
+      extractPixels();
+    } else {
+      img.addEventListener('load', extractPixels);
+    }
+
+    img.parentNode.insertBefore(canvas, img);
+    img.style.display = 'none';
+
+    function render(progress) {
+      if (!imgData || !ctx) return;
+      const src = imgData.data;
+      const out = ctx.createImageData(size, size);
+      const dst = out.data;
+
+      const rootStyle = getComputedStyle(document.documentElement);
+      const rawMesh = rootStyle.getPropertyValue('--mesh-rgb') || '224, 108, 108';
+      const rgb = rawMesh.split(',').map((n) => parseInt(n.trim(), 10) || 200);
+
+      for (let y = 0; y < size; y++) {
+        for (let x = 0; x < size; x++) {
+          const idx = (y * size + x) * 4;
+          const r = src[idx];
+          const g = src[idx + 1];
+          const b = src[idx + 2];
+          const a = src[idx + 3];
+
+          if (a === 0) {
+            dst[idx + 3] = 0;
+            continue;
+          }
+
+          // Perceptual luminance (Rec. 601)
+          const lum = (0.299 * r + 0.587 * g + 0.114 * b) / 255;
+          const bayerRank = bayer4[(y % 4) * 4 + (x % 4)] / 16;
+          const isBitOn = lum > bayerRank;
+
+          // Animated Bayer matrix dissolve: pixels resolve from 1-bit to full color in a cascading diagonal matrix sweep
+          const diagCoord = (x + y) / (size * 1.8);
+          const dissolveThreshold = diagCoord * 0.35 + bayerRank * 0.65;
+          const isRevealed = progress >= dissolveThreshold;
+
+          if (isRevealed) {
+            dst[idx] = r;
+            dst[idx + 1] = g;
+            dst[idx + 2] = b;
+          } else {
+            // Deterministic 1-bit Bayer dither phosphor pixel
+            if (isBitOn) {
+              dst[idx] = rgb[0];
+              dst[idx + 1] = rgb[1];
+              dst[idx + 2] = rgb[2];
+            } else {
+              dst[idx] = 13;
+              dst[idx + 1] = 13;
+              dst[idx + 2] = 13;
+            }
+          }
+          dst[idx + 3] = a;
+        }
+      }
+      ctx.putImageData(out, 0, 0);
+    }
+
+    function loop() {
+      const diff = targetProgress - currentProgress;
+      const isTransitioning = Math.abs(diff) > 0.005;
+
+      if (isTransitioning) {
+        currentProgress += diff * 0.16;
+        render(currentProgress);
+        animId = requestAnimationFrame(loop);
+      } else {
+        currentProgress = targetProgress;
+        render(currentProgress);
+        animId = 0;
+      }
+    }
+
+    function wakeLoop() {
+      if (!animId) animId = requestAnimationFrame(loop);
+    }
+
+    function setTarget(val) {
+      targetProgress = val;
+      wakeLoop();
+    }
+
+    canvas.addEventListener('pointerenter', () => setTarget(1));
+    canvas.addEventListener('pointerleave', () => setTarget(0));
+
+    canvas.addEventListener('click', () => {
+      const playBtn = document.getElementById('deck-play-btn');
+      if (playBtn) playBtn.click();
+    });
+
+    window.addEventListener('accent-changed', () => {
+      render(currentProgress);
+    });
+  }
+
   window.retroAudio = {
     isSfxEnabled: () => sfxEnabled,
     toggleSfx,
@@ -322,5 +463,6 @@
       updateSfxButton();
     }
     initTapeDeck();
+    initDeckDither();
   });
 })();

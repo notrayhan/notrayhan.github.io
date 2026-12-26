@@ -918,11 +918,36 @@ body.mode-os .exp-company a:hover {
 }
 
 .status-up {
-  color: var(--green-bright);
+  color: var(--green);
+  white-space: nowrap;
+}
+
+.status-up::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+  background: var(--green);
 }
 
 .status-idle {
-  color: #facc15;
+  color: var(--amber, #eab308);
+  white-space: nowrap;
+}
+
+.status-idle::before {
+  content: '';
+  display: inline-block;
+  width: 4px;
+  height: 4px;
+  border-radius: 50%;
+  margin-right: 6px;
+  vertical-align: 1px;
+  background: var(--amber, #eab308);
+  opacity: 0.7;
 }
 
 /* Terminal Window */
@@ -1021,6 +1046,15 @@ body.mode-os .exp-company a:hover {
   color: var(--green);
 }
 
+#deck-status {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+  color: var(--green);
+}
+
 .deck-row {
   display: flex;
   align-items: center;
@@ -1051,6 +1085,7 @@ body.mode-os .exp-company a:hover {
   border: 1px solid var(--border);
   flex-shrink: 0;
   display: block;
+  image-rendering: pixelated;
 }
 
 .deck-meta {
@@ -1083,19 +1118,32 @@ body.mode-os .exp-company a:hover {
   gap: 3px;
   height: 20px;
   padding: 2px 4px;
-  background: #0d0d0d;
+  background: #080808;
   border: 1px solid var(--border);
+  box-shadow: inset 0 1px 3px rgba(0, 0, 0, 0.7);
 }
 
 .deck-bars span {
   flex: 1;
   height: 2px;
-  background: var(--green-dim);
-  transition: background-color 0.2s ease;
+  background: repeating-linear-gradient(
+    to top,
+    var(--green-dim) 0px,
+    var(--green-dim) 2px,
+    #080808 2px,
+    #080808 3px
+  );
+  transition: height 0.05s ease;
 }
 
 #tape-deck.is-playing .deck-bars span {
-  background: var(--green);
+  background: repeating-linear-gradient(
+    to top,
+    var(--green) 0px,
+    var(--green) 2px,
+    #080808 2px,
+    #080808 3px
+  );
 }
 
 .deck-seek {
@@ -1201,6 +1249,14 @@ body.mode-os .exp-company a:hover {
   justify-content: space-between;
   align-items: center;
   font-size: 10px;
+  color: var(--text-muted);
+}
+
+#deck-time {
+  font-family: var(--font-mono);
+  font-size: 10px;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.05em;
   color: var(--text-muted);
 }
 
