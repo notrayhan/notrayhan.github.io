@@ -461,18 +461,6 @@ body.mode-os::after {
   transform: translateY(1px);
 }
 
-body.mode-os a.desktop-icon {
-  color: var(--text);
-  text-decoration: none;
-}
-
-body.mode-os a.desktop-icon:hover {
-  background: var(--purple-tint);
-  border-color: var(--purple-border);
-  color: #fff;
-  text-decoration: none;
-}
-
 /* Mobile Quick Window Switcher */
 .mobile-bar {
   display: none;
