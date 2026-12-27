@@ -7,7 +7,6 @@
   let mapParticles = [];
   let vizFade = 0;
   let smoothBass = 0;
-  let smoothMid = 0;
   let rafId = 0;
   let meshRgb = '224, 108, 108';
   let meshBrightRgb = '240, 144, 144';
@@ -248,7 +247,7 @@
     const dt = lastFrameTime > 0 ? Math.min(0.1, (timeStamp - lastFrameTime) / 1000) : 0.016;
     lastFrameTime = timeStamp;
 
-    const energy = window.retroAudio?.getEnergy?.() || { active: false, bass: 0, mid: 0, bins: null };
+    const energy = window.retroAudio?.getEnergy?.() || { active: false, bass: 0, bins: null };
     const targetFade = energy.active && !staticPass ? 1 : 0;
     // Gentle analog fade rate (smooth ~400ms decay when paused)
     const fadeRate = energy.active ? 4.5 : 2.4;
@@ -258,7 +257,6 @@
     // Punchy bass attack, smooth musical decay
     const bassSpeed = (energy.bass * vizFade > smoothBass) ? 22 : 6;
     smoothBass += (energy.bass * vizFade - smoothBass) * Math.min(1, bassSpeed * dt);
-    smoothMid += (energy.mid * vizFade - smoothMid) * Math.min(1, 10 * dt);
 
     // Smooth FFT bin tracking with fast punchy attack (24) and analog decay (4.8)
     const bins = energy.bins;
@@ -325,6 +323,5 @@
 
   window.meshBg = {
     refreshColor,
-    getVizFade: () => vizFade,
   };
 })();

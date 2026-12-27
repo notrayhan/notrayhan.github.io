@@ -80,7 +80,7 @@
     let gainNode = null;
     let vizRaf = 0;
     let smoothBars = new Array(bars.length).fill(0);
-    let audioEnergy = { active: false, bass: 0, mid: 0, bins: null };
+    let audioEnergy = { active: false, bass: 0, bins: null };
     try {
       const saved = parseFloat(localStorage.getItem(VOL_KEY));
       if (Number.isFinite(saved) && saved >= 0 && saved <= 1) lastVol = saved;
@@ -126,15 +126,11 @@
         const usable = Math.min(freqData.length, 48);
 
         let bassSum = 0;
-        let midSum = 0;
-        for (let i = 0; i < 20; i++) {
-          const v = freqData[i] / 255;
-          if (i < 6) bassSum += v;
-          else midSum += v;
+        for (let i = 0; i < 6; i++) {
+          bassSum += freqData[i] / 255;
         }
         audioEnergy.active = true;
         audioEnergy.bass = bassSum / 6;
-        audioEnergy.mid = midSum / 14;
         audioEnergy.bins = freqData;
 
         // Animate the 10 segmented LED bars
@@ -151,7 +147,6 @@
       } else {
         audioEnergy.active = false;
         audioEnergy.bass *= 0.85;
-        audioEnergy.mid *= 0.85;
         for (let i = 0; i < bars.length; i++) {
           smoothBars[i] *= 0.82;
           const px = Math.max(2, Math.round(smoothBars[i] * 16));
@@ -312,7 +307,7 @@
 
     const size = 38;
     const canvas = document.createElement('canvas');
-    canvas.className = 'deck-cover deck-dither';
+    canvas.className = 'deck-cover';
     canvas.width = size;
     canvas.height = size;
     canvas.style.cursor = 'pointer';
@@ -332,7 +327,6 @@
     let targetProgress = 0; // 0 = 1-bit dither, 1 = full color
     let currentProgress = 0;
     let animId = 0;
-    let lastRenderTime = 0;
 
     function extractPixels() {
       const off = document.createElement('canvas');
@@ -452,7 +446,7 @@
     click: () => blip(520, 0.03, 0.025),
     confirm: () => blip(740, 0.05, 0.025),
     error: () => blip(190, 0.09, 0.03),
-    getEnergy: () => ({ active: false, bass: 0, mid: 0, bins: null }),
+    getEnergy: () => ({ active: false, bass: 0, bins: null }),
     blip,
   };
 

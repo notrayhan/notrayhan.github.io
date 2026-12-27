@@ -21,13 +21,10 @@ jobs:
           node-version: '20'
           cache: 'npm'
 
-      - name: Install dependencies 
-        run: npm install
+      - name: Install dependencies
+        run: npm ci
 
-      - name: Fix eleventy permissions
-        run: chmod +x ./node_modules/.bin/eleventy
-
-      - name: Build Eleventy 
+      - name: Build Eleventy
         run: npm run build
 
       - name: Setup Pages

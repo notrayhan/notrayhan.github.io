@@ -652,11 +652,6 @@
             }
           }, 340);
         }
-      } else if (data.ascii) {
-        const pre = document.createElement('pre');
-        pre.className = 'proj-preview-ascii';
-        pre.textContent = data.ascii;
-        slot.appendChild(pre);
       }
 
       const cap = document.createElement('p');
