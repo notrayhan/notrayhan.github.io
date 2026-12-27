@@ -38,7 +38,7 @@
       'est gh:    https://github.com/rayhanest',
       'linkedin:  https://www.linkedin.com/in/rayhanirfan/',
       'instagram: https://www.instagram.com/notrayhan/',
-      'music:     https://linktr.ee/whatnowaudio',
+      'music:     https://notrayhan.github.io/what-now/',
     ].join('\n'),
     'resume.pdf': '[binary file: application/pdf] -> type "resume" to open in a new tab',
   };
@@ -265,7 +265,7 @@
           deck.classList.add('is-highlighted');
           setTimeout(() => deck.classList.remove('is-highlighted'), 1600);
         }
-        appendLine(output, 'what now - "blur" (dirty laundry) -> https://linktr.ee/whatnowaudio', 'is-accent');
+        appendLine(output, 'what now - "blur" (dirty laundry) -> https://notrayhan.github.io/what-now/', 'is-accent');
         window.retroAudio?.confirm();
         break;
       }
