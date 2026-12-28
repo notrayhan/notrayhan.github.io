@@ -1500,6 +1500,14 @@ body.mode-os .exp-company a:hover {
     gap: 4px;
   }
 
+  body.mobile-terminal-active #tape-deck {
+    display: none;
+  }
+
+  body.mobile-terminal-active .os-window[data-window="terminal"].is-mobile-active {
+    bottom: calc(var(--taskbar-h) + 8px) !important;
+  }
+
   .deck-foot,
   #taskbar-tabs {
     display: none;

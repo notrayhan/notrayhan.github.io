@@ -273,6 +273,7 @@
     for (const tab of mobileTabs) {
       tab.classList.toggle('is-active', tab.dataset.mobileWin === activeMobileId);
     }
+    document.body.classList.toggle('mobile-terminal-active', activeMobileId === 'terminal');
   }
 
   function focusWindow(id) {
